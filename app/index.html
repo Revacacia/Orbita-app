@@ -291,8 +291,8 @@ textarea{width:100%;padding:15px;border:1.5px solid var(--line);border-radius:14
 .empty b{color:var(--ink);font-weight:600;display:block;margin-bottom:5px}
 .cols2{display:block}
 .home-top{display:block}.home-cols{display:block}
-/* demo guest + turn queue + risk cover */
-.demobadge{display:inline-flex;align-items:center;gap:6px;background:#EAF3DC;color:var(--green);font-size:11px;font-weight:600;border-radius:99px;padding:4px 10px}
+/* referral + turn queue + risk cover */
+.refbadge{display:inline-flex;align-items:center;gap:6px;background:#EAF3DC;color:var(--green);font-size:11px;font-weight:600;border-radius:99px;padding:4px 10px}
 .queuectl{display:flex;align-items:center;gap:8px;margin:14px 0 4px}
 .queuectl button{flex:none;background:var(--sand);color:var(--ink);font-weight:600;font-size:13px;border-radius:11px;padding:10px 13px;min-height:42px}
 .queuectl button:disabled{opacity:.4}
@@ -593,15 +593,34 @@ let S={score:500,tier:'New',profile:null,activity:[],circles:[],pendingJoins:[],
  notifs:[],mandates:[],joinRequests:[],inviteState:{},defaulted:false,
  trustStats:{paid:0,missed:0,vouches:0},ledger:[],trustEvents:[]};
 const save=()=>localStorage.setItem('orbita-prefs',JSON.stringify({sec:S.sec,notifPrefs:S.notifPrefs}));
-/* Demo guest: no sign-up. We only ask a name, keep it on this device, and
-   use it across the dashboard instead of the seeded demo profile name. */
-let demoName=(localStorage.getItem('orbita-demo-name')||'').trim();
+/* Referral + circle-invite links. A shared link carries who referred the
+   visitor and, for a circle invite, the code they will request to join with
+   after opening their own test account. The request still lands pending:
+   an active member must vouch them in. */
 let pendingView=null,queueCycle={},riskMissed={};
-const isDemoProfile=p=>!!p&&p.email==='demo@orbita.test';
-const isDemoAccount=()=>isDemoProfile(S.profile)||(session&&session.user&&session.user.email==='demo@orbita.test');
-function setDemoName(name){demoName=String(name||'').trim().replace(/\s+/g,' ').slice(0,40);
- if(demoName)localStorage.setItem('orbita-demo-name',demoName);else localStorage.removeItem('orbita-demo-name');
- return demoName}
+let referral=JSON.parse(localStorage.getItem('orbita-referral')||'null');
+let pendingInvite=JSON.parse(localStorage.getItem('orbita-pending-invite')||'null');
+(function captureSharedLink(){
+ const q=new URLSearchParams(location.search);
+ const clean=v=>String(v||'').trim().replace(/\s+/g,' ').slice(0,60);
+ const ref=clean(q.get('ref')),by=clean(q.get('by')),join=clean(q.get('join')).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16);
+ if(ref||by){referral={id:ref,name:by};localStorage.setItem('orbita-referral',JSON.stringify(referral))}
+ if(join){pendingInvite={code:join,by};localStorage.setItem('orbita-pending-invite',JSON.stringify(pendingInvite))}
+ if(ref||by||join)history.replaceState(null,'',location.pathname+location.hash);
+})();
+const clearPendingInvite=()=>{pendingInvite=null;localStorage.removeItem('orbita-pending-invite')};
+const appBase=()=>location.origin+location.pathname;
+const referralLink=()=>appBase()+'?ref='+encodeURIComponent(S.profile?S.profile.id:'')+'&by='+encodeURIComponent(S.profile?S.profile.full_name:'')+'#create';
+const circleInviteLink=c=>appBase()+'?join='+encodeURIComponent(c.invite)+'&by='+encodeURIComponent(S.profile?S.profile.full_name:'')+'#create';
+async function shareLink(title,text,url){
+ try{if(navigator.share){await navigator.share({title,text,url});return}}
+ catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text+' '+url);toast('Link copied · send it to your person')}
+ catch(e){showModal(title,url,'Copy link',()=>{navigator.clipboard&&navigator.clipboard.writeText(url);toast('Link copied')})}}
+function shareReferral(){shareLink('Join me on Orbita','Open your Orbita test account with my referral link. Create or join a vouched ajo circle — test mode, no real money moves.',referralLink())}
+function shareCircleInvite(id){const c=S.circles.find(x=>x.id===id);if(!c)return;
+ shareLink('Join '+c.rawName+' on Orbita','Open a test account, then request to join '+c.rawName+' ('+fmt(c.amount)+' '+c.freq.toLowerCase()+'). You will land pending until a member vouches for you.',circleInviteLink(c))}
+function copyText(t,msg){navigator.clipboard&&navigator.clipboard.writeText(t);toast(msg||'Copied')}
 const lockedTotal=()=>S.wallet.locked.reduce((a,l)=>a+l.amount,0);
 const inCircles=()=>S.circles.reduce((a,c)=>a+c.amount*c.cycle,0);
 let view='home',curCircle=null,onbI=0,anaFilter='All',pendingCreate=null,selSlot=2,consent=false,curReceipt=null,discFilter='All',discQuery='';
@@ -615,6 +634,9 @@ const SB_KEY='sb_publishable_lAwJFtfKEMCrlIcD2aSODA_vEeON_Wx';
 let session=JSON.parse(localStorage.getItem('orbita-session')||'null');
 let DB={state:'idle',error:null};let lastLoad=0;
 const setSession=s=>{session=s;if(s)localStorage.setItem('orbita-session',JSON.stringify(s));else localStorage.removeItem('orbita-session')};
+/* The shared demo account is retired: anyone still signed into it is signed
+   out locally and sent to open their own test account instead. */
+if(session&&session.user&&session.user.email==='demo@orbita.test')setSession(null);
 async function sbFetch(path,opts={},retry=true){
  const headers=Object.assign({'apikey':SB_KEY,'Content-Type':'application/json',
   'Authorization':'Bearer '+((session&&session.access_token)||SB_KEY)},opts.headers||{});
@@ -641,15 +663,8 @@ let busy=false;
 async function act(fn,okMsg){if(busy)return;busy=true;
  try{const r=await fn();await loadData(true);if(okMsg)toast(typeof okMsg==='function'?okMsg(r):okMsg);return r}
  catch(e){toast(e.message);render()}finally{busy=false}}
-/* Shared seeded demo is read/preview-only: one visitor must not mutate the
-   seed for the next. Real accounts use the live RPC engine. */
-const demoPreview=()=>isDemoAccount();
-function demoGuard(action){
- if(!demoPreview())return false;
- showModal('This demo is preview-only',
-  'Lekki Traders is a shared demo circle, so '+action+' will not change it for the next person who opens the demo. Create a free test account to run it for real: contribute, deduct, lock, release payout and watch the ledger move.',
-  'Open a test account',()=>startAuth('create'));
- return true}
+/* Every account is a real test account: create, join, refer, vouch and
+   contribute all run against the live database in test mode. */
 function showModal(title,body,okLabel,onOk){
  closeModal();
  const w=document.createElement('div');w.className='modalwrap';w.id='modalwrap';
@@ -660,18 +675,22 @@ function showModal(title,body,okLabel,onOk){
  $('#modalok').onclick=()=>{closeModal();if(onOk)onOk()}}
 function closeModal(){$('#modalwrap')?.remove()}
 function confirmAction(title,body,okLabel,onOk){showModal(title,body,okLabel,onOk)}
-let guideDone=JSON.parse(localStorage.getItem('orbita-guide-v2')||'[]');
+let guideDone=JSON.parse(localStorage.getItem('orbita-guide-v3')||'[]');
 function guideStep(n,target,circleId){
- if(!guideDone.includes(n)){guideDone.push(n);localStorage.setItem('orbita-guide-v2',JSON.stringify(guideDone))}
+ if(!guideDone.includes(n)){guideDone.push(n);localStorage.setItem('orbita-guide-v3',JSON.stringify(guideDone))}
  if(circleId)curCircle=circleId;go(target)}
 function onboardingCard(c0){
- if(!demoPreview()||!c0)return '';
- const steps=[
-  [1,'Find your place in line','You are in the queue in '+c0.name,'circle'],
-  [2,'Watch the rounds move','After each payout, everyone behind moves up one place','circle'],
-  [3,'Try a contribution','Preview only in this demo · your own test account runs it for real','circle']];
- return '<div class="guidecard"><b>New here? See how Orbita protects your turn</b><p class="sub" style="margin-top:5px">A quick look around this demo circle. Tap any step.</p><div class="guidesteps">'
-  +steps.map(x=>'<button class="'+(guideDone.includes(x[0])?'done':'')+'" onclick="guideStep('+x[0]+',\''+x[3]+'\',\''+c0.id+'\')"><span class="n">'+(guideDone.includes(x[0])?'✓':x[0])+'</span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></button>').join('')
+ const waiting=S.circles.reduce((a,c)=>a+c.pendingCount,0);
+ const steps=c0?[
+  [1,'Refer a person','Share your link · they open their own test account','vouch'],
+  [2,waiting?'Vouch someone in':('Invite to '+c0.name),waiting?waiting+' waiting for your vouch':'Share the circle link · they land pending until vouched','vouch'],
+  [3,'Contribute this cycle',S.contributed[c0.id+'-'+c0.cycle]?'Paid · trust score updated':'Deducted from test balance and locked in the pool','circle']]
+ :[
+  [1,'Create your circle','You take turn 1 and get an invite link to share','create'],
+  [2,'Join with an invite','Use a member\'s link or code · a vouch lets you in','discover'],
+  [3,'Refer a person','Bring someone you trust into Orbita','vouch']];
+ return '<div class="guidecard"><b>More than a look around — run it for real</b><p class="sub" style="margin-top:5px">Your test account, your circles, your people. Test-mode money, real ledger.</p><div class="guidesteps">'
+  +steps.map(x=>'<button class="'+(guideDone.includes(x[0])?'done':'')+'" onclick="guideStep('+x[0]+',\''+x[3]+'\''+(c0?',\''+c0.id+'\'':'')+')"><span class="n">'+(guideDone.includes(x[0])?'✓':x[0])+'</span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></button>').join('')
   +'</div></div>'}
 function solvencyCard(c){
  const cover=c.amount?Math.floor(c.guarantee/c.amount):0;
@@ -696,27 +715,21 @@ async function doSignIn(email,password,btn,afterView,welcome){
   DB.state='idle';view=afterView||'home';pendingView=null;enter();
   toast(welcome||'Welcome back')}
  catch(e){authErr(e,btn)}}
+let autoJoinAfterAuth=false;
 async function doSignUp(btn){
  const name=($('#an')?.value||'').trim(),email=($('#ae')?.value||'').trim(),pw=$('#aw')?.value||'';
  if(!name||!email||pw.length<6){authErr(new Error('Add your name, email and a password of 6+ characters.'),btn);return}
  if(!$('#aterms')?.checked){authErr(new Error('Agree to the test-mode terms to create your account.'),btn);return}
  authBusy(btn,'Creating account…');
- try{const d=await authCall('/auth/v1/signup',{email,password:pw,data:{full_name:name}});
+ try{const d=await authCall('/auth/v1/signup',{email,password:pw,data:{full_name:name,referred_by:referral?referral.id||null:null,referrer_name:referral?referral.name||null:null,invited_circle_code:pendingInvite?pendingInvite.code:null}});
   if(d.access_token){setSession({access_token:d.access_token,refresh_token:d.refresh_token,user:d.user});
-   DB.state='idle';view='home';enter();toast('Account created · ₦200,000 test balance added')}
+   autoJoinAfterAuth=!!pendingInvite;referral=null;localStorage.removeItem('orbita-referral');DB.state='idle';view=pendingInvite?'discover':(pendingView||'home');pendingView=null;enter();toast('Test account opened · ₦200,000 test balance added')}
   else{await doSignIn(email,pw,btn)}}
  catch(e){authErr(e,btn)}}
 async function doLogin(btn){
  const email=($('#li')?.value||'').trim(),pw=$('#lw')?.value||'';
  if(!email||!pw){authErr(new Error('Enter your email and password.'),btn);return}
- doSignIn(email,pw,btn)}
-function demoLogin(btn,fromNameStep){
- if(fromNameStep){const name=setDemoName($('#dn')?.value||'');
-  if(name.length<2){authErr(new Error('Tell us your name so the dashboard can greet you properly.'),btn);$('#dn')?.focus();return}}
- else if(!demoName){startAuth('demo');return}
- doSignIn('demo@orbita.test','orbita-demo-2026',btn,pendingView||'home',
-  'Welcome, '+demoName.split(' ')[0]+' · demo, no sign-up needed')}
-function changeDemoName(){startAuth('demo')}
+ doSignIn(email,pw,btn,pendingInvite?'discover':(pendingView||'home'))}
 async function doRecover(btn){
  const email=($('#fi')?.value||'').trim();
  if(!email){authErr(new Error('Enter your email first.'),btn);return}
@@ -762,14 +775,20 @@ async function loadData(keepView){
   mapData(profile,overview,myMembers,members,contribs,payouts,ledger,notifs,trustEvents,memberTrust&&memberTrust[0]);
   DB.state='ready';
   if($('#app').classList.contains('on'))render();
+  if(autoJoinAfterAuth&&pendingInvite){autoJoinAfterAuth=false;const code=pendingInvite.code;
+   try{const r=await rpc('request_join',{p_invite_code:code});
+    const cache=JSON.parse(localStorage.getItem('orbita-pending')||'{}');
+    cache[r.circle_id]=r.circle_name;localStorage.setItem('orbita-pending',JSON.stringify(cache));
+    clearPendingInvite();await loadData(true);view='discover';render();
+    toast('Request sent to '+r.circle_name+' · a member must vouch you in')}
+   catch(e){clearPendingInvite();toast(e.message);view='discover';render()}}
  }catch(e){DB.state='error';DB.error=e.message;
   if($('#app').classList.contains('on'))renderLoadError(e.message);else throw e}}
 function mapData(profile,overview,myMembers,members,contribs,payouts,ledger,notifs,trustEvents,mt){
  S.profile=profile;S.score=profile.trust_score;S.tier=tierOf(profile.trust_score);
  S.trustStats={paid:mt?+mt.contributions_paid:0,missed:mt?+mt.contributions_missed:0,vouches:mt?+mt.vouches_given:0};
  S.wallet.available=+profile.test_balance;
- const nameOf=id=>{if(id===profile.id&&isDemoProfile(profile)&&demoName)return demoName;
-  const m=members.find(x=>x.profile_id===id);return m&&m.profiles?m.profiles.full_name:null};
+ const nameOf=id=>{const m=members.find(x=>x.profile_id===id);return m&&m.profiles?m.profiles.full_name:null};
  S.circles=overview.map(c=>{
   const ms=members.filter(m=>m.circle_id===c.id);
   const active=ms.filter(m=>m.status!=='pending').sort((a,b)=>(a.turn_order||99)-(b.turn_order||99));
@@ -808,12 +827,12 @@ function mapData(profile,overview,myMembers,members,contribs,payouts,ledger,noti
    cycle:c.current_cycle,total,cap:c.member_cap,paid:+c.paid_this_cycle,lockedPool,history,
    pendingCount:+c.pending_count,pool:+c.pool_amount||+c.contribution_amount*total,invite:c.invite_code,status:c.status,
    owner:c.owner_id===profile.id,guarantee:+c.guarantee_pool_balance,
-   next:esc((active.find(m=>m.turn_order===c.current_cycle)||{}).profile_id===profile.id&&isDemoProfile(profile)&&demoName?demoName:(c.next_payout_name||'—')),nextId:(active.find(m=>m.turn_order===c.current_cycle)||{}).profile_id,
+   next:esc(c.next_payout_name||'—'),nextId:(active.find(m=>m.turn_order===c.current_cycle)||{}).profile_id,
    date:(c.next_payout_date&&new Date(c.next_payout_date+'T12:00:00')>=new Date(new Date().toDateString()))?fmtDate(c.next_payout_date):'This cycle · date confirmed on release',
    payout:payout?{status:payout.status,gross:+payout.gross_amount,holdback:+payout.holdback_amount,
      net:+payout.net_amount,profileId:payout.profile_id,date:fmtDate(payout.scheduled_date)}:null,
    myStatus:mine?mine.status:null,myTurn:mine?mine.turn_order:null,
-   members:active.map(m=>[esc(m.profile_id===profile.id&&isDemoProfile(profile)&&demoName?demoName:(m.profiles?m.profiles.full_name:'Member')),
+   members:active.map(m=>[esc(m.profiles?m.profiles.full_name:'Member'),
      (m.profile_id===profile.id?'You · ':'')+(m.status==='defaulted'?'Defaulted · covered by stack':
        m.turn_order===c.current_cycle?'Next payout':
        m.turn_order<c.current_cycle?'Collected cycle '+m.turn_order:'Turn '+m.turn_order)+
@@ -846,15 +865,17 @@ function mapData(profile,overview,myMembers,members,contribs,payouts,ledger,noti
  S.mandates=S.circles.filter(c=>c.myStatus==='active').map(c=>({circle:c.name,amount:c.amount,
   day:c.freq+' · cycle '+c.cycle,src:esc((profile.payout_bank||'Payout account')+' '+(profile.payout_account_masked||'')),on:true,failed:false}));
 }
-const myName=()=>isDemoAccount()&&demoName?esc(demoName):S.profile?esc(S.profile.full_name):'';
-const myInitials=()=>isDemoAccount()&&demoName?initials(demoName):S.profile?initials(S.profile.full_name):'';
-const payoutAcct=()=>isDemoAccount()?'Demo guest · no payout account':S.profile&&S.profile.payout_account_masked?
+const myName=()=>S.profile?esc(S.profile.full_name):'';
+const myInitials=()=>S.profile?initials(S.profile.full_name):'';
+const payoutAcct=()=>S.profile&&S.profile.payout_account_masked?
  esc((S.profile.payout_bank||'Bank')+' '+S.profile.payout_account_masked):'No payout account set';
 function splash(){$('#splash').innerHTML=`${logoSVG(96,true)}<div class="word">orbita</div><div class="tag">Collective Saving. Greater Together.</div>${orbitLoader(46,true)}<div class="sim">Working prototype · test mode, no real money moves</div>`;
 const h=(location.hash||'').replace('#','');
 setTimeout(()=>{const sp=$('#splash');if(sp){sp.style.opacity=0;setTimeout(()=>sp.remove(),450)}
- if(['demo','app','home'].includes(h))enter();
- else if(['circle','discover','activity','profile','create','circles','payout','protect','trust'].includes(h)){enter(h)}
+ if(session&&pendingInvite)enter('discover');
+ else if(h==='create'){if(session)enter('vouch');else startAuth('create')}
+ else if(['app','home'].includes(h))enter();
+ else if(['circle','discover','activity','profile','circles','payout','protect','trust','vouch'].includes(h)){enter(h)}
  else if(h==='auth')startAuth('lets');
  else if(h==='login')startAuth('login');
  else if(h==='onboarding')onb();
@@ -871,17 +892,17 @@ function nextSat(offsetWeeks=0){const d=new Date();d.setHours(12,0,0,0);let add=
 function landing(){const c={name:'Lekki Traders Circle',amount:50000,total:10,cycle:3,paid:8,goal:'Trading stock',next:'Kemi Adebayo',date:nextSat()};const pool=c.amount*c.total;
 return `<nav class="landnav">${logo(34,true,25)}
 <div class="links"><a href="#how" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'});return false">How it works</a><a href="#trust" onclick="document.getElementById('trust').scrollIntoView({behavior:'smooth'});return false">Trust</a><a href="#circles-sec" onclick="document.getElementById('circles-sec').scrollIntoView({behavior:'smooth'});return false">Circles</a><a href="#" onclick="enter('fees');return false">Fees</a></div>
-<div class="actions"><button class="btn ghost" onclick="startAuth('login')">Sign in</button><button class="btn lime" onclick="enter()">Try the demo · just your name</button></div></nav>
+<div class="actions"><button class="btn ghost" onclick="startAuth('login')">Sign in</button><button class="btn lime" onclick="startAuth('create')">Open a test account</button></div></nav>
 <section class="hero-land"><h1>The ajo account that gets your turn paid.</h1>
 <p class="sub">Orbita digitises ajo with trust built in: members contribute each cycle and take turns collecting the pool — but nobody joins unless someone vouches for them, and every payout date is protected up to the published guarantee cover.</p>
-<div class="cta-row"><button class="btn lime" onclick="enter()">Try the demo · just your name</button><button class="btn ghost" onclick="startAuth('create')">Open an account</button></div>
+<div class="cta-row"><button class="btn lime" onclick="startAuth('create')">Open a test account</button><button class="btn ghost" onclick="startAuth('login')">Sign in</button></div>
 <div class="proofline"><span><b>Protected</b> payout date</span><i></i><span><b>Vouch-to-join</b> circles</span><i></i><span><b>Trust score</b> that travels with you</span></div>
 <div class="stage"><div class="arc"></div><div class="arc2"></div>
 <div class="flank f1"><small>Vouch-to-join</small><b>Chiamaka vouched for Shem</b><p>Her reputation is on his seat. Nobody enters a circle cold.</p><div class="avatarstack"><span>CO</span><span>SO</span><span>KA</span><span>+7</span></div></div>
 <div class="flank f2"><small>Holdback</small><b>Refundable security</b><p>Part of each payout stays locked, then releases as contributions land.</p><div class="amt" data-count="50000" data-fmt="naira">${fmt(50000)}</div></div>
 <div class="flank f3"><small>Next payout · protected</small><b>Kemi collects ${c.date.replace(' 2026','')}</b><p>${c.name} · cycle ${c.cycle} of ${c.total}</p><div class="amt" data-count="${pool-50000}" data-fmt="naira">${fmt(pool-50000)}</div><p>paid now · ${fmt(50000)} holdback</p></div>
 <div class="phone"><div class="scr"><div class="notch"></div>
-<div class="prow"><span>${logo(24,false,18)}</span><span class="tag2">Seeded demo</span></div>
+<div class="prow"><span>${logo(24,false,18)}</span><span class="tag2">Example circle</span></div>
 <div class="pbal" style="margin-top:12px"><div class="lbl">Available balance</div><div class="big" data-count="125000" data-fmt="naira">${fmt(125000)}</div><div class="nx">${fmt(400000)} locked in Lekki pool · next payout ${c.date.replace(' 2026','')}</div></div>
 <div class="pcirc"><div class="prow"><b>${c.name}</b><span class="tag2">${c.goal}</span></div><small>${fmt(c.amount)}/mo · cycle ${c.cycle}/${c.total} · pool ${fmt(pool)}</small><div class="bar"><i style="width:${c.total?c.paid/c.total*100:0}%"></i></div><small style="margin-top:7px">${c.paid}/${c.total} paid · next: ${c.next}</small><small style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><b style="font-size:12px;color:var(--ink)">School Fees Savers</b> · your turn ${nextSat(3)}</small></div>
 ${phoneQuick()}
@@ -925,16 +946,16 @@ ${phoneNav('Join')}
 </div></div></section>
 <section class="ctaband" id="circles-sec"><div class="wrap">
 <div class="phone"><div class="scr"><div class="notch"></div>
-<div class="prow"><span>${logo(24,false,18)}</span><span class="tag2">Seeded demo</span></div>
+<div class="prow"><span>${logo(24,false,18)}</span><span class="tag2">Example circle</span></div>
 <div class="pbal" style="margin-top:12px"><div class="lbl">Next payout · protected</div><div class="big" data-count="450000" data-fmt="naira">₦450,000</div><div class="nx">Kemi Adebayo · ${c.date} · ₦50,000 holdback</div></div>
 <div class="pcirc"><div class="prow"><b>Your turn is coming</b><span class="tag2 gold">School Fees</span></div><small>You collect ${nextSat(3)} · pool ₦200,000 · 6/8 paid</small><div class="bar"><i style="width:75%"></i></div></div>
 ${phoneQuick()}
 ${phoneNav('Home')}
 </div></div>
 <div><h2>Your next payout is <span class="accent">a tap away.</span></h2>
-<p>Open the live demo and see it yourself: find your place in the queue, step through the rounds, then preview a contribution.</p>
-<div class="cta-row"><button class="btn lime" style="padding:16px 30px;border-radius:14px" onclick="enter()">Try the live demo · just your name</button><button class="btn ghost" style="padding:16px 30px;border-radius:14px" onclick="startAuth('create')">Open an account</button></div>
-<div class="proofline" style="justify-content:flex-start;margin-top:26px"><span><b>No sign-up</b> for the demo</span><i></i><span><b>Just your name</b>, then you are in</span><i></i><span><b>Test mode</b> money, honestly labelled</span></div>
+<p>Open a test account and run it yourself: create a circle, refer a person, vouch them in, and watch contributions lock into the pool.</p>
+<div class="cta-row"><button class="btn lime" style="padding:16px 30px;border-radius:14px" onclick="startAuth('create')">Open a test account</button><button class="btn ghost" style="padding:16px 30px;border-radius:14px" onclick="startAuth('login')">Sign in</button></div>
+<div class="proofline" style="justify-content:flex-start;margin-top:26px"><span><b>₦200,000</b> test balance</span><i></i><span><b>Create · join · refer · vouch</b></span><i></i><span><b>Test mode</b> money, honestly labelled</span></div>
 </div></div></section>
 <footer class="footcols"><div class="wrap"><div class="footgrid">
 <div>${logo(32,false,24)}<p>Collective Saving. Greater Together.<br>Ajo turns backed by vouching, with published payout cover.</p></div>
@@ -945,14 +966,14 @@ ${phoneNav('Home')}
 <div class="footfine"><span>Working prototype for Zura Hack · test mode, no real money moves. Orbita never custodies funds; a licensed partner holds segregated accounts.</span><span>© 2026 Orbita · r3v up</span></div>
 </div></footer>`}
 function onb(){hideLanding();const o=$('#onb');o.style.display='grid';o.classList.add('on');const s=slides[onbI];
-o.innerHTML=brandPane()+`<div class="authcol"><div class="top">${logo(30,false,22)}<button class="skip" onclick="enter()">Skip</button></div>
+o.innerHTML=brandPane()+`<div class="authcol"><div class="top">${logo(30,false,22)}<button class="skip" onclick="startAuth('create')">Skip</button></div>
 <div class="slide"><div class="art">${[logoSVG(132,true),`<span style="color:var(--lime2)">${icon('shield',104)}</span>`,`<span style="color:var(--gold)">${icon('chart',104)}</span>`][onbI]}</div><h1>${s[0]}</h1><p>${s[1]}</p></div>
 <div class="dots">${slides.map((_,i)=>`<i class="${i===onbI?'on':''}"></i>`).join('')}</div>
 <button class="pill" onclick="nextSlide()">${onbI<2?'Continue':'Get Started'}</button>
 <div class="loginlink">Already have an account? <button class="linkbtn" onclick="startAuth('login')">Log in</button></div></div>`}
-function nextSlide(){onbI<2?onbI++:startAuth('lets');if(onbI<=2&&$('#onb').style.display!=='none')onb()}
+function nextSlide(){onbI<2?onbI++:startAuth('create');if(onbI<=2&&$('#onb').style.display!=='none')onb()}
 function enter(target){if(target)view=target;
- if(!session){pendingView=target||pendingView;startAuth('demo');return}
+ if(!session){pendingView=target||pendingView;startAuth('create');return}
  hideLanding();const o=$('#onb');o.style.display='none';o.classList.remove('on');const a=$('#auth');if(a){a.style.display='none';a.classList.remove('on')}
  const ap=$('#app');ap.classList.add('on');ap.style.display='';$('#nav').style.display='flex';
  if(DB.state==='ready')render();else{renderLoading();loadData()}}
@@ -989,20 +1010,22 @@ function carouselCard(c,i){const cls=['','alt','alt2'][i%3];return `<button clas
 <div class="bar"><i style="width:${c.total?c.paid/c.total*100:0}%"></i></div>
 <div class="meta" style="margin-top:9px">Next payout · ${c.next} · ${c.date}</div></button>`}
 function txnRows(n=3){return S.wallet.txns.slice(0,n).map(t=>`<div class="hrow2"><span class="ic">${icon(t[0],20)}</span><div><b>${t[1]}</b><small>${t[2]}</small></div><span class="amt ${t[3]>0?'in':''}">${t[3]>0?'+':'−'}${fmt(Math.abs(t[3]))}</span></div>`).join('')}
-function home(){const hide=isDemoAccount()?false:S.sec.hide;const c0=S.circles.find(c=>c.myStatus==='active')||S.circles[0];
+function home(){const hide=S.sec.hide;const c0=S.circles.find(c=>c.myStatus==='active')||S.circles[0];
 const lockedPools=S.circles.reduce((a,c)=>a+(c.lockedPool||0),0);
 const balanceCard=`<div class="hero"><div class="row" style="position:relative;z-index:1"><span class="lbl">Available balance · test mode</span><button aria-label="${hide?'Show balance':'Hide balance'}" title="${hide?'Show balance':'Hide balance'}" style="background:rgba(184,230,46,.16);border-radius:50%;width:32px;height:32px;display:grid;place-items:center;color:var(--lime);opacity:${hide?.55:1}" onclick="S.sec.hide=!S.sec.hide;save();render()">${icon('eye',17)}</button></div>
 <div class="big" style="position:relative;z-index:1${hide?';letter-spacing:1px':''}">${hide?'₦••••••':fmt(S.wallet.available)}</div>
 <div class="subline" style="position:relative;z-index:1">${hide?'₦•••••• locked in pools · ₦•••••• holdback':fmt(lockedPools)+' locked in pools · '+fmt(lockedTotal())+' holdback'}</div>
-<div class="trustline"><span>${isDemoAccount()?"Seeded demo · preview-only":"Test account"}</span><span style="color:#B9D2BC">Test mode</span></div></div>`;
+<div class="trustline"><span>Test account</span><span style="color:#B9D2BC">Test mode</span></div></div>`;
 if(!c0){return `<div class="home-top">${balanceCard}
 <div class="nextcard"><div class="lbl">Start your first circle</div><div class="who">No circles yet</div>
 <p class="sub">Create a circle and share its invite code, or join one with a code from a member who will vouch for you.</p>
 <button class="pill deep" style="margin-top:12px" onclick="go('create')">Create a circle</button>
-<button class="pill" style="margin-top:11px" onclick="go('discover')">Join with an invite code</button></div></div>
+<button class="pill" style="margin-top:11px" onclick="go('discover')">Join with an invite code</button>
+<button class="pill gold" style="margin-top:11px" onclick="go('vouch')">Refer a person</button></div></div>
 ${S.pendingJoins.length?`<div class="hsect"><h3>Waiting for a vouch</h3><div class="hlist">${S.pendingJoins.map(p=>`<div class="hrow2"><span class="ic">${icon('shield',20)}</span><span><b>${p.name}</b><small>Request sent · a member must vouch you in before you get a turn</small></span><span class="tag2 gold">Pending</span></div>`).join('')}</div></div>`:''}
 <div class="hsect"><div class="row"><h3>Recent activity</h3><button class="seeall" onclick="go('activity')">View all ›</button></div>
 <div class="hlist">${S.wallet.txns.length?txnRows(4):'<div class="hrow2"><span><b>Nothing yet</b><small>Your contributions and payouts will appear here</small></span></div>'}</div></div>
+${onboardingCard(null)}
 <p class="simnote">Test mode — no real money moves. Orbita never custodies funds; a licensed partner holds segregated accounts.</p>`}
 const paid0=!!S.contributed[c0.id+'-'+c0.cycle];
 const hold0=c0.payout?c0.payout.holdback:c0.amount;
@@ -1018,7 +1041,7 @@ ${c0.myTurn?`<p class="sub" style="margin-top:11px">${c0.myTurn===c0.cycle?'<b s
 <button class="pill deep" style="margin-top:12px" onclick="curCircle='${c0.id}';go('payout')">Preview payout &amp; holdback</button></div></div>
 <div class="qact">
 <button onclick="curCircle='${c0.id}';go('circle')"><span class="qc">${icon('send',20)}</span>Contribute</button>
-<button onclick="go('vouch')"><span class="qc">${icon('shield',20)}</span>Vouch</button>
+<button onclick="go('vouch')"><span class="qc">${icon('shield',20)}</span>Refer &amp; vouch</button>
 <button onclick="go('create')"><span class="qc">${icon('plus',20)}</span>Create circle</button>
 <button onclick="go('discover')"><span class="qc">${icon('discover',20)}</span>Join circle</button>
 </div>
@@ -1096,8 +1119,9 @@ return `<button class="back" onclick="go('circles')">← Circles</button><h2>${c
 <div class="card ringwrap">${ring(c.total?c.paid/c.total:0)}<div><b>${c.paid} of ${c.total} paid</b><p class="sub">${fmt(c.lockedPool)} locked in the pool · ${fmt(pool)} when everyone pays<br>Next payout <b style="color:var(--ink)">${c.next}</b><br>${c.date} · protected to published cover</p></div></div>
 <button class="pill" style="margin-top:16px" ${paidMine||!canContribute?'disabled':''} onclick="contribute()">${paidMine?'Contribution paid ✓ · trust updated':c.myStatus==='pending'?'Waiting for a vouch':c.status==='completed'?'Circle completed':'Contribute '+fmt(c.amount)}</button>
 ${S.wallet.locked.filter(l=>l.circle===c.name).map(l=>`<div class="card"><b>Your locked holdback</b><p class="sub" style="margin-top:5px">Refundable security for this circle, fully refunded when the circle completes.</p><div class="wrow"><span class="ic">${icon('shield',20)}</span><div style="flex:1"><b>${fmt(l.amount)}</b><small>${l.circle}</small></div><span class="tag2 gold">Releases ${l.release}</span></div></div>`).join('')}
-<div class="card"><b>Invite code</b><p class="sub" style="margin-top:5px">Share this code. Whoever uses it lands pending — an active member must vouch them in.</p>
-<div class="row" style="margin-top:12px;background:var(--sand);border-radius:14px;padding:14px"><b>${c.invite}</b><button class="back" style="margin:0" onclick="navigator.clipboard&&navigator.clipboard.writeText('${c.invite}');toast('Invite code copied')">Copy</button></div></div>
+<div class="card"><b>Refer a person to this circle</b><p class="sub" style="margin-top:5px">Send your invite link. They open a test account and land pending — then you or another active member vouches them in.</p>
+<div class="row" style="margin-top:12px;background:var(--sand);border-radius:14px;padding:14px"><b>${c.invite}</b><button class="back" style="margin:0" onclick="copyText('${c.invite}','Invite code copied')">Copy code</button></div>
+<button class="pill" style="margin-top:12px" onclick="shareCircleInvite('${c.id}')">Share invite link</button></div>
 <button class="pill deep" style="margin-top:16px" onclick="go('payout')">Preview payout &amp; holdback</button>
 <button class="pill" style="margin-top:11px;background:var(--sand);color:var(--ink)" onclick="exportStatement()">Download circle statement (CSV)</button>
 <button class="pill gold" style="margin-top:11px" onclick="go('protect')">What if someone defaults? · see the cover</button>
@@ -1110,14 +1134,11 @@ ${turnQueue(c)}
 <div class="card"><b>Live transfer history</b><p class="sub" style="margin:6px 0 4px">Every contribution, payout and holdback movement in this circle, straight from the database. Test-mode amounts; no real money moves.</p>
 ${c.history.length?c.history.map(h=>`<div class="wrow"><span class="ic">${icon(h.icon,20)}</span><div style="flex:1"><b>${h.title}</b><small>${h.sub}</small></div><span class="amt ${h.amount>0?'in':''}">${h.amount?((h.amount>0?'+':'−')+fmt(Math.abs(h.amount))):'—'}</span></div>`).join('')
 :'<p class="sub" style="margin-top:8px">No movements yet. The first contribution will appear here the moment it is deducted and locked.</p>'}</div>`}
-async function vouchIn(circleId,profileId,name){
- if(demoGuard('vouching'))return;await act(()=>rpc('vouch_member',{p_circle_id:circleId,p_profile_id:profileId}),
+async function vouchIn(circleId,profileId,name){await act(()=>rpc('vouch_member',{p_circle_id:circleId,p_profile_id:profileId}),
   name+' vouched in · your name is on it')}
 async function contribute(){const c=S.circles.find(x=>x.id===curCircle);if(!c)return;
- if(demoGuard('contributing'))return;
  if(S.sec.frozen){toast('Account frozen on this device · unfreeze in Security');return}
  if(S.wallet.available<c.amount){toast('Insufficient test balance · you have '+fmt(S.wallet.available)+', this contribution is '+fmt(c.amount));return}
- if(demoGuard('contributing'))return;
  confirmAction('Contribute '+fmt(c.amount)+'?', 'It will be deducted from your available test balance ('+fmt(S.wallet.available)+' → '+fmt(S.wallet.available-c.amount)+') and locked in the cycle '+c.cycle+' pool until payout release. Test mode — no real money moves.','Contribute',async()=>{
  await act(()=>rpc('contribute',{p_circle_id:c.id}),
   r=>'Paid '+fmt(r.amount)+' · locked in pool · trust '+r.trust_score+' · balance '+fmt(r.test_balance))})}
@@ -1136,15 +1157,16 @@ async function doCreate(btn){
   cap=Math.min(50,Math.max(2,+($('#cm')?.value||10))),freq=$('#cf')?.value||'monthly';
  if(!name){toast('Give your circle a name');return}
  if(!(amount>0)){toast('Contribution amount must be positive');return}
- if(btn){btn.disabled=true;btn.textContent='Creating…'}
- if(demoGuard('creating a circle'))return;const r=await act(()=>rpc('create_circle',{p_name:name,p_amount:amount,p_frequency:freq,p_cap:cap}),
+ if(btn){btn.disabled=true;btn.textContent='Creating…'}const r=await act(()=>rpc('create_circle',{p_name:name,p_amount:amount,p_frequency:freq,p_cap:cap}),
   null);
- if(r){curCircle=r.id;go('circle');toast('Circle created · invite code '+r.invite_code)}
+ if(r){curCircle=r.id;await loadData(true);go('circle');
+  showModal('Circle created','Share your invite link. Each person opens a test account, lands pending, and waits for a member to vouch them in. Invite code: '+r.invite_code,'Share invite link',()=>shareCircleInvite(r.id))}
  else if(btn){btn.disabled=false;btn.textContent='Create circle'}}
 function discover(){return `<h2>Join a circle</h2><p class="sub">Join a circle with an invite code. Nobody enters cold: every seat needs a vouch.</p>
+${pendingInvite?`<div class="card" style="border-color:#E4C766;background:#FFFBEC"><b>You were invited${pendingInvite.by?' by '+esc(pendingInvite.by):''}</b><p class="sub" style="margin-top:6px">Your invite code is filled in below. Send the request and a member of that circle must vouch you in before you get a turn.</p></div>`:''}
 <div class="card"><b>Join with an invite code</b>
 <p class="sub" style="margin-top:6px">Ask a member for their circle's code. Your request lands pending until an active member vouches for you — then you get the next turn.</p>
-<div class="field"><label>Invite code</label><input id="join-code" placeholder="e.g. LEKKI2026" style="text-transform:uppercase" autocomplete="off"></div>
+<div class="field"><label>Invite code</label><input id="join-code" placeholder="e.g. LEKKI2026" value="${pendingInvite?esc(pendingInvite.code):''}" style="text-transform:uppercase" autocomplete="off"></div>
 <button class="pill" id="joinbtn" style="margin-top:14px" onclick="joinByCode(this)">Request to join · needs a vouch</button></div>
 ${S.pendingJoins.length?`<div class="sect"><h3>Your pending requests</h3></div>${S.pendingJoins.map(p=>`<div class="dcard"><div class="row"><b>${p.name}</b><span class="tag2 gold">Pending vouch</span></div><p class="sub" style="margin-top:6px">A member must vouch you in before you get a turn. You will get a notification when you are in.</p></div>`).join('')}`:''}
 ${S.circles.length?`<div class="sect"><h3>Circles you are in</h3></div>${S.circles.map(circleCard).join('')}`:''}
@@ -1154,22 +1176,27 @@ ${S.circles.length?`<div class="sect"><h3>Circles you are in</h3></div>${S.circl
 async function joinByCode(btn){
  const code=($('#join-code')?.value||'').trim().toUpperCase();
  if(!code){toast('Enter an invite code');return}
- if(btn){btn.disabled=true;btn.textContent='Sending request…'}
- if(demoGuard('joining a circle'))return;const r=await act(()=>rpc('request_join',{p_invite_code:code}),null);
+ if(btn){btn.disabled=true;btn.textContent='Sending request…'}const r=await act(()=>rpc('request_join',{p_invite_code:code}),null);
  if(r){const cache=JSON.parse(localStorage.getItem('orbita-pending')||'{}');
   cache[r.circle_id]=r.circle_name;localStorage.setItem('orbita-pending',JSON.stringify(cache));
   await loadData(true);render();toast(r.message||'Request sent · a member must vouch you in')}
  else if(btn){btn.disabled=false;btn.textContent='Request to join · needs a vouch'}}
 function vouch(){const waiting=S.circles.flatMap(c=>c.pendingMembers.map(m=>({c,m})));
-return `<h2>Vouch</h2><p class="sub">Two referrals, kept apart on purpose.</p>
+return `<h2>Refer &amp; vouch</h2><p class="sub">Bring your people in — then stand behind the ones you truly know.</p>
+<div class="card"><span class="tag2">Refer a person · app invite</span><b style="display:block;margin-top:10px">Your referral link</b>
+<p class="sub" style="margin-top:6px">Send this to someone you trust. They open their own test account with ₦200,000 test balance, then create a circle or join yours. A referral brings them to Orbita; it never buys trust.</p>
+<div class="row" style="margin-top:12px;background:var(--sand);border-radius:14px;padding:14px"><span style="word-break:break-all;font-size:13px"><b>${esc(referralLink())}</b></span></div>
+<button class="pill" style="margin-top:12px" onclick="shareReferral()">Share referral link</button>
+<button class="pill deep" style="margin-top:11px" onclick="copyText(referralLink(),'Referral link copied')">Copy referral link</button></div>
 <div class="card"><span class="tag2 gold">Circle vouch · reputation</span><b style="display:block;margin-top:10px">Waiting for your vouch</b>
 ${waiting.length?waiting.map(({c,m})=>`<div class="member"><span class="avatar">${initials(m.name)}</span><div style="flex:1"><b>${m.name}</b><small>${c.name} · trust score ${m.score}</small></div><button class="seeall" onclick="vouchIn('${c.id}','${m.id}','${m.name.replace(/'/g,'')}')">Vouch in</button></div>`).join('')
-:'<p class="sub" style="margin-top:6px">Nobody is waiting right now. When someone uses one of your invite codes, they appear here for your call.</p>'}
+:'<p class="sub" style="margin-top:6px">Nobody is waiting right now. Share a circle invite below — when your person opens a test account and requests to join, they appear here for your call.</p>'}
 <p class="sub" style="margin-top:10px">Your reputation is collateral. If they default, your score takes the hit. Vouch only for people you truly know will pay.</p></div>
-<div class="card"><span class="tag2">Invite codes · share to grow</span><b style="display:block;margin-top:10px">Your circles' invite codes</b>
-${S.circles.length?S.circles.map(c=>`<div class="row" style="margin-top:12px;background:var(--sand);border-radius:14px;padding:14px"><span><b>${c.invite}</b><small style="color:var(--mut);display:block">${c.name}</small></span><button class="back" style="margin:0" onclick="navigator.clipboard&&navigator.clipboard.writeText('${c.invite}');toast('Invite code copied')">Copy</button></div>`).join('')
-:'<p class="sub" style="margin-top:6px">Create a circle to get an invite code.</p>'}</div>
-<p class="simnote">Money never buys reputation. Invite codes bring people to the door; vouches let them in.</p>`}
+<div class="card"><span class="tag2">Circle invites · share to grow</span><b style="display:block;margin-top:10px">Invite people into your circles</b>
+${S.circles.length?S.circles.map(c=>`<div style="margin-top:14px"><div class="row"><span><b>${c.name}</b><small style="color:var(--mut);display:block">Code ${c.invite} · ${fmt(c.amount)} ${c.freq.toLowerCase()}</small></span><button class="back" style="margin:0" onclick="copyText('${c.invite}','Invite code copied')">Copy code</button></div>
+<button class="pill" style="margin-top:10px" onclick="shareCircleInvite('${c.id}')">Share ${c.name} invite link</button></div>`).join('')
+:'<p class="sub" style="margin-top:6px">Create a circle to get an invite link you can share.</p><button class="pill" style="margin-top:12px" onclick="go(\'create\')">Create a circle</button>'}</div>
+<p class="simnote">Money never buys reputation. Referrals bring people to the door; vouches let them into a circle.</p>`}
 function payout(){const c=S.circles.find(x=>x.id===curCircle)||S.circles[0];
 if(!c)return `<button class="back" onclick="go('home')">← Home</button><div class="empty"><b>No payout yet</b>Join or create a circle first.</div>`;
 curCircle=c.id;const pool=c.pool;
@@ -1193,7 +1220,6 @@ return `<button class="back" onclick="go('circle')">← ${c.name}</button><h2>Pa
 <button class="pill" style="margin-top:16px" ${ready&&(c.owner||mine)?'':'disabled'} onclick="releasePayout()">${released?'Payout released':ready?(c.owner||mine)?'Release payout':'Owner or turn holder releases':`Waiting · ${c.paid}/${c.total} contributed`}</button>
 <p class="simnote">Test mode — payout lands in the turn holder's test balance. ${fmt(hold)} stays locked as holdback until the circle completes.</p>`}
 async function releasePayout(){const c=S.circles.find(x=>x.id===curCircle);if(!c)return;
- if(demoGuard('releasing a payout'))return;
  if(c.payout){confirmAction('Release cycle '+c.cycle+' payout?', fmt(c.payout.net)+' lands in '+c.next+'\'s test balance now and '+fmt(c.payout.holdback)+' stays locked as refundable holdback until the circle completes.','Release payout',async()=>{
  const r=await act(()=>rpc('release_payout',{p_circle_id:c.id}),
   x=>'Payout released · '+fmt(x.net_amount)+' now, '+fmt(x.holdback_amount)+' holdback locked');
@@ -1210,7 +1236,7 @@ const qa=[
  ['What if the voucher also defaults?',
   'Then the guarantee pool is the layer that pays, the voucher loses 15 trust points on top of their own default penalty, and neither of them can join or vouch in a new circle until the shortfall is made good. Vouching is capped by trust score so one person cannot stake their name everywhere at once.'],
  ['Who is holding the money? Can the organiser run with it?',
-  'Not the organiser, and not Orbita. In production the pool sits in segregated accounts with a licensed partner bank or microfinance bank; Orbita is the coordination and trust layer that records who paid, who is next and what is locked. Every member sees the same locked order and transfer history you see here, so there is no notebook to argue with. This demo runs the same ledger in test mode.'],
+  'Not the organiser, and not Orbita. In production the pool sits in segregated accounts with a licensed partner bank or microfinance bank; Orbita is the coordination and trust layer that records who paid, who is next and what is locked. Every member sees the same locked order and transfer history you see here, so there is no notebook to argue with. Your test account runs the same ledger in test mode.'],
  ['What if I need to leave before my turn?',
   'You bring a vouched replacement who takes your slot and your contribution history, or you wait for the circle to complete. After you have collected, your holdback stays locked against your remaining contributions. Nobody can quietly exit with the pool\'s money.'],
  ['Is the guarantee unlimited?',
@@ -1235,9 +1261,8 @@ return `<button class="back" onclick="go('circle')">← ${c.name}</button><h2>Wh
 </div></div>
 <div class="card"><b>Risk questions, answered before you ask</b>
 ${qa.map(q=>`<details class="riskqa"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>
-<p class="simnote">Test mode — the ledger, guarantee cover and trust penalties above run on live demo data. In production, funds sit with a licensed partner bank in segregated accounts; Orbita never custodies the pool.</p>`}
-async function simulateDefault(profileId,name){const c=S.circles.find(x=>x.id===curCircle);if(!c)return;
- if(demoGuard('simulating a default'))return;await act(()=>rpc('simulate_default',{p_circle_id:c.id,p_profile_id:profileId}),
+<p class="simnote">Test mode — the ledger, guarantee cover and trust penalties above run on your live test-account data. In production, funds sit with a licensed partner bank in segregated accounts; Orbita never custodies the pool.</p>`}
+async function simulateDefault(profileId,name){const c=S.circles.find(x=>x.id===curCircle);if(!c)return;await act(()=>rpc('simulate_default',{p_circle_id:c.id,p_profile_id:profileId}),
   r=>'Default covered · guarantee pool paid '+fmt(r.guarantee_covered)+' · '+name+' −40 trust')}
 function trust(){const stages=[['New','Below 550 · just starting out',550],['Building','550+ · first vouches and contributions',700],['Behaviour','700+ · you show up and contribute consistently',800],['Trusted','800+ · earlier turns as circles allow',900],['Elite','900+ · reputation banks can respect',1001]];
 const next=stages.find(s=>S.score<s[2]);
@@ -1260,10 +1285,11 @@ ${S.activity.length?`<div class="card"><b>Trust history</b>${S.activity.map(a=>`
 const menuRow=(ic,t,d,v)=>`<button class="menu" onclick="go('${v}')"><span class="ic">${icon(ic,20)}</span><span><b>${t}</b><small>${d}</small></span><span class="chev">›</span></button>`;
 const toggle=(on,fn)=>`<button class="toggle ${on?'on':''}" aria-pressed="${on}" onclick="${fn}"><i></i></button>`;
 function profile(){return `<h2>Profile</h2><p class="sub">Your account, identity and trust in one place.</p>
-<div class="card"><div class="row"><div class="row" style="gap:13px"><span class="avatar" style="width:56px;height:56px;font-size:17px">${myInitials()}</span><span><b style="font-size:18px">${myName()}</b><small style="color:var(--mut);display:block">${isDemoAccount()?'Demo guest · seeded data':esc(S.profile?S.profile.email:'')}<br>${payoutAcct()}</small></span></div><span class="tag2">${S.tier}</span></div>
-${isDemoAccount()?`<div class="kv" style="margin-top:10px"><span>Demo guest · no sign-up</span><b><span class="demobadge">${esc(demoName||'Guest')}</span> <button class="seeall" onclick="changeDemoName()">Change name</button></b></div>`:''}
+<div class="card"><div class="row"><div class="row" style="gap:13px"><span class="avatar" style="width:56px;height:56px;font-size:17px">${myInitials()}</span><span><b style="font-size:18px">${myName()}</b><small style="color:var(--mut);display:block">${esc(S.profile?S.profile.email:'')}<br>${payoutAcct()}</small></span></div><span class="tag2">${S.tier}</span></div>
+
 <div class="kv"><span>Circles</span><b>${S.circles.length}${S.pendingJoins.length?' · '+S.pendingJoins.length+' pending vouch':''}</b></div></div>
-<div class="card">${menuRow('shield','Trust score','Progression, on-time rate, holdback tier','trust')}
+<div class="card">${menuRow('shield','Refer & vouch','Share your link · vouch people into circles','vouch')}
+${menuRow('shield','Trust score','Progression, on-time rate, holdback tier','trust')}
 ${menuRow('id','Identity roadmap','KYC tiers planned with licensed partner','kyc')}
 ${menuRow('lock','Security','Balance visibility and account controls','security')}
 ${menuRow('cal','Contribution schedule','Your circles and due cycles','autodebit')}
@@ -1325,7 +1351,7 @@ return `<button class="back" onclick="go('slots')">← Slots</button><h2>Review 
 <div class="card"><b>How your date is protected</b><p class="sub" style="margin-top:6px">If a member defaults, cover pays in order: their holdback, their voucher, then the cross-circle guarantee pool up to its published cap. Exit before your turn needs a vouched replacement; after collecting, holdback covers remaining contributions.</p></div>
 <label class="check"><input type="checkbox" ${consent?'checked':''} onchange="consent=this.checked;render()"><span><b>I understand and commit</b><p class="sub">I agree to contribute on schedule, the holdback terms, and the exit rules above.</p></span></label>
 <button class="pill" style="margin-top:16px" ${consent?'':'disabled'} onclick="doCreate()">Commit &amp; create circle</button>`}
-function fees(){const rows=[['Platform fee','Illustrative 1.5% of pool — not charged in this prototype','Keeps Orbita running'],['Guarantee pool','Illustrative 1% of pool — not charged in this prototype','Funds default cover'],['Payout to your bank','₦0 in this demo','Shown before you confirm'],['Late contribution','No cash fine · trust score falls','Discipline over punishment']];
+function fees(){const rows=[['Platform fee','Illustrative 1.5% of pool — not charged in this prototype','Keeps Orbita running'],['Guarantee pool','Illustrative 1% of pool — not charged in this prototype','Funds default cover'],['Payout to your bank','₦0 in test mode','Shown before you confirm'],['Late contribution','No cash fine · trust score falls','Discipline over punishment']];
 return `<button class="back" onclick="go('profile')">← Profile</button><h2>Fees</h2><p class="sub">Illustrative pricing only. No fee is deducted in this prototype, so payout maths and receipts show ₦0 fee honestly.</p>
 <div class="card">${rows.map(r=>`<div class="kv"><span><b style="color:var(--ink)">${r[0]}</b><br>${r[2]}</span><b>${r[1]}</b></div>`).join('')}</div>
 <p class="simnote">Final fees publish with the licensed partner before launch and will appear in payout maths before confirmation.</p>`}
@@ -1351,10 +1377,10 @@ toast('Statement downloaded')}
 
 function defaultSimulation(){
  const c=S.circles.find(x=>x.id===curCircle)||S.circles[0];
- if(!c)return '<div class="card"><b>FAQ demo · Simulate a default</b><p class="sub" style="margin-top:6px">Join or create a circle first, then come back here to run the cover maths.</p></div>';
+ if(!c)return '<div class="card"><b>FAQ simulation · Simulate a default</b><p class="sub" style="margin-top:6px">Join or create a circle first, then come back here to run the cover maths.</p></div>';
  curCircle=c.id;const r=riskCover(c);
  const eligible=c.members.filter(m=>m[4]!==S.profile.id&&!m[2]&&!m[7]&&m[5]==='active');
- return `<div class="card"><b>FAQ demo · Simulate a default</b>
+ return `<div class="card"><b>FAQ simulation · Simulate a default</b>
  <p class="sub" style="margin-top:6px">A settings-only simulation, kept off your dashboard. Pick a circle and how many members miss this cycle's ${fmt(c.amount)} contribution, and see exactly what the guarantee pool covers — and where its cap is.</p>
  ${S.circles.length>1?`<div class="missedctl" style="margin-top:10px">${S.circles.map(x=>`<button class="${x.id===c.id?'on':''}" onclick="curCircle='${x.id}';render()">${x.name}</button>`).join('')}</div>`:''}
  <div class="missedctl">${Array.from({length:r.maxMissed},(_,i)=>i+1).map(n=>`<button class="${r.missed===n?'on':''}" onclick="setRiskMissed('${c.id}',${n})">${n} miss${n>1?'es':''}</button>`).join('')}</div>
@@ -1365,7 +1391,7 @@ function defaultSimulation(){
  <div class="kv"><span>${c.next.split(' ')[0]} still collects</span><b>${r.gap?'Covered to the pool cap · '+fmt(r.gap)+' needs voucher / top-up':fmt(Math.max(0,c.pool-c.amount))+' on date'}</b></div>
  ${r.html}
  <p class="sub" style="margin-top:11px">${r.gap?'Honest limit: '+fmt(r.gap)+' is beyond this circle\'s current guarantee cap. That remainder falls to voucher make-good and the cross-circle top-up — we show the gap instead of hiding it.':'The payout date holds. The missed money is replaced by the guarantee pool, and the defaulter — not the collector — carries the consequence.'}</p>
- <p class="sub" style="margin-top:10px">${c.owner?'Owner-only live-account tool. Shared demo is preview-only. Pick a member who has not contributed this cycle and watch the guarantee pool cover them while their score — and their voucher\'s — falls.':'Only the circle owner on a live test account can run a member-level default. The cover maths above is the same either way.'}</p>
+ <p class="sub" style="margin-top:10px">${c.owner?'Owner-only test-account tool. Pick a member who has not contributed this cycle and watch the guarantee pool cover them while their score — and their voucher\'s — falls.':'Only the circle owner on a live test account can run a member-level default. The cover maths above is the same either way.'}</p>
  ${c.owner?(eligible.length?eligible.map(m=>`<div class="member"><span class="avatar">${initials(m[0])}</span><div style="flex:1"><b>${m[0]}</b><small>Score ${m[3]} · not yet paid cycle ${c.cycle}</small></div><button class="seeall" onclick="simulateDefault('${m[4]}','${m[0].replace(/'/g,'')}')">Simulate</button></div>`).join(''):'<p class="sub" style="margin-top:8px">Everyone has a contribution record this cycle, so there is nobody left to simulate.</p>'):''}
  </div>`}
 function support(){return `<button class="back" onclick="go('profile')">← Profile</button><h2>Help & FAQ</h2><p class="sub">Settings answers, plus the default-cover simulation — kept here, not on your dashboard.</p>
@@ -1376,7 +1402,7 @@ ${defaultSimulation()}
 
 /* ===== auth: live Supabase accounts; identity/KYC steps are not collected in test mode ===== */
 let A={step:'lets',timer:null};
-const authSteps=['lets','demo','create','login','forgot'];
+const authSteps=['lets','create','login','forgot'];
 function authShell(title,lead,body,foot='',back=''){
  const idx=Math.max(0,authSteps.indexOf(A.step));
  return brandPane()+`<div class="authcol"><div class="top">${back?`<button class="back" style="margin:0" onclick="authGo('${back}')">← Back</button>`:logo(30,false,22)}<button class="skip" onclick="showLanding()">← Website</button></div>
@@ -1387,32 +1413,23 @@ function startAuth(step){A.step=step||'lets';hideLanding();$('#onb').style.displ
 function authGo(step){A.step=step;authRender();$('#auth').scrollTop=0}
 function authRender(){clearInterval(A.timer);const a=$('#auth');let h='';
  const fld=(id,label,type,ph,val='')=>`<div class="field"><label>${label}</label><input id="${id}" type="${type}" placeholder="${ph}" value="${val}" autocomplete="${type==='password'?'current-password':type==='email'?'email':'off'}"></div>`;
- if(A.step==='lets'){h=authShell(`Let's get <em>you in</em>`,'Your circle, your turn, your trust score. Live account and ledger, test-mode money.',
+ if(A.step==='lets'){h=authShell(`Open your <em>test account</em>`,'More than a look around: create a circle, join one, refer a person and vouch them in — on a real ledger, with test-mode money.',
   `<div class="authart" style="margin-top:24px">${logoSVG(96,false)}</div>
-   <button class="pill lime" style="background:var(--lime);color:var(--deep)" onclick="authGo('demo')">Try the demo · just your name</button>
-   <p class="lead" style="text-align:center;margin-top:10px">No sign-up, no password. Tell us your name and the dashboard is yours.</p>
-   <button class="pill deep" style="margin-top:14px" onclick="authGo('create')">Create your account</button>`,
+   ${referral&&referral.name?`<div class="card" style="margin-top:16px"><b>${esc(referral.name)} referred you</b><p class="sub" style="margin-top:6px">Open your test account and start with ₦200,000 test balance and a trust score of 500.</p></div>`:''}
+   ${pendingInvite?`<div class="card" style="margin-top:16px;border-color:#E4C766;background:#FFFBEC"><b>Circle invite ready</b><p class="sub" style="margin-top:6px">After you open your account, we will send your join request. A member still has to vouch you in.</p></div>`:''}
+   <button class="pill lime" style="background:var(--lime);color:var(--deep);margin-top:16px" onclick="authGo('create')">Open a test account</button>
+   <p class="lead" style="text-align:center;margin-top:10px">₦200,000 test balance · create · join · refer · vouch</p>`,
   `<div class="loginlink">Already have an account? <button class="linkbtn" onclick="authGo('login')">Log in</button></div>`)}
- else if(A.step==='demo'){h=authShell('What should we <em>call you?</em>','That is the whole sign-up. Your name goes on the demo dashboard, your circle seat and your turn in the queue. No email, no password.',
-  `<div class="authart" style="margin-top:24px">${logoSVG(96,false)}</div>`+
-  fld('dn','Your name','text','e.g. Adaeze Obi',esc(demoName))+
-  `<div class="card" style="margin-top:16px"><b>What you are walking into</b><p class="sub" style="margin-top:6px">The seeded Lekki Traders Circle, mid-round: 8 of 10 paid, Kemi collects next, and you can step through every round to watch the queue move up — then preview a contribution.</p></div>`,
-  `<button class="pill" style="background:var(--lime);color:var(--deep)" onclick="demoLogin(this,true)">Enter the demo as <span id="dnpreview">${esc(demoName.split(' ')[0]||'you')}</span></button>
-   <div class="loginlink">Want a real account instead? <button class="linkbtn" onclick="authGo('create')">Create account</button> · <button class="linkbtn" onclick="authGo('login')">Log in</button></div>`,'lets');
-  setTimeout(()=>{const i=$('#dn');if(i){i.focus();i.oninput=()=>{const p=$('#dnpreview');if(p)p.textContent=(i.value.trim().split(' ')[0]||'you')};
-   i.onkeydown=e=>{if(e.key==='Enter')demoLogin(null,true)}}},50)}
- else if(A.step==='create'){h=authShell('Create your <em>account</em>','You start with a ₦200,000 test balance and a trust score of 500.',
+ else if(A.step==='create'){h=authShell('Open your <em>test account</em>',(referral&&referral.name?esc(referral.name)+' referred you. ':'')+'You start with a ₦200,000 test balance and a trust score of 500. Then create a circle, join one, refer a person or vouch someone in.'+(pendingInvite?' Your circle invite is ready: after signup we send the join request, and a member must vouch you in.':''),
   fld('an','Full name','text','e.g. Adaeze Obi')+fld('ae','Email','email','you@example.com')+fld('aw','Password','password','6+ characters')+
   `<label class="check"><input type="checkbox" id="aterms"><span>I agree to Orbita's terms and understand this is a test-mode prototype — no real money moves.</span></label>`,
-  `<button class="pill" onclick="doSignUp(this)">Create account</button>
-   <button class="pill" style="margin-top:11px;background:var(--lime);color:var(--deep)" onclick="authGo('demo')">Try the demo instead · just your name</button>
+  `<button class="pill" onclick="doSignUp(this)">${pendingInvite?'Open test account & request to join':'Open test account'}</button>
    <div class="loginlink">Already have an account? <button class="linkbtn" onclick="authGo('login')">Log in</button></div>`,'lets')}
  else if(A.step==='login'){h=authShell('Log in to <em>Orbita</em>','Welcome back. Your circles and trust score are where you left them.',
   fld('li','Email','email','you@example.com')+fld('lw','Password','password','Your password')+
   `<div style="text-align:right;margin-top:10px"><button class="linkbtn" onclick="authGo('forgot')">Forgot password?</button></div>`,
   `<button class="pill" onclick="doLogin(this)">Log in</button>
-   <button class="pill" style="margin-top:11px;background:var(--lime);color:var(--deep)" onclick="authGo('demo')">Try the demo · just your name</button>
-   <div class="loginlink">New to Orbita? <button class="linkbtn" onclick="authGo('create')">Create account</button></div>`,'lets')}
+   <div class="loginlink">New to Orbita? <button class="linkbtn" onclick="authGo('create')">Open a test account</button></div>`,'lets')}
  else if(A.step==='forgot'){h=authShell('Forgot <em>password?</em>','Enter your email and we will send a reset link.',
   fld('fi','Email','email','you@example.com'),
   `<button class="pill" onclick="doRecover(this)">Send reset link</button>`,'login')}
