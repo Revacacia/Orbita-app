@@ -56,10 +56,18 @@ Vercel, root directory `app`, framework Other.
   dynamic landing dates, consistent Lekki numbers, Analytics tab and fake
   OTP/KYC/selfie/PIN/biometric/support-ticket theatre removed, Join +
   Activity navigation, in-app confirm modal instead of native dialogs.
-- Loading motion (2026-12-19): the original logo is left untouched and
-  static. A separate loading icon — a small lime diamond shape travelling
+- Brand mark (2026-12-19, Shem's pick): green O-orbit logo — thick O ring
+  with a top-right gap and signal-green dot, tapered green swoosh, the O
+  doubling as the first letter of "Orbita" with a green i-dot. Vector set in
+  `assets/`: `orbita-logo-on-dark.svg`, `orbita-logo-on-light.svg`
+  (wordmark outlined, no font needed), `orbita-mark.svg`,
+  `orbita-mark-on-dark.svg`, `orbita-app-icon.svg`, `favicon.svg`, PNG icons
+  (`icon-32/192/512.png`, `apple-touch-icon.png`) wired via
+  `../app/manifest.webmanifest` + head links. Ring is white on dark, deep
+  green `#063B32` on light; swoosh/dots signal green `#1FC24B` both ways.
+- Loading motion (2026-12-19): the logo stays static. A separate loading icon — a small lime diamond shape travelling
   around a dashed orbit ring with a gold trail and core (1.5s loop) — runs
   under the logo on the splash screen and in the live-data loading state;
   `prefers-reduced-motion` disables it. Shareable video asset:
-  `assets/orbita-logo-motion.mp4` (1080×1080, 3.0s, static logo with the
+  `assets/orbita-logo-motion.mp4` (1080×1080, 3.0s, new green O-orbit logo with the
   orbiting-shape loader, loops) with `assets/orbita-logo-motion-poster.png`.

@@ -2,6 +2,7 @@
 <html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Orbita — Collective Saving. Greater Together.</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#063B32"><meta property="og:image" content="assets/icon-512.png">
 <meta name="description" content="Orbita — the ajo account that gets your turn paid. Vouched circles, payout dates protected up to published cover, portable trust score. Collective Saving. Greater Together.">
 <!-- orbita-rebuild-dec18: desktop landing + cream interior -->
 <script>document.documentElement.classList.add("js")</script>
@@ -16,7 +17,7 @@ h1,h2,h3,h4{font-weight:700}
 button{font:inherit;cursor:pointer;border:0;color:inherit;background:none;transition:transform .15s,background .15s,color .15s,border-color .15s}
 button:active{transform:scale(.985)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 input,select,textarea{font:inherit;color:var(--ink)}
-.logo{display:inline-flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.3px}
+.logo{display:inline-flex;align-items:center;gap:0;font-weight:700;letter-spacing:-.3px;line-height:1}.logo .idot{position:relative}.logo .idot:after{content:"";position:absolute;left:50%;top:.04em;width:.23em;height:.23em;border-radius:50%;background:#1FC24B;transform:translateX(-50%)}
 .logo svg{flex:none}
 /* Separate loading icon: the original logo stays static; a small shape orbits a core. */
 .orbit-loader{--s:58px;position:relative;display:inline-block;width:var(--s);height:var(--s);flex:none;line-height:0}
@@ -581,8 +582,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <script>
 const $=s=>document.querySelector(s), fmt=n=>'₦'+Math.round(+n||0).toLocaleString('en-NG');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const logoSVG=(s=34,light=false)=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M64 14a38 38 0 0 1 22 30" stroke="#F5B800" stroke-width="8" stroke-linecap="round"/><path d="M86 64a38 38 0 0 1-30 22" stroke="#B8E62E" stroke-width="8" stroke-linecap="round"/><path d="M36 86a38 38 0 0 1-22-30" stroke="#16A34A" stroke-width="8" stroke-linecap="round"/><path d="M14 36a38 38 0 0 1 30-22" stroke="#16A34A" stroke-width="8" stroke-linecap="round" opacity=".5"/><circle cx="50" cy="12" r="9" fill="${light?'#fff':'#B8E62E'}"/><circle cx="83" cy="69" r="9" fill="#F5B800"/><circle cx="17" cy="69" r="9" fill="#16A34A"/></svg>`;
-const logo=(s=34,light=false,fs=26)=>`<span class="logo" style="font-size:${fs}px;color:${light?'#fff':'var(--ink)'}">${logoSVG(s,light)}orbita</span>`;
+const logoSVG=(s=34,light=false)=>`<svg width="${Math.round(s*1.2)}" height="${s}" viewBox="0 0 120 100" fill="none" aria-hidden="true"><path d="M76.5 25.4A33 33 0 1 0 91.4 43.8" stroke="${light?'#fff':'#063B32'}" stroke-width="16"/><path d="M2 80C16 58 60 38 116 28C68 42 34 60 21 77C14 86 28 93 54 96C30 97 8 91 2 80Z" fill="#1FC24B"/><circle cx="98" cy="22" r="8.5" fill="#1FC24B"/></svg>`;
+const logo=(s=34,light=false,fs=26)=>`<span class="logo" style="font-size:${fs}px;color:${light?'#fff':'var(--ink)'}" role="img" aria-label="Orbita">${logoSVG(Math.round(fs*1.5),light)}<span>rb<span class="idot">ı</span>ta</span></span>`;
 const orbitLoader=(s=58,onDark=false)=>`<span class="orbit-loader${onDark?' on-dark':''}" style="--s:${s}px" role="img" aria-label="Loading"><span class="orbit-ring"></span><span class="orbit-track trail"><span class="orbit-shape"></span></span><span class="orbit-track"><span class="orbit-shape"></span></span><span class="orbit-core"></span></span>`;
 /* ===== Orbita state: real data from Supabase; only device prefs are local ===== */
 const prefs=JSON.parse(localStorage.getItem('orbita-prefs')||'null')||{};
@@ -869,7 +870,7 @@ const myName=()=>S.profile?esc(S.profile.full_name):'';
 const myInitials=()=>S.profile?initials(S.profile.full_name):'';
 const payoutAcct=()=>S.profile&&S.profile.payout_account_masked?
  esc((S.profile.payout_bank||'Bank')+' '+S.profile.payout_account_masked):'No payout account set';
-function splash(){$('#splash').innerHTML=`${logoSVG(96,true)}<div class="word">orbita</div><div class="tag">Collective Saving. Greater Together.</div>${orbitLoader(46,true)}<div class="sim">Working prototype · test mode, no real money moves</div>`;
+function splash(){$('#splash').innerHTML=`${logo(64,true,54)}<div class="tag">Collective Saving. Greater Together.</div>${orbitLoader(46,true)}<div class="sim">Working prototype · test mode, no real money moves</div>`;
 const h=(location.hash||'').replace('#','');
 setTimeout(()=>{const sp=$('#splash');if(sp){sp.style.opacity=0;setTimeout(()=>sp.remove(),450)}
  if(session&&pendingInvite)enter('discover');
