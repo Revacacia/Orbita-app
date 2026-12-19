@@ -461,7 +461,7 @@ details.riskqa p{color:var(--mut);font-size:13.5px;line-height:1.65;padding:0 2p
 @media(min-width:1280px){.home-top{grid-template-columns:minmax(0,500px) minmax(0,1fr)}}
 @media(max-width:1100px) and (min-width:901px){.splitsec .wrap{gap:40px}.splitvisual .disc{width:400px;height:400px}.ctaband .wrap{grid-template-columns:300px 1fr;gap:40px}}
 @media(max-width:1023px){.landnav{gap:20px;padding:20px 24px}.landnav .links{gap:22px}}
-@media(min-width:1024px){.hdrlogo{display:none}.authcol .top .logo{display:none}
+@media(min-width:1024px){.hdrlogo{display:none}.authcol .top .logo{display:none}}
 /* ===== MOTION: scroll / focus / section reveals (transform+opacity only) ===== */
 :root{--ease:cubic-bezier(.22,.61,.21,1)}
 /* reveal pre-state only when JS is on; no-JS / reduced-motion stays fully visible */
@@ -645,13 +645,13 @@ let busy=false;
 async function act(fn,okMsg){if(busy)return;busy=true;
  try{const r=await fn();await loadData(true);if(okMsg)toast(typeof okMsg==='function'?okMsg(r):okMsg);return r}
  catch(e){toast(e.message);render()}finally{busy=false}}
-/* Shared seeded demo is read/preview-only: one judge must not mutate the
+/* Shared seeded demo is read/preview-only: one visitor must not mutate the
    seed for the next. Real accounts use the live RPC engine. */
 const demoPreview=()=>isDemoAccount();
 function demoGuard(action){
  if(!demoPreview())return false;
- showModal('Demo preview — seed protected',
-  'This shared seeded demo is preview-only, so '+action+' will not change Lekki Traders for the next judge. Create a free test account to run the live engine: contribute, deduct, lock, release payout and watch the ledger move.',
+ showModal('This demo is preview-only',
+  'Lekki Traders is a shared demo circle, so '+action+' will not change it for the next person who opens the demo. Create a free test account to run it for real: contribute, deduct, lock, release payout and watch the ledger move.',
   'Open a test account',()=>startAuth('create'));
  return true}
 function showModal(title,body,okLabel,onOk){
@@ -668,14 +668,14 @@ let guideDone=JSON.parse(localStorage.getItem('orbita-guide')||'[]');
 function guideStep(n,target,circleId){
  if(!guideDone.includes(n)){guideDone.push(n);localStorage.setItem('orbita-guide',JSON.stringify(guideDone))}
  if(circleId)curCircle=circleId;go(target)}
-function guidedPath(c0){
+function onboardingCard(c0){
  if(!demoPreview()||!c0)return '';
  const steps=[
-  [1,'See your queue place','You are in line in '+c0.name,'circle'],
-  [2,'Step through the rounds','Watch everyone move up after each payout','circle'],
-  [3,'Stress-test a default','1 miss covered · 2 misses show the honest cap gap','protect'],
-  [4,'Preview a contribution','Seed stays intact · live engine runs on your own test account','circle']];
- return '<div class="guidecard"><b>60-second judge path</b><p class="sub" style="margin-top:5px">Seeded demo data · preview-only so every judge sees the same Lekki Traders seed.</p><div class="guidesteps">'
+  [1,'Find your place in line','You are in the queue in '+c0.name,'circle'],
+  [2,'Watch the rounds move','After each payout, everyone behind moves up one place','circle'],
+  [3,'What if someone defaults?','See exactly what the guarantee pool covers — and where its cap is','protect'],
+  [4,'Try a contribution','Preview only in this demo · your own test account runs it for real','circle']];
+ return '<div class="guidecard"><b>New here? See how Orbita protects your turn</b><p class="sub" style="margin-top:5px">A quick look around this demo circle. Tap any step.</p><div class="guidesteps">'
   +steps.map(x=>'<button class="'+(guideDone.includes(x[0])?'done':'')+'" onclick="guideStep('+x[0]+',\''+x[3]+'\',\''+c0.id+'\')"><span class="n">'+(guideDone.includes(x[0])?'✓':x[0])+'</span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></button>').join('')
   +'</div></div>'}
 function solvencyCard(c){
@@ -937,7 +937,7 @@ ${phoneQuick()}
 ${phoneNav('Home')}
 </div></div>
 <div><h2>Your next payout is <span class="accent">a tap away.</span></h2>
-<p>Open the live demo and run the judge path yourself: see your queue place, step through the rounds, stress-test a default against the published cover cap, then preview a contribution without changing the shared demo seed.</p>
+<p>Open the live demo and see it yourself: find your place in the queue, step through the rounds, check what happens if someone defaults, then preview a contribution.</p>
 <div class="cta-row"><button class="btn lime" style="padding:16px 30px;border-radius:14px" onclick="enter()">Try the live demo · just your name</button><button class="btn ghost" style="padding:16px 30px;border-radius:14px" onclick="startAuth('create')">Open an account</button></div>
 <div class="proofline" style="justify-content:flex-start;margin-top:26px"><span><b>No sign-up</b> for the demo</span><i></i><span><b>Just your name</b>, then you are in</span><i></i><span><b>Test mode</b> money, honestly labelled</span></div>
 </div></div></section>
@@ -1014,7 +1014,7 @@ const hold0=c0.payout?c0.payout.holdback:c0.amount;
 const net0=c0.payout?c0.payout.net:Math.max(0,c0.pool-hold0);
 const vouchWaiting=S.circles.reduce((a,c)=>a+c.pendingCount,0);
 const firstPending=S.circles.find(c=>c.pendingCount>0);
-return `${guidedPath(c0)}<div class="home-top">${balanceCard}
+return `<div class="home-top">${balanceCard}
 <div class="nextcard"><div class="lbl">Next payout · protected to published cover</div><div class="who">${c0.next} collects ${c0.payout&&c0.payout.date?c0.payout.date:'this cycle'}</div>
 <p class="sub">${c0.name} · cycle ${c0.cycle} of ${c0.total} · ${c0.paid}/${c0.total} paid</p>
 <div class="bar"><i style="width:${c0.total?c0.paid/c0.total*100:0}%"></i></div>
@@ -1041,6 +1041,7 @@ ${vouchWaiting?`<button onclick="curCircle='${firstPending.id}';go('vouch')"><sp
 <div class="hlist">${S.wallet.txns.length?txnRows(4):'<div class="hrow2"><span><b>Nothing yet</b><small>Contributions and payouts will appear here</small></span></div>'}</div>
 <button class="protectlink" onclick="curCircle='${c0.id}';go('protect')"><span class="ic">${icon('shield',19)}</span><span>What if someone defaults?<small>Guarantee pool ${fmt(c0.guarantee)} · covers ${Math.floor(c0.guarantee/Math.max(1,c0.amount))} missed contribution${Math.floor(c0.guarantee/Math.max(1,c0.amount))===1?'':'s'} in ${c0.name}</small></span><span class="chev">›</span></button></div>
 </div></div>
+${onboardingCard(c0)}
 <p class="simnote">Test mode — no real money moves. Orbita never custodies funds; a licensed partner holds segregated accounts.</p>`}
 function circles(){return `<button class="back" onclick="go('home')">← Home</button><h2>My circles</h2><p class="sub">Every member vouched. Every turn dated and locked.</p>
 ${S.circles.length?S.circles.map(circleCard).join(''):'<div class="empty"><b>No circles yet</b>Create one, or join with an invite code.</div>'}
@@ -1369,7 +1370,7 @@ function exportStatement(){const c=S.circles.find(x=>x.id===curCircle);if(!c)ret
 const csv='member,turn,status,paid_this_cycle,trust_score\n'+c.members.map(m=>`"${m[0]}",${m[6]||''},${m[5]},${m[2]?'yes':'no'},${m[3]}`).join('\n');
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=c.rawName.replace(/\s+/g,'-')+'-statement.csv';a.click();
 toast('Statement downloaded')}
-function support(){return `<button class="back" onclick="go('profile')">← Profile</button><h2>Help & risk answers</h2><p class="sub">No fake ticket queue in this prototype. The answers judges and members ask first:</p>
+function support(){return `<button class="back" onclick="go('profile')">← Profile</button><h2>Help & risk answers</h2><p class="sub">No fake ticket queue in this prototype. The answers members ask first:</p>
 <div class="card"><b>Common questions</b>
 ${[['How is my payout protected?','Date locks at creation; holdback, voucher and guarantee pool protect it up to the published cap.'],['Why is part of my payout locked?','Holdback is refundable security, released when the circle completes.'],['What if two members default?','Cover pays to its published cap, then voucher make-good and cross-circle top-up. The gap is shown, not hidden.'],['Who holds the money?','A licensed partner bank/MFB in segregated accounts. Orbita never custodies the pool.']].map(q=>`<div class="kv"><span><b style="color:var(--ink)">${q[0]}</b><br>${q[1]}</span></div>`).join('')}</div>
 <p class="simnote">Production support and disputes launch with the licensed partner. Nothing here pretends a ticket was filed.</p>`}

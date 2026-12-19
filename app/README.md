@@ -11,8 +11,8 @@ Vercel, root directory `app`, framework Other.
 - `/#demo` — into the app (sign-in screen with one-tap demo account if signed out);
   `/#circle`, `/#discover`, `/#activity`, `/#profile` deep-link views; `/#auth` sign-in
 - Demo: name-only entry into the seeded Lekki Traders Circle, 8/10 paid.
-  The shared demo is preview-only so one judge cannot mutate the seed for
-  the next; create a test account to run live mutations.
+  The shared demo is preview-only so one visitor cannot change the demo
+  circle for the next; create a test account to run live mutations.
 - Real flows: sign up (instant, ₦200,000 test balance), create a circle
   (invite code), request to join by code, a member vouches you in, contribute
   (ledger + trust score move), release payout with holdback, owner-only
@@ -42,8 +42,10 @@ Vercel, root directory `app`, framework Other.
   the honest ₦25,000 gap beyond cap), case 1 miss-before-collecting vs
   case 2 collect-early-then-stop (holdback locked), 4-layer stack, and a
   risk Q&A (voucher defaults, who holds funds, exit, guarantee cap).
-- Judge-readiness pass (2026-12-19): guided 60-second judge path on demo
-  Home, solvency card (published cover, target 2 contributions, funding,
+- Readiness pass (2026-12-19): natural onboarding card at the bottom of
+  demo Home ("New here? See how Orbita protects your turn" — queue place,
+  rounds, default cover, contribution preview; balance and next payout
+  stay at the top), solvency card (published cover, target 2 contributions, funding,
   cap behaviour), payout claims qualified to published cover everywhere,
   dynamic landing dates, consistent Lekki numbers, Analytics tab and fake
   OTP/KYC/selfie/PIN/biometric/support-ticket theatre removed, Join +
