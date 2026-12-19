@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Orbita — Collective Saving. Greater Together.</title>
+<meta name="description" content="Orbita — the ajo account that gets your turn paid. Vouched circles, payout dates protected up to published cover, portable trust score. Collective Saving. Greater Together.">
+<!-- orbita-rebuild-dec18: desktop landing + cream interior -->
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#063B32;--deep2:#04291F;--green:#177245;--lime:#B8E62E;--lime2:#B8E62E;--limeink:#2E4D12;--gold:#F5B800;--goldink:#7A5800;--cream:#F7F8F5;--paper:#FFFFFF;--sand:#EFF2EC;--line:#E4E8E0;--ink:#14231C;--mut:#68766C;--bg:var(--cream);--panel:var(--paper);--panel2:#F1EAD9;--txt:var(--ink);--r:18px;--shadow:0 1px 2px rgba(20,35,28,.04)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:400;line-height:1.5;background:var(--cream);color:var(--ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:600}
+h1,h2,h3,h4{font-weight:700}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none;transition:transform .15s,background .15s,color .15s,border-color .15s}
+button:active{transform:scale(.985)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+input,select,textarea{font:inherit;color:var(--ink)}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.3px}
+.logo svg{flex:none}
+/* Separate loading icon: the original logo stays static; a small shape orbits a core. */
+.orbit-loader{--s:58px;position:relative;display:inline-block;width:var(--s);height:var(--s);flex:none;line-height:0}
+.orbit-loader .orbit-ring{position:absolute;inset:7%;border:1.5px dashed rgba(23,114,69,.38);border-radius:50%}
+.orbit-loader.on-dark .orbit-ring{border-color:rgba(184,230,46,.42)}
+.orbit-loader .orbit-core{position:absolute;left:50%;top:50%;width:14%;height:14%;border-radius:50%;background:var(--gold);transform:translate(-50%,-50%)}
+.orbit-loader .orbit-track{position:absolute;inset:0;animation:orbitTravel 1.5s linear infinite;will-change:transform}
+.orbit-loader .orbit-track.trail{animation-delay:-.22s;opacity:.45}
+.orbit-loader .orbit-shape{position:absolute;left:50%;top:0;width:19%;height:19%;border-radius:28%;background:var(--lime);transform:translate(-50%,0) rotate(45deg)}
+.orbit-loader .orbit-track.trail .orbit-shape{width:12%;height:12%;border-radius:50%;background:var(--gold);transform:translate(-50%,18%)}
+@keyframes orbitTravel{to{transform:rotate(360deg)}}
+.loadwrap{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:56px 20px;color:var(--mut)}
+.loadwrap b{color:var(--ink);font-size:17px}
+.loadbar{width:132px;height:4px;border-radius:99px;background:var(--sand);overflow:hidden}
+.loadbar i{display:block;height:100%;width:42%;border-radius:99px;background:var(--green);animation:orbitaLoad 1.15s ease-in-out infinite}
+@keyframes orbitaLoad{0%{transform:translateX(-110%)}55%{transform:translateX(145%)}100%{transform:translateX(320%)}}
+/* ============ LANDING (SIXPAY-spirit, Orbita identity) ============ */
+#landing{display:none;background:var(--deep2);color:#fff}
+.landnav{max-width:1240px;margin:0 auto;padding:22px 32px;display:flex;align-items:center;gap:40px}
+.landnav .links{display:flex;gap:34px;margin:0 auto}
+.landnav .links a{color:#E7EFE4;text-decoration:none;font-size:14.5px;font-weight:500}
+.landnav .links a:hover{color:var(--lime)}
+.landnav .actions{display:flex;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;border-radius:12px;padding:13px 24px;font-size:15px;text-decoration:none;border:1.5px solid transparent}
+.btn.lime{background:var(--lime);color:#14260A}.btn.lime:hover{background:#C6F04A}
+.btn.ghost{border-color:rgba(255,255,255,.45);color:#fff}.btn.ghost:hover{border-color:#fff}
+.btn.deep{background:var(--deep);color:#fff}
+.hero-land{max-width:1240px;margin:0 auto;padding:56px 32px 0;text-align:center;position:relative;overflow:hidden}
+.hero-land h1{font-size:56px;line-height:1.1;letter-spacing:-1.3px;font-weight:700;color:var(--lime);max-width:820px;margin:0 auto}
+.hero-land .sub{color:#DCE8D2;font-size:17px;line-height:1.65;max-width:560px;margin:22px auto 0}
+.hero-land .cta-row{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.hero-land .cta-row .btn{padding:15px 30px;border-radius:14px;font-size:15.5px}
+.proofline{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:22px;color:#C9D8C2;font-size:13.5px;font-weight:500;flex-wrap:wrap}
+.proofline i{width:6px;height:6px;border-radius:50%;background:var(--lime);flex:none}
+.proofline b{color:#fff;font-weight:600}
+.stage{position:relative;margin:46px auto 0;max-width:1120px}
+.stage .arc{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:620px;height:620px;border-radius:50%;background:#0A4638}
+.stage .arc2{position:absolute;left:50%;top:54px;transform:translateX(-50%);width:512px;height:512px;border-radius:50%;border:1.5px dashed rgba(184,230,46,.35)}
+.phone{position:relative;z-index:3;width:min(312px,88vw);aspect-ratio:312/648;margin:0 auto;background:#101613;border-radius:44px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.42);text-align:left;display:flex}
+.phone:before{content:"";position:absolute;right:-2.5px;top:118px;width:3px;height:64px;border-radius:3px;background:#2A332E}
+.phone:after{content:"";position:absolute;left:-2.5px;top:104px;width:3px;height:38px;border-radius:3px;background:#2A332E;box-shadow:0 48px 0 #2A332E}
+.phone .scr{flex:1;min-height:0;background:var(--cream);border-radius:35px;overflow:hidden;padding:14px 16px 12px;color:var(--ink);display:flex;flex-direction:column}
+.phone .notch{width:84px;height:22px;background:#101613;border-radius:99px;margin:0 auto 13px;flex:none}
+.phone .pnav{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-around;flex:none}
+.phone .pnav span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:500;color:#8A968C}
+.phone .pnav span.on{color:var(--deep);font-weight:600}
+.phone .pqact{display:flex;justify-content:space-between;padding:2px 4px 0;margin-top:11px}
+.phone .pqact span{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;font-weight:500;color:var(--ink)}
+.phone .pqact i{width:42px;height:42px;border-radius:14px;background:#EAF3DC;color:var(--deep);display:grid;place-items:center;font-style:normal}
+.phone .pill{min-height:44px;padding:11px 18px;font-size:14px;font-weight:600}
+.phone .member{padding:8px 0}.phone .member b{font-size:13.5px;white-space:nowrap}.phone .member small{white-space:nowrap}.phone .member .avatar{width:34px;height:34px;font-size:11.5px}
+.phone .pbal{background:var(--deep);color:#fff;border-radius:18px;padding:15px 16px;position:relative;overflow:hidden;flex:none}
+.phone .pbal:after{content:"";position:absolute;right:-52px;top:-52px;width:130px;height:130px;border:1.5px solid rgba(184,230,46,.4);border-radius:50%}
+.phone .pbal .lbl{font-size:10px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:#B9D2BC}
+.phone .pbal .big{font-size:24px;font-weight:600;letter-spacing:-.4px;margin:2px 0 4px}
+.phone .pbal .nx{font-size:11.5px;color:#DCE8D2;font-weight:500}
+.phone .pcirc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-top:11px;flex:none}
+.phone .pcirc b{font-size:14px;font-weight:600}.phone .pcirc small{color:var(--mut);display:block;margin-top:2px;font-size:11.5px;line-height:1.5}
+.phone .prow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.phone .ptrust{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:11px;flex:none}
+.phone .ptrust .score{font-size:21px;font-weight:600;letter-spacing:-.3px}
+.flank{position:absolute;z-index:2;width:232px;border-radius:20px;padding:17px;text-align:left;box-shadow:0 22px 44px rgba(0,0,0,.33)}
+.flank small{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;opacity:.65}
+.flank b{display:block;font-size:16px;font-weight:600;letter-spacing:-.2px;margin:5px 0 3px;line-height:1.3}
+.flank p{font-size:12.5px;line-height:1.55;opacity:.82}
+.flank .amt{font-size:21px;font-weight:600;letter-spacing:-.3px;margin-top:7px}
+.flank.f1{left:0;top:64px;transform:rotate(-6deg);background:var(--cream);color:var(--ink)}
+.flank.f2{left:52px;top:356px;transform:rotate(4deg);background:#F2CE6B;color:#2A1E00}
+.flank.f3{right:0;top:64px;transform:rotate(6deg);background:#DCEBC8;color:#1E3312}
+.flank.f4{right:52px;top:356px;transform:rotate(-4deg);background:#fff;color:var(--ink)}
+.avatarstack{display:flex;margin-top:12px}.avatarstack span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;border:2px solid var(--cream);margin-left:-8px;background:var(--deep);color:#fff}
+.avatarstack span:first-child{margin-left:0}.avatarstack span:nth-child(2){background:var(--gold);color:#2A1E00}.avatarstack span:nth-child(3){background:#B9D2BC;color:var(--deep)}.avatarstack span:nth-child(4){background:var(--lime);color:#14260A}
+.landsec{background:var(--cream);color:var(--ink);padding:84px 32px}
+.landsec .wrap{max-width:1160px;margin:0 auto}
+.landsec .kicker{font-size:12px;font-weight:600;letter-spacing:1.1px;text-transform:uppercase;color:var(--green)}
+.landsec h2{font-size:38px;font-weight:700;letter-spacing:-1px;line-height:1.15;margin-top:12px;max-width:640px;color:var(--ink)}
+.landsec .lead{color:var(--mut);font-size:16px;line-height:1.65;max-width:600px;margin-top:14px}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.stepcard{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+.stepcard .num{width:44px;height:44px;border-radius:50%;background:var(--deep);color:var(--lime);display:grid;place-items:center;font-weight:700;font-size:16px}
+.stepcard h3{font-size:18px;font-weight:600;letter-spacing:-.2px;margin:18px 0 8px}
+.stepcard p{color:var(--mut);font-size:14.5px;line-height:1.65}
+.trustgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.trustcard{border-radius:22px;padding:26px;background:var(--deep);color:#fff}
+.trustcard:nth-child(2){background:#fff;color:var(--ink);border:1px solid var(--line)}
+.trustcard:nth-child(3){background:#F7E7B8;color:#2A1E00}
+.trustcard .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(184,230,46,.18);color:var(--lime)}
+.trustcard:nth-child(2) .ic{background:#EAF3DC;color:var(--green)}
+.trustcard:nth-child(3) .ic{background:rgba(42,30,0,.12);color:#2A1E00}
+.trustcard h3{font-size:18px;font-weight:600;letter-spacing:-.2px;margin:18px 0 8px}
+.trustcard p{font-size:14.5px;line-height:1.65;opacity:.85}
+.landfoot{background:var(--deep2);color:#fff;padding:84px 32px 40px;text-align:center}
+.landfoot h2{font-size:40px;font-weight:700;letter-spacing:-1.1px;color:var(--lime);line-height:1.14;max-width:700px;margin:0 auto}
+.landfoot p{color:#C9D8C2;margin:18px auto 0;max-width:520px;line-height:1.65}
+.landfoot .cta-row{display:flex;gap:14px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+.landfoot .fine{margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#9FB8A4;font-size:13px;max-width:1160px;margin-left:auto;margin-right:auto;text-align:left}
+/* splash */
+#splash{position:fixed;inset:0;background:var(--deep2);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:80;transition:opacity .5s;text-align:center;padding:24px}
+#splash .tag{color:var(--lime);font-weight:600}
+#splash .sim{position:absolute;bottom:28px;font-size:12px;opacity:.6}
+#splash .word{font-size:52px;font-weight:700;letter-spacing:-1.5px;line-height:1;margin-top:2px}
+#splash .loadbar{background:rgba(255,255,255,.16);margin-top:10px}
+#splash .loadbar i{background:var(--lime)}
+/* onboarding + auth: split on desktop */
+#onb,#auth{position:fixed;inset:0;background:var(--cream);z-index:60;display:none;overflow-y:auto}
+.brandpane{display:none}
+.authcol{padding:22px 24px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;min-height:100dvh;max-width:560px;margin:0 auto;width:100%}
+#onb .top,#auth .top{display:flex;justify-content:space-between;align-items:center}
+.skip{background:var(--sand);color:var(--ink);font-weight:600;border-radius:99px;padding:9px 18px}
+.slide{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;text-align:center;align-items:center;padding:5vh 0 0}
+.slide .art{width:230px;height:230px;border-radius:50%;background:#EAF0DF;border:1px solid var(--line);display:grid;place-items:center;position:relative;color:var(--deep)}
+.slide .art:after{content:"";position:absolute;inset:17px;border:1.5px dashed rgba(23,114,69,.35);border-radius:50%}
+.slide h1{font-size:30px;font-weight:700;line-height:1.18;letter-spacing:-.5px;color:var(--ink);max-width:380px}
+.slide h1 em{font-style:normal;color:var(--green)}
+.slide p{color:var(--mut);font-size:15.5px;line-height:1.65;max-width:370px}
+.dots{display:flex;gap:7px;justify-content:center;margin:20px 0}
+.dots i{width:8px;height:8px;border-radius:99px;background:#D8CDB2;transition:.3s}
+.dots i.on{width:26px;background:var(--green)}
+.pill{background:var(--deep);color:#fff;font-weight:600;border-radius:13px;padding:13px 20px;width:100%;font-size:14.5px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.pill:hover{background:#0A4A3A}
+.pill.deep{background:var(--deep);color:#fff}.pill.deep:hover{background:#0A4A3A}
+.pill.gold{background:#F3E9C8;color:#5C4300}.pill.gold:hover{background:#EDDFAE}
+.pill:disabled{opacity:.45;cursor:default}
+.loginlink{text-align:center;margin-top:16px;color:var(--mut);font-size:14px}
+.loginlink b{color:var(--green)}
+.linkbtn{background:none;color:var(--green);font-weight:600;padding:6px}
+.authbody{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 0}
+.authbody h1{font-size:29px;font-weight:700;letter-spacing:-.5px;line-height:1.18;color:var(--ink)}
+.authbody h1 em{font-style:normal;color:var(--green)}
+.authbody .lead{color:var(--mut);font-size:15px;line-height:1.65;margin-top:10px}
+.authart{width:184px;height:184px;border-radius:50%;background:#EAF0DF;border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 24px;position:relative;color:var(--deep)}
+.authart:after{content:"";position:absolute;inset:15px;border:1.5px dashed rgba(23,114,69,.35);border-radius:50%}
+.steps{display:flex;gap:6px;margin:22px 0 2px}.steps i{height:5px;flex:1;border-radius:99px;background:#E0D5BC}.steps i.on{background:var(--green)}
+.choice{width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:11px;color:var(--ink);display:flex;gap:13px;align-items:center}
+.choice.on{border-color:var(--green);background:#EFF5E4}.choice .ic{width:44px;height:44px;border-radius:14px;background:#EAF3DC;color:var(--green);display:grid;place-items:center;flex:none}
+.choice small{color:var(--mut);display:block;margin-top:2px}.choice .radio{margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid #C9BFA4;flex:none}
+.choice.on .radio{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 4px #EFF5E4}
+.upload{border:1.5px dashed #B9C9A8;border-radius:20px;padding:24px;text-align:center;margin-top:16px;background:var(--paper);color:var(--green)}
+.pindots{display:flex;gap:16px;justify-content:center;margin:28px 0 8px}.pindots i{width:16px;height:16px;border-radius:50%;border:2px solid #C9BFA4}.pindots i.on{background:var(--green);border-color:var(--green)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:18px auto 0;width:100%}
+.keypad button{height:62px;border-radius:18px;background:var(--paper);border:1px solid var(--line);font-size:20px;font-weight:600;color:var(--ink)}
+.keypad button:active{background:#EAF3DC}
+.finger{width:150px;height:150px;border-radius:50%;background:#EAF0DF;border:1px solid var(--line);display:grid;place-items:center;margin:10px auto 24px;color:var(--deep)}
+.successmark{width:104px;height:104px;border-radius:50%;background:var(--lime);color:#14260A;display:grid;place-items:center;margin:0 auto 24px}
+.authfoot{margin-top:18px}
+/* ============ APP INTERIOR ============ */
+#app{display:none}#app.on{display:block}
+#sidebar{display:none}
+#content{min-height:100dvh}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 0;font-size:13px;font-weight:600;color:var(--ink)}
+.statusbar .sicons{display:flex;gap:6px;align-items:center}
+header .hrow{padding:14px 20px 6px;display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto;width:100%}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--deep);color:var(--lime);display:grid;place-items:center;font-weight:600;font-size:13.5px;flex:none}
+.bell{width:42px;height:42px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;position:relative;color:var(--ink)}
+.bell:after{content:"";position:absolute;top:11px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+main{padding:14px 20px 118px;max-width:1180px;margin:0 auto;width:100%}
+.viewwrap{}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+h2{font-size:24px;font-weight:600;letter-spacing:-.4px;color:var(--ink);line-height:1.2}
+.sub{color:var(--mut);font-size:14px;line-height:1.6}
+.greet{font-size:13px;color:var(--mut)}.greet b{display:block;font-size:16.5px;font-weight:600;color:var(--ink);letter-spacing:-.2px}
+.hero{background:var(--deep);color:#fff;border-radius:20px;padding:19px 20px;position:relative;overflow:hidden}
+.hero .lbl{font-size:11px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:#B9D2BC}
+.hero .big{font-size:27px;font-weight:600;letter-spacing:-.5px;margin:3px 0 4px;line-height:1.12;color:#fff}
+.hero .subline{font-size:13px;font-weight:500;color:#DCE8D2}
+.hero .chip{display:inline-block;background:rgba(184,230,46,.16);color:var(--lime);border-radius:99px;padding:5px 11px;font-size:11.5px;font-weight:500;margin-top:10px}
+.hero .trustline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:500;position:relative;z-index:1}
+.nextcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:19px 20px;box-shadow:var(--shadow)}
+.nextcard .bar{margin-top:10px}.nextcard .pill{min-height:44px;padding:11px 18px;font-size:14px;font-weight:500}
+.nextcard .lbl{font-size:11px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:var(--green)}
+.nextcard .who{font-size:17.5px;font-weight:600;letter-spacing:-.25px;line-height:1.3;margin:5px 0 2px}
+.nextcard .amt{font-size:23px;font-weight:600;letter-spacing:-.4px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:17px 18px;margin-top:13px;box-shadow:var(--shadow)}
+.sheet{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:18px;box-shadow:var(--shadow)}
+.sheet h3{font-size:16.5px;font-weight:600;letter-spacing:-.2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.row>*{min-width:0;overflow-wrap:break-word}
+.sect{margin-top:26px}.sect h3{font-size:15px;font-weight:600;letter-spacing:-.1px}
+.seeall{background:none;color:var(--green);font-weight:600;font-size:13px;padding:6px 2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:17px;box-shadow:var(--shadow)}
+.stat b{font-size:19px;font-weight:600;color:var(--ink);display:block;letter-spacing:-.3px}.stat span{font-size:12.5px;color:var(--mut)}
+.stat .ic{width:36px;height:36px;border-radius:12px;background:#EAF3DC;color:var(--green);display:grid;place-items:center;margin-bottom:10px}
+.circlecard{width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:12px;color:var(--ink);box-shadow:var(--shadow)}
+.bar{height:6px;background:#E9E1CC;border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+.tag2{font-size:11px;font-weight:600;padding:4px 10px;border-radius:99px;background:#EAF3DC;color:var(--green);white-space:nowrap}
+.tag2.gold{background:#FBEFC4;color:var(--goldink)}.tag2.grey{background:var(--sand);color:var(--mut)}
+.member{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.member>div,.hrow2>span,.menu>span,.wrow>div,.act>div,.notif>span{min-width:0;overflow-wrap:break-word}
+.tag2{flex:none}
+.member:last-child{border:0}.member .avatar{width:40px;height:40px;font-size:13px;background:#EAF3DC;color:var(--deep)}.member:nth-child(3n) .avatar{background:#FBEFC4;color:#7A5800}.member:nth-child(3n+1) .avatar{background:#E3EDE8;color:var(--deep)}
+.member small{color:var(--mut);display:block}
+.ringwrap{display:flex;align-items:center;gap:18px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;background:var(--paper);border:1px solid var(--line);color:var(--mut);font-weight:500;font-size:13px;border-radius:99px;padding:10px 17px;min-height:40px}
+.filters button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.insight{background:var(--deep);color:#fff;border-radius:20px;padding:18px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.insight b{font-size:18px;font-weight:600}.insight p{font-size:12.5px;opacity:.82;margin-top:2px}
+nav#nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:none;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:40}
+nav#nav button{flex:1;background:none;color:#8A968C;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav#nav button.on{color:var(--deep)}nav#nav svg{width:23px;height:23px}
+nav#nav .centre{flex:1;display:flex;justify-content:center}
+nav#nav .centre button{width:54px;height:54px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;margin-top:-26px;border:4px solid #fff;flex:none}
+.field{margin-top:15px}.field label{font-size:13px;font-weight:600;color:var(--ink);display:block;margin-bottom:7px}
+.field input,.field select{width:100%;padding:15px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23687766' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.split{display:flex;gap:12px;margin-top:14px}.split>div{flex:1;border-radius:18px;padding:17px}
+.stack div{border-radius:18px;padding:17px;margin-top:10px;border:1px solid var(--line);background:var(--paper)}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:112px;background:var(--deep);color:#fff;padding:14px 20px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.35s;z-index:90;max-width:92%;text-align:center;box-shadow:0 16px 36px rgba(4,41,31,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.simnote{font-size:12px;color:var(--mut);text-align:center;margin-top:18px;line-height:1.55}
+.back{background:none;font-weight:600;font-size:13px;color:var(--green);padding:0;margin-bottom:12px;display:inline-flex;gap:6px;align-items:center}
+.stage{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.stage:last-child{border:0}
+.stage .dot{width:34px;height:34px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-weight:600;flex:none;color:var(--mut)}
+.stage.done .dot{background:var(--green);color:#fff}.stage.now .dot{background:var(--gold);color:#2A1E00}
+.act{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.act:last-child{border:0}
+.act .ic{width:40px;height:40px;border-radius:13px;background:#EAF3DC;color:var(--green);display:grid;place-items:center;flex:none}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.presets button{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px 4px;font-weight:600;color:var(--ink)}
+.presets button.on{background:var(--deep);color:var(--lime);border-color:var(--deep)}
+.amtin{font-size:28px!important;font-weight:700;letter-spacing:-.4px;text-align:center;padding:18px!important}
+.wrow{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
+.wrow:last-child{border:0}.wrow .ic{width:42px;height:42px;border-radius:14px;background:#EAF3DC;display:grid;place-items:center;flex:none;color:var(--green)}
+.wrow small{color:var(--mut);display:block}.wrow .amt{font-weight:600}.wrow .amt.in{color:var(--green)}
+.srcsel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.srcsel button{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:15px;text-align:left;color:var(--ink)}
+.srcsel button.on{border-color:var(--green);background:#EFF5E4}.srcsel small{color:var(--mut);display:block;margin-top:3px}
+.menu{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;padding:15px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.menu:last-child{border:0}.menu .ic{width:42px;height:42px;border-radius:14px;background:#EAF3DC;display:grid;place-items:center;color:var(--green);flex:none}
+.menu small{color:var(--mut);display:block}.menu .chev{margin-left:auto;color:var(--mut)}
+.toggle{margin-left:auto;width:52px;height:30px;border-radius:99px;background:#D8CDB2;position:relative;flex:none}
+.toggle i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s}
+.toggle.on{background:var(--green)}.toggle.on i{left:25px}
+.qact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
+.qact button{background:none;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11.5px;font-weight:500;color:var(--ink);min-width:0;text-align:center;line-height:1.3}
+.qact .qc{width:48px;height:48px;border-radius:16px;background:#EAF3DC;color:var(--deep);display:grid;place-items:center}
+.attnpanel{background:var(--paper);border:1px solid var(--line);border-radius:20px;margin-top:26px;overflow:hidden;box-shadow:var(--shadow)}
+.attnpanel button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;color:var(--ink);padding:16px}
+.attnpanel button+button{border-top:1px solid var(--line)}
+.attnpanel .ic{width:38px;height:38px;border-radius:12px;background:#FBEFC4;color:var(--goldink);display:grid;place-items:center;flex:none}
+.attnpanel .ic.lime{background:#EAF3DC;color:var(--green)}
+.attnpanel b{font-size:14px;font-weight:600}.attnpanel small{color:var(--mut);display:block;font-size:12.5px;margin-top:1px}
+.attnpanel .chev{margin-left:auto;color:var(--mut)}
+.hsect{margin-top:26px}.hsect h3{font-size:15px;font-weight:600;letter-spacing:-.1px}
+.hlist{margin-top:6px}
+.hrow2{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;color:var(--ink);padding:15px 2px;border-bottom:1px solid var(--line)}
+.hrow2:last-child{border-bottom:0}
+.hrow2 .ic{width:42px;height:42px;border-radius:14px;background:#EAF3DC;color:var(--deep);display:grid;place-items:center;flex:none}
+.hrow2 b{font-size:14px;font-weight:600}.hrow2 small{color:var(--mut);display:block;font-size:12.5px;margin-top:1px}
+.hrow2 .amt{margin-left:auto;font-weight:600;font-size:14px;text-align:right;flex:none;padding-left:8px}
+.hrow2 .amt small{font-weight:500}.hrow2 .amt.in{color:var(--green)}
+.protectlink{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;color:var(--ink);padding:16px 2px 4px;font-size:14px;font-weight:600}
+.protectlink .ic{width:38px;height:38px;border-radius:12px;background:#EAF3DC;color:var(--green);display:grid;place-items:center;flex:none}
+.protectlink small{color:var(--mut);display:block;font-weight:500;font-size:12.5px;margin-top:1px}
+.protectlink .chev{margin-left:auto;color:var(--mut)}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv:last-child{border:0}.kv span{color:var(--mut)}.kv b{text-align:right;font-weight:600}
+.slot{width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:11px;color:var(--ink)}
+.slot.on{border-color:var(--green);background:#EFF5E4}.slot.locked{opacity:.55}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:#177245;flex:none;margin-top:1px}
+.notif{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none;color:var(--ink)}
+.notif:last-child{border:0}.notif .ic{width:42px;height:42px;border-radius:14px;background:#FBEFC4;display:grid;place-items:center;flex:none;color:var(--goldink)}
+.notif small{color:var(--mut);display:block}.unread{width:9px;height:9px;border-radius:50%;background:var(--green);margin-left:auto;flex:none;margin-top:6px}
+textarea{width:100%;padding:15px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit;min-height:96px;resize:vertical}
+.searchbar{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 15px;margin-top:16px;color:var(--mut)}
+.searchbar input{flex:1;background:none;border:0;color:var(--ink);padding:15px 0;outline:none;min-width:0}
+.searchbar input::placeholder{color:var(--mut)}
+.dcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:19px;margin-top:12px;box-shadow:var(--shadow)}
+.dcard.invite{border-color:#E4C766;background:#FFFBEC}
+.dmeta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.dmeta div{background:#F2F4EF;border-radius:14px;padding:11px 12px}
+.dmeta b{display:block;font-size:13.5px;font-weight:600;color:var(--ink);overflow-wrap:break-word}.dmeta span{font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.3px}
+.seats{display:flex;align-items:center;gap:8px;margin-top:13px;font-size:12.5px;color:var(--mut);font-weight:500}
+.seats .bar{flex:1;margin:0}
+.empty{border:1.5px dashed #B9C9A8;border-radius:var(--r);padding:26px 20px;text-align:center;margin-top:14px;color:var(--mut);background:var(--paper)}
+.empty b{color:var(--ink);font-weight:600;display:block;margin-bottom:5px}
+.cols2{display:block}
+.home-top{display:block}.home-cols{display:block}
+/* demo guest + turn queue + risk cover */
+.demobadge{display:inline-flex;align-items:center;gap:6px;background:#EAF3DC;color:var(--green);font-size:11px;font-weight:600;border-radius:99px;padding:4px 10px}
+.queuectl{display:flex;align-items:center;gap:8px;margin:14px 0 4px}
+.queuectl button{flex:none;background:var(--sand);color:var(--ink);font-weight:600;font-size:13px;border-radius:11px;padding:10px 13px;min-height:42px}
+.queuectl button:disabled{opacity:.4}
+.queuectl .qround{flex:1;text-align:center;font-weight:600;font-size:14px}
+.queuectl .qround small{display:block;color:var(--mut);font-weight:500;font-size:11.5px}
+.qrow{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:14px;border:1px solid transparent;animation:queueIn .45s var(--ease) backwards}
+.qrow+.qrow{margin-top:4px}
+.qrow .qpos{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:13px;background:var(--sand);color:var(--mut);flex:none}
+.qrow.now{background:#EAF3DC;border-color:#B9D2BC}
+.qrow.now .qpos{background:var(--deep);color:var(--lime)}
+.qrow.done{opacity:.58}
+.qrow.done .qpos{background:var(--green);color:#fff}
+.qrow .qmain{flex:1;min-width:0}.qrow .qmain b{font-size:14px}
+.qrow .qmain small{color:var(--mut);display:block;font-size:12.5px;line-height:1.45}
+.qchips{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
+.moveup{flex:none;background:#FFF3D6;color:var(--goldink);font-size:11px;font-weight:600;border-radius:99px;padding:4px 9px;white-space:nowrap}
+@keyframes queueIn{from{opacity:0;transform:translateY(10px)}}
+.queueflow{background:var(--deep);color:#fff;border-radius:16px;padding:15px 16px;margin-top:14px}
+.queueflow b{font-size:14.5px}.queueflow p{color:#DCE8D2;font-size:13px;line-height:1.6;margin-top:4px}
+.riskgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.riskcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:17px;box-shadow:var(--shadow)}
+.riskcard h3{font-size:15px;font-weight:600;letter-spacing:-.1px}
+.riskcard p{color:var(--mut);font-size:13.5px;line-height:1.65;margin-top:6px}
+.coverbar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:#F3D9D7;margin-top:14px}
+.coverbar i{display:block;height:100%}
+.coverbar .paid{background:var(--green)}.coverbar .pool{background:var(--gold)}
+.coverlegend{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px;font-size:12px;color:var(--mut);font-weight:500}
+.coverlegend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(--green)}
+.coverlegend .pool:before{background:var(--gold)}.coverlegend .gap:before{background:#E5A19C}
+.missedctl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.missedctl button{background:var(--sand);color:var(--ink);font-weight:600;font-size:13px;border-radius:99px;padding:10px 15px;min-height:42px}
+.missedctl button.on{background:var(--deep);color:#fff}
+details.riskqa{border-bottom:1px solid var(--line);padding:4px 0}
+details.riskqa:last-child{border:0}
+details.riskqa summary{cursor:pointer;font-weight:600;font-size:14px;padding:11px 2px;list-style:none}
+details.riskqa summary::-webkit-details-marker{display:none}
+details.riskqa summary:after{content:"+";float:right;color:var(--green);font-weight:600}
+details.riskqa[open] summary:after{content:"–"}
+details.riskqa p{color:var(--mut);font-size:13.5px;line-height:1.65;padding:0 2px 13px}
+@media(max-width:767px){.riskgrid{grid-template-columns:1fr}.queuectl button{padding:10px 11px}}
+
+/* split feature + CTA band + footer */
+.splitsec{background:#fff;color:var(--ink);padding:88px 32px;overflow:hidden}
+.splitsec .wrap{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.splitsec h2{font-size:38px;font-weight:700;letter-spacing:-1px;line-height:1.15}
+.splitsec h2 .accent{color:var(--green)}
+.splitsec .lead{color:var(--mut);font-size:16px;line-height:1.65;margin-top:14px;max-width:480px}
+.ticklist{margin-top:28px;display:flex;flex-direction:column;gap:16px}
+.ticklist div{display:flex;gap:13px;align-items:flex-start;font-size:15.5px;line-height:1.6}
+.ticklist .tick{width:26px;height:26px;border-radius:50%;background:#EAF3DC;color:var(--green);display:grid;place-items:center;flex:none;font-weight:600;font-size:14px}
+.ticklist b{display:block;font-weight:600}
+.ticklist span{color:var(--mut)}
+.splitvisual{position:relative;display:flex;justify-content:center;padding:28px 0}
+.splitvisual .disc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:440px;height:440px;border-radius:50%;background:#CDE8D8}
+.splitvisual .phone{width:min(288px,86vw)}
+.ctaband{background:var(--deep2);color:#fff;padding:76px 32px;overflow:hidden}
+.ctaband .wrap{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:320px 1fr;gap:64px;align-items:center}
+.ctaband .phone{width:min(288px,86vw)}
+.ctaband h2{font-size:42px;font-weight:700;letter-spacing:-1.2px;line-height:1.13;color:#fff}
+.ctaband h2 .accent{color:var(--lime)}
+.ctaband p{color:#C9D8C2;line-height:1.7;margin-top:16px;max-width:520px;font-size:16.5px}
+.ctaband .cta-row{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.footcols{background:#fff;color:var(--ink);padding:64px 32px 34px}
+.footcols .wrap{max-width:1160px;margin:0 auto}
+.footgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:40px}
+.footgrid h4{font-size:13px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
+.footgrid a,.footgrid button{display:block;color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500;padding:7px 0;text-align:left}
+.footgrid a:hover,.footgrid button:hover{color:var(--green)}
+.footgrid p{color:var(--mut);font-size:14px;line-height:1.65;margin-top:12px;max-width:300px}
+.footfine{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:13px;line-height:1.6}
+@media(max-width:900px){
+ .splitsec{padding:60px 20px}.splitsec .wrap{grid-template-columns:1fr;gap:44px}
+ .splitsec h2{font-size:30px}.splitvisual .disc{width:min(430px,92vw);height:min(430px,92vw)}
+ .ctaband{padding:60px 20px}.ctaband .wrap{grid-template-columns:1fr;gap:44px}
+ .ctaband h2{font-size:32px}.ctaband .phone{margin:0 auto}
+ .footcols{padding:52px 20px 30px}.footgrid{grid-template-columns:1fr 1fr;gap:32px 24px}
+}
+
+/* ===== tablet ===== */
+@media(min-width:768px) and (max-width:1023px){
+ main{padding:20px 32px 118px}
+ .home-top{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+ .nextcard{margin-top:0}
+ #disclist{display:grid;grid-template-columns:1fr 1fr;gap:14px}#disclist .sect{grid-column:1/-1}
+ .steps3,.trustgrid{grid-template-columns:1fr}
+ .flank{display:none}
+ .hero-land h1{font-size:48px}
+}
+/* ===== desktop app ===== */
+@media(min-width:1024px){
+ #app{display:none}
+ #app.on{display:grid;grid-template-columns:272px 1fr;min-height:100dvh}
+ #sidebar{display:flex;flex-direction:column;background:#fff;color:var(--ink);border-right:1px solid var(--line);padding:28px 20px 22px;position:sticky;top:0;height:100dvh}
+ #sidebar .snav{margin-top:38px;display:flex;flex-direction:column;gap:4px}
+ #sidebar .snav button{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;color:#4C5A50;font-weight:500;font-size:14.5px;text-align:left;width:100%}
+ #sidebar .snav button:hover{background:#F2F4EF;color:var(--ink)}
+ #sidebar .snav button.on{background:var(--deep);color:#fff}
+ #sidebar .createbtn{margin-top:16px;background:#EAF3DC;color:var(--deep);border:1.5px dashed #A9C69A;border-radius:13px;padding:13px 15px;font-weight:600;display:flex;gap:11px;align-items:center;width:100%}
+ #sidebar .trustmini{margin-top:auto;background:var(--deep);border:1px solid rgba(184,230,46,.25);border-radius:16px;padding:15px 16px}
+ #sidebar .trustmini .lbl{font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#B9D2BC}
+ #sidebar .trustmini .score{font-size:24px;font-weight:600;letter-spacing:-.5px;color:#fff;line-height:1.1}
+ #sidebar .trustmini small{color:#C9D8C2;display:block;font-size:12px;line-height:1.5}
+ #sidebar .userrow{display:flex;align-items:center;gap:11px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+ #sidebar .userrow b{font-size:14px;font-weight:600;display:block}#sidebar .userrow small{color:var(--mut);font-size:12px}
+ #sidebar .websitelink{margin-top:12px;color:var(--mut);font-size:13px;font-weight:600;text-align:left;padding:4px 2px}
+ #sidebar .websitelink:hover{color:var(--green)}
+ nav#nav{display:none!important}
+ .statusbar{display:none}
+ header .hrow{padding:26px 40px 4px}
+ main{padding:16px 40px 64px}
+ h2{font-size:27px}
+ .home-top{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+ .hero .big{font-size:31px}
+ .hero{padding:21px 22px}
+ .nextcard{padding:21px 22px}
+ .qact{max-width:520px}
+ .home-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:start}
+ .cols2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+ .cols2.wide-left{grid-template-columns:1.3fr 1fr}
+ #disclist{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+ #disclist .sect{grid-column:1/-1;margin-top:20px}
+ #disclist .dcard{margin-top:0}
+ .slotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ .slotgrid .slot{margin-top:0}
+ .narrow{max-width:680px}
+ .toast{bottom:36px}
+ /* auth/onb split */
+ #onb.on,#auth.on{display:grid!important;grid-template-columns:1fr 1fr}
+ .brandpane{display:flex;flex-direction:column;justify-content:space-between;background:var(--deep2);color:#fff;padding:40px 48px;position:relative;overflow:hidden}
+ .brandpane:after{content:"";position:absolute;right:-160px;bottom:-160px;width:420px;height:420px;border:1.5px solid rgba(184,230,46,.35);border-radius:50%}
+ .brandpane:before{content:"";position:absolute;right:-90px;bottom:-90px;width:280px;height:280px;border:1.5px dashed rgba(184,230,46,.25);border-radius:50%}
+ .brandpane h2{color:var(--lime);font-size:40px;font-weight:700;letter-spacing:-1.1px;line-height:1.14;max-width:480px;position:relative;z-index:1}
+ .brandpane p{color:#C9D8C2;line-height:1.7;max-width:440px;margin-top:16px;position:relative;z-index:1}
+ .brandpane .proof{display:flex;flex-direction:column;gap:13px;position:relative;z-index:1}
+ .brandpane .proof div{display:flex;gap:12px;align-items:center;font-weight:600;font-size:15px}
+ .brandpane .proof .ic{width:38px;height:38px;border-radius:12px;background:rgba(184,230,46,.15);color:var(--lime);display:grid;place-items:center;flex:none}
+ .authcol{padding:34px 48px 40px;justify-content:center}
+}
+/* ===== mobile landing ===== */
+@media(max-width:400px){.dmeta{gap:8px}.dmeta div{padding:9px 10px}.dmeta b{font-size:12.5px}.qact .qc{width:44px;height:44px}.qact button{font-size:11px}main{padding-left:16px;padding-right:16px}header .hrow{padding-left:16px;padding-right:16px}.hero,.nextcard{padding:17px}}
+@media(max-width:767px){
+ .landnav{padding:18px 20px;gap:16px}
+ .landnav .links{display:none}
+ .landnav .actions{margin-left:auto}
+ .landnav .btn{padding:11px 16px;font-size:14px}
+ .landnav .btn.ghost{border:0;padding:11px 6px}
+ .hero-land{padding:40px 20px 0}
+ .hero-land h1{font-size:37px;letter-spacing:-1px;line-height:1.12}
+ .hero-land .sub{font-size:15.5px}
+ .stage{margin-top:38px;padding-bottom:52px}
+ .stage .arc{width:min(430px,112vw);height:min(430px,112vw);top:26px}
+ .stage .arc2{width:min(350px,92vw);height:min(350px,92vw);top:62px}
+ .flank{display:none}
+ .landsec{padding:60px 20px}.landsec h2{font-size:30px}
+ .steps3,.trustgrid{grid-template-columns:1fr}
+ .landfoot{padding:60px 20px 32px}.landfoot h2{font-size:32px}
+ main{padding-bottom:118px}
+ .nextcard{margin-top:14px}
+ .dmeta{grid-template-columns:1fr 1fr 1fr}
+ .grid2{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1280px){.home-top{grid-template-columns:minmax(0,500px) minmax(0,1fr)}}
+@media(max-width:1100px) and (min-width:901px){.splitsec .wrap{gap:40px}.splitvisual .disc{width:400px;height:400px}.ctaband .wrap{grid-template-columns:300px 1fr;gap:40px}}
+@media(max-width:1023px){.landnav{gap:20px;padding:20px 24px}.landnav .links{gap:22px}}
+@media(min-width:1024px){.hdrlogo{display:none}.authcol .top .logo{display:none}
+/* ===== MOTION: scroll / focus / section reveals (transform+opacity only) ===== */
+:root{--ease:cubic-bezier(.22,.61,.21,1)}
+/* reveal pre-state only when JS is on; no-JS / reduced-motion stays fully visible */
+html.js .rv{opacity:0;transform:translate(var(--rx,0px),var(--ry,26px)) scale(var(--rs,1));transition:opacity .7s ease var(--d,0s),transform .85s var(--ease) var(--d,0s)}
+html.js .rv.in{opacity:1;transform:translate(0,0) scale(1)}
+html.js .rv-word{display:inline-block;opacity:0;transform:translateY(20px);transition:opacity .6s ease var(--d,0s),transform .75s var(--ease) var(--d,0s)}
+html.js .rv-word.in{opacity:1;transform:none}
+/* hero stage pieces keep their centring transforms */
+html.js .stage .arc.rv{transform:translateX(-50%) scale(.92)}
+html.js .stage .arc2.rv{transform:translateX(-50%) scale(.9)}
+html.js .stage .arc.rv.in,html.js .stage .arc2.rv.in{transform:translateX(-50%) scale(1)}
+html.js .splitvisual .disc.rv{transform:translate(-50%,-50%) scale(.86)}
+html.js .splitvisual .disc.rv.in{transform:translate(-50%,-50%) scale(1)}
+html.js .stage .phone.rv{transform:translateY(calc(46px + var(--phone-y,0px))) scale(.96)}
+html.js .stage .phone.rv.in{transform:translateY(var(--phone-y,0px)) scale(1)}
+html.js .stage .phone.rv.parallax-ready{transition:opacity .7s ease,transform .18s linear}
+/* flank cards: slide in with tilt settling, then gentle float; parallax via vars */
+.flank.f1{--rot:-6deg;--fx:-58px;--psign:1}
+.flank.f2{--rot:4deg;--fx:-58px;--psign:1}
+.flank.f3{--rot:6deg;--fx:58px;--psign:-1}
+.flank.f4{--rot:-4deg;--fx:58px;--psign:-1}
+html.js .flank.rv{opacity:0;transition:none;transform:rotate(var(--rot,0deg))}
+html.js .flank.rv.in{opacity:1;animation:flankIn .95s var(--ease) var(--d,0s) both,flankFloat 7s ease-in-out calc(var(--d,0s) + 1s) infinite alternate}
+html.js .flank.f2.rv.in,html.js .flank.f4.rv.in{animation-duration:.95s,8.5s}
+@keyframes flankIn{from{opacity:0;transform:translate(var(--fx,0px),30px) rotate(calc(var(--rot,0deg)*2.4)) scale(.94)}to{opacity:1;transform:translate(calc(var(--flank-x,0px)*var(--psign,1)),var(--flank-y,0px)) rotate(var(--rot,0deg))}}
+@keyframes flankFloat{from{transform:translate(calc(var(--flank-x,0px)*var(--psign,1)),var(--flank-y,0px)) rotate(var(--rot,0deg))}to{transform:translate(calc(var(--flank-x,0px)*var(--psign,1)),calc(var(--flank-y,0px) - 8px)) rotate(var(--rot,0deg))}}
+/* connector line draws across step / trust grids */
+.steps3,.trustgrid{position:relative}
+.steps3:before,.trustgrid:before{content:"";position:absolute;top:-24px;left:2px;right:2px;height:2px;border-radius:2px;background:var(--green);opacity:.35;transform:scaleX(0);transform-origin:left;transition:transform 1.15s var(--ease) .25s}
+#how.in .steps3:before,#trust.in .trustgrid:before{transform:scaleX(1)}
+/* hover lifts + press feedback */
+.btn{transition:transform .18s var(--ease),background .15s,border-color .15s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn:active{transform:scale(.98)}
+.stepcard,.trustcard,.dcard,.circlecard,.stat,.ccard,.choice,.slot,.srcsel button,.presets button,.filters button{transition:transform .22s var(--ease),box-shadow .22s var(--ease),background .15s,border-color .15s}
+.stepcard:hover,.trustcard:hover,.dcard:hover,.circlecard:hover,.stat:hover,.ccard:hover,.choice:hover,.slot:hover,.srcsel button:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,35,28,.11)}
+.presets button:hover,.filters button:hover{transform:translateY(-2px)}
+.landnav .links a{position:relative;padding-bottom:4px;transition:color .15s}
+.landnav .links a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease)}
+.landnav .links a:hover:after,.landnav .links a:focus-visible:after{transform:scaleX(1)}
+.footgrid a,.footgrid button{transition:color .15s,transform .2s var(--ease)}
+.footgrid a:hover,.footgrid button:hover{transform:translateX(3px)}
+/* app interior motion */
+.viewwrap{animation:viewIn .26s ease backwards}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}}
+html.js .app-rv{animation:appRise .52s var(--ease) var(--d,0s) backwards}
+@keyframes appRise{from{opacity:0;transform:translateY(16px)}}
+.bar i{transition:width 1s var(--ease) var(--bd,0s)}
+.ringwrap svg circle{transition:stroke-dasharray 1.05s var(--ease) .15s}
+@keyframes barGrow{from{transform:scaleY(0)}}
+.qact .qc{transition:transform .18s var(--ease),background .15s}
+.qact button:hover .qc{transform:translateY(-3px)}
+.qact button:active .qc{transform:scale(.9)}
+.hrow2,.menu,.notif,.protectlink,.attnpanel button{transition:transform .2s var(--ease),color .15s}
+.hrow2:hover,.menu:hover,.notif:hover,.protectlink:hover{transform:translateX(3px)}
+.attnpanel button:hover{transform:translateX(2px)}
+nav#nav button{position:relative;transition:color .2s}
+nav#nav button.on:after{content:"";position:absolute;left:50%;bottom:1px;width:18px;height:3px;border-radius:3px;background:var(--green);transform:translateX(-50%);animation:indIn .3s var(--ease) backwards}
+@keyframes indIn{from{transform:translateX(-50%) scaleX(0);opacity:0}}
+#sidebar .snav button{position:relative;transition:background .18s,color .18s,transform .18s var(--ease)}
+#sidebar .snav button:hover{transform:translateX(2px)}
+#sidebar .snav button.on:before{content:"";position:absolute;left:0;top:22%;height:56%;width:4px;border-radius:4px;background:var(--lime);animation:sideIn .32s var(--ease) backwards}
+@keyframes sideIn{from{transform:scaleY(0);opacity:0}}
+.toast{transition:opacity .38s ease,transform .42s cubic-bezier(.22,1,.36,1);transform:translate(-50%,16px) scale(.96)}
+.toast.show{transform:translate(-50%,0) scale(1)}
+#auth.on .authbody>*,#onb.on .slide>*{animation:appRise .55s var(--ease) backwards}
+#auth.on .authbody>*:nth-child(2),#onb.on .slide>*:nth-child(2){animation-delay:.07s}
+#auth.on .authbody>*:nth-child(3),#onb.on .slide>*:nth-child(3){animation-delay:.14s}
+#auth.on .authbody>*:nth-child(4){animation-delay:.21s}
+#auth.on .authbody>*:nth-child(5){animation-delay:.28s}
+/* ===== FOCUS: visible ring + lift everywhere, never bare outline:none ===== */
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--green);outline-offset:2px;box-shadow:0 0 0 5px rgba(184,230,46,.5)}
+.landnav :focus-visible,.hero-land :focus-visible,.ctaband :focus-visible,.brandpane :focus-visible{outline-color:var(--lime);box-shadow:0 0 0 5px rgba(184,230,46,.35)}
+.btn:focus-visible,.pill:focus-visible{transform:translateY(-2px) scale(1.02)}
+.stepcard:focus-visible,.trustcard:focus-visible,.dcard:focus-visible,.circlecard:focus-visible,.ccard:focus-visible,.choice:focus-visible,.slot:focus-visible,.srcsel button:focus-visible,.presets button:focus-visible,.filters button:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,35,28,.11),0 0 0 5px rgba(184,230,46,.5)}
+.hrow2:focus-visible,.menu:focus-visible,.notif:focus-visible,.protectlink:focus-visible{transform:translateX(3px)}
+.qact button:focus-visible .qc{transform:translateY(-3px)}
+.field:focus-within label{color:var(--green)}
+.field input,.field select,textarea{transition:border-color .18s,box-shadow .18s}
+.field input:focus,.field select:focus,textarea:focus:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(184,230,46,.45)}
+.searchbar{transition:border-color .18s,box-shadow .18s}
+.searchbar:focus-within{border-color:var(--green);box-shadow:0 0 0 4px rgba(184,230,46,.45)}
+.searchbar input:focus-visible{outline:none;box-shadow:none}/* ring shown on .searchbar:focus-within */
+.card:focus-within,.sheet:focus-within,.dcard:focus-within,.check:focus-within{border-color:#B9C9A8;box-shadow:0 0 0 4px rgba(184,230,46,.35)}
+.toggle:focus-visible{outline-offset:3px}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+ html.js .rv,html.js .rv-word,html.js .flank.rv{opacity:1!important;transform:none!important}
+ html.js .stage .arc.rv,html.js .stage .arc2.rv{transform:translateX(-50%)!important}
+ html.js .splitvisual .disc.rv{transform:translate(-50%,-50%)!important}
+ html.js .flank.rv{transform:rotate(var(--rot,0deg))!important}
+ .steps3:before,.trustgrid:before{transform:scaleX(1)}
+}
+
+
+
+.guidecard{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.guidesteps{display:grid;gap:8px;margin-top:12px}
+.guidesteps button{display:flex;gap:10px;align-items:center;text-align:left;background:#F7F5EE;border:1px solid var(--line);border-radius:13px;padding:11px 12px;color:var(--ink)}
+.guidesteps .n{width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.guidesteps button.done .n{background:var(--green)}
+.guidesteps small{display:block;color:var(--mut);margin-top:2px}
+.modalwrap{position:fixed;inset:0;background:rgba(20,35,28,.55);display:grid;place-items:center;z-index:99;padding:18px}
+.modalcard{background:#fff;border-radius:20px;padding:22px;max-width:430px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.modalcard h3{margin:0 0 8px}.modalcard p{color:var(--mut);line-height:1.55}
+.modalrow{display:flex;gap:10px;margin-top:18px}.modalrow button{flex:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="landing"></div>
+<div id="splash"></div>
+<section id="onb"></section>
+<section id="auth"></section>
+<div id="app">
+<aside id="sidebar"></aside>
+<div id="content"><header id="hdr"></header><main id="main"></main></div>
+</div>
+<nav id="nav"></nav>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), fmt=n=>'₦'+Math.round(+n||0).toLocaleString('en-NG');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const logoSVG=(s=34,light=false)=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M64 14a38 38 0 0 1 22 30" stroke="#F5B800" stroke-width="8" stroke-linecap="round"/><path d="M86 64a38 38 0 0 1-30 22" stroke="#B8E62E" stroke-width="8" stroke-linecap="round"/><path d="M36 86a38 38 0 0 1-22-30" stroke="#16A34A" stroke-width="8" stroke-linecap="round"/><path d="M14 36a38 38 0 0 1 30-22" stroke="#16A34A" stroke-width="8" stroke-linecap="round" opacity=".5"/><circle cx="50" cy="12" r="9" fill="${light?'#fff':'#B8E62E'}"/><circle cx="83" cy="69" r="9" fill="#F5B800"/><circle cx="17" cy="69" r="9" fill="#16A34A"/></svg>`;
+const logo=(s=34,light=false,fs=26)=>`<span class="logo" style="font-size:${fs}px;color:${light?'#fff':'var(--ink)'}">${logoSVG(s,light)}orbita</span>`;
+const orbitLoader=(s=58,onDark=false)=>`<span class="orbit-loader${onDark?' on-dark':''}" style="--s:${s}px" role="img" aria-label="Loading"><span class="orbit-ring"></span><span class="orbit-track trail"><span class="orbit-shape"></span></span><span class="orbit-track"><span class="orbit-shape"></span></span><span class="orbit-core"></span></span>`;
+/* ===== Orbita state: real data from Supabase; only device prefs are local ===== */
+const prefs=JSON.parse(localStorage.getItem('orbita-prefs')||'null')||{};
+let S={score:500,tier:'New',profile:null,activity:[],circles:[],pendingJoins:[],
+ wallet:{available:0,locked:[],txns:[]},payoutsDone:{},contributed:{},
+ sec:Object.assign({hide:true,frozen:false},prefs.sec||{}),
+ notifPrefs:Object.assign({due:true,payout:true,vouch:true,score:false},prefs.notifPrefs||{}),
+ notifs:[],mandates:[],joinRequests:[],inviteState:{},defaulted:false,
+ trustStats:{paid:0,missed:0,vouches:0},ledger:[],trustEvents:[]};
+const save=()=>localStorage.setItem('orbita-prefs',JSON.stringify({sec:S.sec,notifPrefs:S.notifPrefs}));
+/* Demo guest: no sign-up. We only ask a name, keep it on this device, and
+   use it across the dashboard instead of the seeded demo profile name. */
+let demoName=(localStorage.getItem('orbita-demo-name')||'').trim();
+let pendingView=null,queueCycle={},riskMissed={};
+const isDemoProfile=p=>!!p&&p.email==='demo@orbita.test';
+const isDemoAccount=()=>isDemoProfile(S.profile)||(session&&session.user&&session.user.email==='demo@orbita.test');
+function setDemoName(name){demoName=String(name||'').trim().replace(/\s+/g,' ').slice(0,40);
+ if(demoName)localStorage.setItem('orbita-demo-name',demoName);else localStorage.removeItem('orbita-demo-name');
+ return demoName}
+const lockedTotal=()=>S.wallet.locked.reduce((a,l)=>a+l.amount,0);
+const inCircles=()=>S.circles.reduce((a,c)=>a+c.amount*c.cycle,0);
+let view='home',curCircle=null,onbI=0,anaFilter='All',pendingCreate=null,selSlot=2,consent=false,curReceipt=null,discFilter='All',discQuery='';
+const slides=[['We strengthen the <em>circle</em> you already trust.','Orbita is the modern trust and collective-savings platform for Ajo, Esusu, Adashe and community savings groups.'],
+['Your turn, <em>protected</em>.','Nobody joins without a vouch. A refundable holdback and guarantee pool protect payout dates up to the published guarantee cover if a member defaults.'],
+['Build your <em>financial trust</em>.','Every on-time contribution grows a portable trust score that unlocks earlier turns, bigger circles and smaller holdbacks.']];
+/* ===== Supabase data layer: plain fetch, no SDK =====
+   Publishable key is a public client key; row-level security protects data. */
+const SB_URL='https://fqfdvqodysqygrumpaag.supabase.co';
+const SB_KEY='sb_publishable_lAwJFtfKEMCrlIcD2aSODA_vEeON_Wx';
+let session=JSON.parse(localStorage.getItem('orbita-session')||'null');
+let DB={state:'idle',error:null};let lastLoad=0;
+const setSession=s=>{session=s;if(s)localStorage.setItem('orbita-session',JSON.stringify(s));else localStorage.removeItem('orbita-session')};
+async function sbFetch(path,opts={},retry=true){
+ const headers=Object.assign({'apikey':SB_KEY,'Content-Type':'application/json',
+  'Authorization':'Bearer '+((session&&session.access_token)||SB_KEY)},opts.headers||{});
+ let res;
+ try{res=await fetch(SB_URL+path,Object.assign({},opts,{headers}))}
+ catch(e){throw new Error('Network error — check your connection and retry.')}
+ if(res.status===401&&retry&&session&&session.refresh_token){
+  const ok=await refreshSession();if(ok)return sbFetch(path,opts,false);
+  setSession(null);DB.state='idle';startAuth('login');throw new Error('Session expired. Sign in again.')}
+ const text=await res.text();let data=null;
+ try{data=text?JSON.parse(text):null}catch(e){data=text}
+ if(!res.ok){const m=(data&&(data.message||data.msg||data.error_description||data.error))||('Request failed ('+res.status+')');
+  throw new Error(m)}
+ return data}
+async function refreshSession(){
+ try{const res=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',
+  {method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},
+   body:JSON.stringify({refresh_token:session.refresh_token})});
+  if(!res.ok)return false;const d=await res.json();
+  setSession({access_token:d.access_token,refresh_token:d.refresh_token,user:d.user});return true}
+ catch(e){return false}}
+const rpc=(name,args)=>sbFetch('/rest/v1/rpc/'+name,{method:'POST',body:JSON.stringify(args||{})});
+let busy=false;
+async function act(fn,okMsg){if(busy)return;busy=true;
+ try{const r=await fn();await loadData(true);if(okMsg)toast(typeof okMsg==='function'?okMsg(r):okMsg);return r}
+ catch(e){toast(e.message);render()}finally{busy=false}}
+/* Shared seeded demo is read/preview-only: one judge must not mutate the
+   seed for the next. Real accounts use the live RPC engine. */
+const demoPreview=()=>isDemoAccount();
+function demoGuard(action){
+ if(!demoPreview())return false;
+ showModal('Demo preview — seed protected',
+  'This shared seeded demo is preview-only, so '+action+' will not change Lekki Traders for the next judge. Create a free test account to run the live engine: contribute, deduct, lock, release payout and watch the ledger move.',
+  'Open a test account',()=>startAuth('create'));
+ return true}
+function showModal(title,body,okLabel,onOk){
+ closeModal();
+ const w=document.createElement('div');w.className='modalwrap';w.id='modalwrap';
+ w.innerHTML='<div class="modalcard" role="dialog" aria-modal="true"><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p><div class="modalrow"><button class="pill deep" id="modalcancel">Not now</button><button class="pill" id="modalok">'+esc(okLabel||'Continue')+'</button></div></div>';
+ document.body.appendChild(w);
+ w.addEventListener('click',e=>{if(e.target===w)closeModal()});
+ $('#modalcancel').onclick=closeModal;
+ $('#modalok').onclick=()=>{closeModal();if(onOk)onOk()}}
+function closeModal(){$('#modalwrap')?.remove()}
+function confirmAction(title,body,okLabel,onOk){showModal(title,body,okLabel,onOk)}
+let guideDone=JSON.parse(localStorage.getItem('orbita-guide')||'[]');
+function guideStep(n,target,circleId){
+ if(!guideDone.includes(n)){guideDone.push(n);localStorage.setItem('orbita-guide',JSON.stringify(guideDone))}
+ if(circleId)curCircle=circleId;go(target)}
+function guidedPath(c0){
+ if(!demoPreview()||!c0)return '';
+ const steps=[
+  [1,'See your queue place','You are in line in '+c0.name,'circle'],
+  [2,'Step through the rounds','Watch everyone move up after each payout','circle'],
+  [3,'Stress-test a default','1 miss covered · 2 misses show the honest cap gap','protect'],
+  [4,'Preview a contribution','Seed stays intact · live engine runs on your own test account','circle']];
+ return '<div class="guidecard"><b>60-second judge path</b><p class="sub" style="margin-top:5px">Seeded demo data · preview-only so every judge sees the same Lekki Traders seed.</p><div class="guidesteps">'
+  +steps.map(x=>'<button class="'+(guideDone.includes(x[0])?'done':'')+'" onclick="guideStep('+x[0]+',\''+x[3]+'\',\''+c0.id+'\')"><span class="n">'+(guideDone.includes(x[0])?'✓':x[0])+'</span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></button>').join('')
+  +'</div></div>'}
+function solvencyCard(c){
+ const cover=c.amount?Math.floor(c.guarantee/c.amount):0;
+ return '<div class="card"><b>How the guarantee pool stays solvent</b>'
+ +'<div class="kv" style="margin-top:10px"><span>Published cover in this circle</span><b>'+fmt(c.guarantee)+'</b></div>'
+ +'<div class="kv"><span>Full missed contributions covered</span><b>'+cover+'</b></div>'
+ +'<div class="kv"><span>Target cover</span><b>2 contributions</b></div>'
+ +'<p class="sub" style="margin-top:10px">Funded by the illustrative 1% guarantee contribution on payouts, plus partner-backed launch reserve before fees accumulate. Cover is capped at the published balance: beyond cap, voucher make-good and cross-circle top-up are next, new members pause, and the gap is shown — never hidden. Vouching is capped by trust score so one person cannot stake their name everywhere.</p></div>'}
+async function authCall(path,body){
+ const res=await fetch(SB_URL+path,{method:'POST',
+  headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const d=await res.json().catch(()=>({}));
+ if(!res.ok)throw new Error(d.msg||d.message||d.error_description||'Authentication failed');
+ return d}
+function authBusy(btn,label){if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent=label}}
+function authErr(e,btn){const el=$('#autherr');if(el){el.textContent=e.message;el.style.display='block'}
+ if(btn){btn.disabled=false;if(btn.dataset.t)btn.textContent=btn.dataset.t}}
+async function doSignIn(email,password,btn,afterView,welcome){
+ authBusy(btn,'Signing in…');
+ try{const d=await authCall('/auth/v1/token?grant_type=password',{email,password});
+  setSession({access_token:d.access_token,refresh_token:d.refresh_token,user:d.user});
+  DB.state='idle';view=afterView||'home';pendingView=null;enter();
+  toast(welcome||'Welcome back')}
+ catch(e){authErr(e,btn)}}
+async function doSignUp(btn){
+ const name=($('#an')?.value||'').trim(),email=($('#ae')?.value||'').trim(),pw=$('#aw')?.value||'';
+ if(!name||!email||pw.length<6){authErr(new Error('Add your name, email and a password of 6+ characters.'),btn);return}
+ if(!$('#aterms')?.checked){authErr(new Error('Agree to the test-mode terms to create your account.'),btn);return}
+ authBusy(btn,'Creating account…');
+ try{const d=await authCall('/auth/v1/signup',{email,password:pw,data:{full_name:name}});
+  if(d.access_token){setSession({access_token:d.access_token,refresh_token:d.refresh_token,user:d.user});
+   DB.state='idle';view='home';enter();toast('Account created · ₦200,000 test balance added')}
+  else{await doSignIn(email,pw,btn)}}
+ catch(e){authErr(e,btn)}}
+async function doLogin(btn){
+ const email=($('#li')?.value||'').trim(),pw=$('#lw')?.value||'';
+ if(!email||!pw){authErr(new Error('Enter your email and password.'),btn);return}
+ doSignIn(email,pw,btn)}
+function demoLogin(btn,fromNameStep){
+ if(fromNameStep){const name=setDemoName($('#dn')?.value||'');
+  if(name.length<2){authErr(new Error('Tell us your name so the dashboard can greet you properly.'),btn);$('#dn')?.focus();return}}
+ else if(!demoName){startAuth('demo');return}
+ doSignIn('demo@orbita.test','orbita-demo-2026',btn,pendingView||'home',
+  'Welcome, '+demoName.split(' ')[0]+' · demo, no sign-up needed')}
+function changeDemoName(){startAuth('demo')}
+async function doRecover(btn){
+ const email=($('#fi')?.value||'').trim();
+ if(!email){authErr(new Error('Enter your email first.'),btn);return}
+ authBusy(btn,'Sending…');
+ try{await authCall('/auth/v1/recover',{email});authGo('login');toast('If that email has an account, a reset link is on its way')}
+ catch(e){authErr(e,btn)}}
+async function logout(){
+ try{if(session)await sbFetch('/auth/v1/logout',{method:'POST'},false)}catch(e){}
+ setSession(null);DB={state:'idle',error:null};
+ S.circles=[];S.profile=null;S.notifs=[];S.ledger=[];S.trustEvents=[];S.activity=[];
+ S.wallet={available:0,locked:[],txns:[]};curCircle=null;view='home';
+ startAuth('lets');toast('Signed out')}
+const fmtDate=d=>{if(!d)return null;const t=new Date(d+'T12:00:00');
+ return t.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+const cap1=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const tierOf=score=>score>=900?'Elite':score>=800?'Trusted':score>=700?'Behaviour':score>=550?'Building':'New';
+async function loadData(keepView){
+ if(!session)return;
+ if(DB.state==='loading'&&!keepView)return;
+ DB.state='loading';lastLoad=Date.now();
+ try{
+  let profile=null;
+  for(let i=0;i<4&&!profile;i++){
+   const rows=await sbFetch('/rest/v1/profiles?auth_user_id=eq.'+session.user.id+'&select=*');
+   profile=rows&&rows[0];
+   if(!profile)await new Promise(r=>setTimeout(r,700))}
+  if(!profile)throw new Error('Your profile is still being created. Retry in a moment.');
+  const [overview,myMembers,ledger,notifs,trustEvents,memberTrust]=await Promise.all([
+   sbFetch('/rest/v1/circle_overview?select=*&order=next_payout_date.asc.nullslast'),
+   sbFetch('/rest/v1/circle_members?profile_id=eq.'+profile.id+'&select=*'),
+   sbFetch('/rest/v1/ledger_entries?select=*&order=created_at.desc&limit=40'),
+   sbFetch('/rest/v1/notifications?select=*&order=created_at.desc&limit=30'),
+   sbFetch('/rest/v1/trust_events?select=*&order=created_at.desc&limit=30'),
+   sbFetch('/rest/v1/member_trust?id=eq.'+profile.id+'&select=*')]);
+  const ids=overview.map(c=>c.id);
+  let members=[],contribs=[],payouts=[];
+  if(ids.length){
+   const inList='in.('+ids.join(',')+')';
+   [members,contribs,payouts]=await Promise.all([
+    sbFetch('/rest/v1/circle_members?circle_id='+inList+'&select=*,profiles!circle_members_profile_id_fkey(full_name,trust_score)'),
+    sbFetch('/rest/v1/contributions?circle_id='+inList+'&select=*'),
+    sbFetch('/rest/v1/payouts?circle_id='+inList+'&select=*&order=cycle.asc')])}
+  mapData(profile,overview,myMembers,members,contribs,payouts,ledger,notifs,trustEvents,memberTrust&&memberTrust[0]);
+  DB.state='ready';
+  if($('#app').classList.contains('on'))render();
+ }catch(e){DB.state='error';DB.error=e.message;
+  if($('#app').classList.contains('on'))renderLoadError(e.message);else throw e}}
+function mapData(profile,overview,myMembers,members,contribs,payouts,ledger,notifs,trustEvents,mt){
+ S.profile=profile;S.score=profile.trust_score;S.tier=tierOf(profile.trust_score);
+ S.trustStats={paid:mt?+mt.contributions_paid:0,missed:mt?+mt.contributions_missed:0,vouches:mt?+mt.vouches_given:0};
+ S.wallet.available=+profile.test_balance;
+ const nameOf=id=>{if(id===profile.id&&isDemoProfile(profile)&&demoName)return demoName;
+  const m=members.find(x=>x.profile_id===id);return m&&m.profiles?m.profiles.full_name:null};
+ S.circles=overview.map(c=>{
+  const ms=members.filter(m=>m.circle_id===c.id);
+  const active=ms.filter(m=>m.status!=='pending').sort((a,b)=>(a.turn_order||99)-(b.turn_order||99));
+  const pending=ms.filter(m=>m.status==='pending');
+  const mine=ms.find(m=>m.profile_id===profile.id);
+  const paidIds=new Set(contribs.filter(x=>x.circle_id===c.id&&x.cycle===c.current_cycle&&x.status!=='missed').map(x=>x.profile_id));
+  const missedIds=new Set(contribs.filter(x=>x.circle_id===c.id&&x.cycle===c.current_cycle&&x.status==='missed').map(x=>x.profile_id));
+  const payout=payouts.find(p=>p.circle_id===c.id&&p.cycle===c.current_cycle);
+  const total=Math.max(+c.member_count||0,active.length);
+  const circleContribs=contribs.filter(x=>x.circle_id===c.id);
+  const circlePayouts=payouts.filter(x=>x.circle_id===c.id);
+  const lockedPool=c.status==='completed'?0:circleContribs
+   .filter(x=>x.cycle===c.current_cycle&&x.status!=='missed')
+   .reduce((a,x)=>a+ +x.amount,0);
+  const fmtTs=t=>t?new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+  const history=[];
+  circleContribs.forEach(x=>{const who=esc(nameOf(x.profile_id)||'Member');
+   history.push(x.status==='missed'
+    ?{icon:'shield',title:who+' missed cycle '+x.cycle,sub:'Guarantee stack covers up to its published cap · '+fmtTs(x.created_at),amount:0,at:x.created_at,rank:1}
+    :{icon:'up',title:who+' contributed',sub:'Cycle '+x.cycle+' · deducted and locked in the pool · '+fmtTs(x.paid_at||x.created_at),amount:+x.amount,at:x.paid_at||x.created_at,rank:2})});
+  const lastRelease=circlePayouts.filter(x=>x.status==='released')
+   .sort((a,b)=>new Date(b.released_at||0)-new Date(a.released_at||0))[0];
+  circlePayouts.forEach(x=>{const who=esc(nameOf(x.profile_id)||'Member');
+   if(x.status==='released'){
+    history.push({icon:'down',title:'Payout to '+who,sub:'Cycle '+x.cycle+' · '+fmt(+x.net_amount)+' paid out · '+fmtTs(x.released_at),amount:-+x.gross_amount,at:x.released_at,rank:4});
+    history.push({icon:'shield',title:'Holdback locked for '+who,sub:'Cycle '+x.cycle+' · refundable security until the circle completes',amount:-+x.holdback_amount,at:x.released_at,rank:3});
+    if(c.status==='completed')history.push({icon:'down',title:'Holdback released to '+who,
+     sub:'Circle completed · security returned in full',amount:+x.holdback_amount,
+     at:lastRelease?lastRelease.released_at:x.released_at,rank:5});
+   }else history.push({icon:'cal',title:'Payout ready for '+who,
+    sub:'Cycle '+x.cycle+' · '+fmt(+x.net_amount)+' out, '+fmt(+x.holdback_amount)+' holdback on release',
+    amount:0,at:x.created_at,rank:3})});
+  history.sort((a,b)=>(new Date(b.at||0)-new Date(a.at||0))||(b.rank-a.rank));
+  return {id:c.id,name:esc(c.name),rawName:c.name,goal:cap1(c.frequency)+' ajo',
+   amount:+c.contribution_amount,freq:cap1(c.frequency),frequency:c.frequency,
+   cycle:c.current_cycle,total,cap:c.member_cap,paid:+c.paid_this_cycle,lockedPool,history,
+   pendingCount:+c.pending_count,pool:+c.pool_amount||+c.contribution_amount*total,invite:c.invite_code,status:c.status,
+   owner:c.owner_id===profile.id,guarantee:+c.guarantee_pool_balance,
+   next:esc((active.find(m=>m.turn_order===c.current_cycle)||{}).profile_id===profile.id&&isDemoProfile(profile)&&demoName?demoName:(c.next_payout_name||'—')),nextId:(active.find(m=>m.turn_order===c.current_cycle)||{}).profile_id,
+   date:(c.next_payout_date&&new Date(c.next_payout_date+'T12:00:00')>=new Date(new Date().toDateString()))?fmtDate(c.next_payout_date):'This cycle · date confirmed on release',
+   payout:payout?{status:payout.status,gross:+payout.gross_amount,holdback:+payout.holdback_amount,
+     net:+payout.net_amount,profileId:payout.profile_id,date:fmtDate(payout.scheduled_date)}:null,
+   myStatus:mine?mine.status:null,myTurn:mine?mine.turn_order:null,
+   members:active.map(m=>[esc(m.profile_id===profile.id&&isDemoProfile(profile)&&demoName?demoName:(m.profiles?m.profiles.full_name:'Member')),
+     (m.profile_id===profile.id?'You · ':'')+(m.status==='defaulted'?'Defaulted · covered by stack':
+       m.turn_order===c.current_cycle?'Next payout':
+       m.turn_order<c.current_cycle?'Collected cycle '+m.turn_order:'Turn '+m.turn_order)+
+     (m.vouched_by&&nameOf(m.vouched_by)?' · vouched by '+esc(nameOf(m.vouched_by).split(' ')[0]):''),
+     paidIds.has(m.profile_id)?1:0,m.profiles?m.profiles.trust_score:0,
+     m.profile_id,m.status,m.turn_order,missedIds.has(m.profile_id)]),
+   pendingMembers:pending.map(m=>({id:m.profile_id,name:esc(m.profiles?m.profiles.full_name:'Member'),
+     score:m.profiles?m.profiles.trust_score:0}))}});
+ if(!S.circles.find(c=>c.id===curCircle))curCircle=S.circles.length?S.circles[0].id:null;
+ S.contributed={};
+ contribs.filter(x=>x.profile_id===profile.id&&x.status!=='missed')
+  .forEach(x=>S.contributed[x.circle_id+'-'+x.cycle]=1);
+ const circleName=id=>{const c=S.circles.find(x=>x.id===id);return c?c.rawName:''};
+ S.wallet.locked=payouts.filter(p=>p.profile_id===profile.id&&p.status==='released'&&+p.holdback_amount>0&&
+   (S.circles.find(c=>c.id===p.circle_id)||{}).status!=='completed')
+  .map(p=>({amount:+p.holdback_amount,circle:esc(circleName(p.circle_id)),release:'when the circle completes'}));
+ const txIcon={contribution:'up',payout:'down',holdback_lock:'shield',holdback_release:'down',guarantee_cover:'shield'};
+ const txTitle={contribution:'Contribution sent',payout:'Payout received',holdback_lock:'Holdback locked',
+  holdback_release:'Holdback released',guarantee_cover:'Guarantee cover'};
+ S.ledger=ledger;
+ S.wallet.txns=ledger.map(l=>[txIcon[l.type]||'activity',txTitle[l.type]||l.type,
+  esc(l.note||circleName(l.circle_id)),+l.amount,l.id,l.created_at,+l.balance_after]);
+ S.trustEvents=trustEvents;
+ S.activity=trustEvents.map(t=>[(t.delta>=0?'Trust +':'Trust ')+t.delta,esc(t.reason)]);
+ S.notifs=notifs.map(n=>[ /vouch/i.test(n.title)?'shield':/payout/i.test(n.title)?'down':'bell',
+  esc(n.title),esc(n.body||''),n.is_read?0:1,'notifications',n.id]);
+ const pendingCache=JSON.parse(localStorage.getItem('orbita-pending')||'{}');
+ S.pendingJoins=myMembers.filter(m=>m.status==='pending'&&!S.circles.find(c=>c.id===m.circle_id))
+  .map(m=>({id:m.circle_id,name:esc(pendingCache[m.circle_id]||'Circle awaiting vouch')}));
+ S.mandates=S.circles.filter(c=>c.myStatus==='active').map(c=>({circle:c.name,amount:c.amount,
+  day:c.freq+' · cycle '+c.cycle,src:esc((profile.payout_bank||'Payout account')+' '+(profile.payout_account_masked||'')),on:true,failed:false}));
+}
+const myName=()=>isDemoAccount()&&demoName?esc(demoName):S.profile?esc(S.profile.full_name):'';
+const myInitials=()=>isDemoAccount()&&demoName?initials(demoName):S.profile?initials(S.profile.full_name):'';
+const payoutAcct=()=>isDemoAccount()?'Demo guest · no payout account':S.profile&&S.profile.payout_account_masked?
+ esc((S.profile.payout_bank||'Bank')+' '+S.profile.payout_account_masked):'No payout account set';
+function splash(){$('#splash').innerHTML=`${logoSVG(96,true)}<div class="word">orbita</div><div class="tag">Collective Saving. Greater Together.</div>${orbitLoader(46,true)}<div class="sim">Working prototype · test mode, no real money moves</div>`;
+const h=(location.hash||'').replace('#','');
+setTimeout(()=>{const sp=$('#splash');if(sp){sp.style.opacity=0;setTimeout(()=>sp.remove(),450)}
+ if(['demo','app','home'].includes(h))enter();
+ else if(['circle','discover','activity','profile','create','circles','payout','protect','trust'].includes(h)){enter(h)}
+ else if(h==='auth')startAuth('lets');
+ else if(h==='login')startAuth('login');
+ else if(h==='onboarding')onb();
+ else showLanding()},1500)}
+const brandPane=()=>`<aside class="brandpane">${logo(36,true,27)}<div><h2>The ajo account that gets your turn paid.</h2><p>Ajo turns backed by vouching. Nobody joins your circle cold, and payout cover is published before you commit.</p></div><div class="proof">
+<div><span class="ic">${icon('shield',19)}</span>Vouch-to-join circles</div>
+<div><span class="ic">${icon('cal',19)}</span>Protected payout date</div>
+<div><span class="ic">${icon('chart',19)}</span>Portable trust score</div></div></aside>`;
+function showLanding(){$('#app').classList.remove('on');$('#app').style.display='none';$('#nav').style.display='none';const o=$('#onb');o.style.display='none';o.classList.remove('on');const a=$('#auth');a.style.display='none';a.classList.remove('on');const l=$('#landing');l.style.display='block';l.innerHTML=landing();window.scrollTo(0,0);initLandingMotion()}
+function hideLanding(){$('#landing').style.display='none'}
+const phoneNav=on=>`<div class="pnav">${[['home','Home'],['discover','Join'],['activity','Activity'],['profile','Profile']].map(([i,l])=>`<span class="${l===on?'on':''}">${icon(i,19)}${l}</span>`).join('')}</div>`;
+const phoneQuick=()=>`<div class="pqact">${[['send','Contribute'],['shield','Vouch'],['plus','Create'],['shield','Protection']].map(([i,l])=>`<span><i>${icon(i,18)}</i>${l}</span>`).join('')}</div>`;
+function nextSat(offsetWeeks=0){const d=new Date();d.setHours(12,0,0,0);let add=(6-d.getDay()+7)%7;if(add===0)add=7;d.setDate(d.getDate()+add+offsetWeeks*7);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
+function landing(){const c={name:'Lekki Traders Circle',amount:50000,total:10,cycle:3,paid:8,goal:'Trading stock',next:'Kemi Adebayo',date:nextSat()};const pool=c.amount*c.total;
+return `<nav class="landnav">${logo(34,true,25)}
+<div class="links"><a href="#how" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'});return false">How it works</a><a href="#trust" onclick="document.getElementById('trust').scrollIntoView({behavior:'smooth'});return false">Trust</a><a href="#circles-sec" onclick="document.getElementById('circles-sec').scrollIntoView({behavior:'smooth'});return false">Circles</a><a href="#" onclick="enter('fees');return false">Fees</a></div>
+<div class="actions"><button class="btn ghost" onclick="startAuth('login')">Sign in</button><button class="btn lime" onclick="enter()">Try the demo · just your name</button></div></nav>
+<section class="hero-land"><h1>The ajo account that gets your turn paid.</h1>
+<p class="sub">Orbita digitises ajo with trust built in: members contribute each cycle and take turns collecting the pool — but nobody joins unless someone vouches for them, and every payout date is protected up to the published guarantee cover.</p>
+<div class="cta-row"><button class="btn lime" onclick="enter()">Try the demo · just your name</button><button class="btn ghost" onclick="startAuth('create')">Open an account</button></div>
+<div class="proofline"><span><b>Protected</b> payout date</span><i></i><span><b>Vouch-to-join</b> circles</span><i></i><span><b>Trust score</b> that travels with you</span></div>
+<div class="stage"><div class="arc"></div><div class="arc2"></div>
+<div class="flank f1"><small>Vouch-to-join</small><b>Chiamaka vouched for Shem</b><p>Her reputation is on his seat. Nobody enters a circle cold.</p><div class="avatarstack"><span>CO</span><span>SO</span><span>KA</span><span>+7</span></div></div>
+<div class="flank f2"><small>Holdback</small><b>Refundable security</b><p>Part of each payout stays locked, then releases as contributions land.</p><div class="amt" data-count="50000" data-fmt="naira">${fmt(50000)}</div></div>
+<div class="flank f3"><small>Next payout · protected</small><b>Kemi collects ${c.date.replace(' 2026','')}</b><p>${c.name} · cycle ${c.cycle} of ${c.total}</p><div class="amt" data-count="${pool-50000}" data-fmt="naira">${fmt(pool-50000)}</div><p>paid now · ${fmt(50000)} holdback</p></div>
+<div class="phone"><div class="scr"><div class="notch"></div>
+<div class="prow"><span>${logo(24,false,18)}</span><span class="tag2">Seeded demo</span></div>
+<div class="pbal" style="margin-top:12px"><div class="lbl">Available balance</div><div class="big" data-count="125000" data-fmt="naira">${fmt(125000)}</div><div class="nx">${fmt(400000)} locked in Lekki pool · next payout ${c.date.replace(' 2026','')}</div></div>
+<div class="pcirc"><div class="prow"><b>${c.name}</b><span class="tag2">${c.goal}</span></div><small>${fmt(c.amount)}/mo · cycle ${c.cycle}/${c.total} · pool ${fmt(pool)}</small><div class="bar"><i style="width:${c.total?c.paid/c.total*100:0}%"></i></div><small style="margin-top:7px">${c.paid}/${c.total} paid · next: ${c.next}</small><small style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><b style="font-size:12px;color:var(--ink)">School Fees Savers</b> · your turn ${nextSat(3)}</small></div>
+${phoneQuick()}
+<div class="ptrust"><span class="score" data-count="742">742</span><span><b style="font-size:13.5px">Trust score</b><small style="color:var(--mut);display:block;font-size:11.5px">Behaviour stage · ₦50,000 refundable holdback</small></span></div>
+${phoneNav('Home')}
+</div></div></div></section>
+<section class="splitsec" id="control"><div class="wrap"><div>
+<div class="kicker" style="font-size:12px;font-weight:600;letter-spacing:1.1px;text-transform:uppercase;color:var(--green)">Inside your circle</div>
+<h2 style="margin-top:12px">Take control of <span class="accent">your turn.</span></h2>
+<p class="lead">Your ajo, at your fingertips — no notebook, no organiser holding the money in the dark, no guessing whose turn is next.</p>
+<div class="ticklist">
+<div><span class="tick">✓</span><span><b>Every member's status, live</b>See who has paid this cycle — 8 of 10 in Lekki Traders right now — and who is still pending.</span></div>
+<div><span class="tick">✓</span><span><b>Your exact payout date</b>Locked at circle creation, with your holdback amount and release date shown before you commit.</span></div>
+<div><span class="tick">✓</span><span><b>A score that unlocks earlier turns</b>On-time contributions raise your trust score, build a record members can trust.</span></div>
+</div>
+<button class="btn deep" style="margin-top:32px" onclick="enter('circle')">See a circle up close</button>
+</div>
+<div class="splitvisual"><div class="disc"></div><div class="phone"><div class="scr"><div class="notch"></div>
+<div class="prow"><b style="font-size:16px;letter-spacing:-.3px">Lekki Traders Circle</b><span class="tag2">Cycle 3 of 10</span></div>
+<small style="color:var(--mut);display:block;margin-top:3px">Trading stock · ₦50,000 monthly · pool ₦500,000</small>
+<div class="pcirc"><div class="prow"><b>8 of 10 paid</b><span class="tag2 gold">Kemi next</span></div><div class="bar"><i style="width:80%"></i></div><small style="margin-top:7px">Kemi Adebayo collects this cycle · protected to published cover</small></div>
+<div class="pcirc" style="padding:6px 15px">
+<div class="member"><span class="avatar">KA</span><div style="flex:1"><b>Kemi Adebayo</b><small>Next payout · score 688</small></div><span class="tag2">Paid</span></div>
+<div class="member"><span class="avatar">SO</span><div style="flex:1"><b>Shem Obi</b><small>You · vouched by Chiamaka</small></div><span class="tag2">Paid</span></div>
+<div class="member"><span class="avatar">NO</span><div style="flex:1"><b>Ngozi Obi</b><small>Score 620</small></div><span class="tag2 gold">Pending</span></div>
+</div>
+<button class="pill" style="margin-top:10px" onclick="enter('circle')">Contribute ₦50,000</button>
+${phoneNav('Join')}
+</div></div></div></div></section>
+<section class="landsec" id="how"><div class="wrap"><div class="kicker">How it works</div><h2>Ajo, with the trust made visible.</h2><p class="lead">The circle you already know — fixed contributions, locked payout order — with the protections the notebook never had.</p>
+<div class="steps3">
+<div class="stepcard"><span class="num">1</span><h3>Join by vouch</h3><p>A member stakes their reputation on your seat. App referrals earn rewards; circle vouches earn trust. The two never mix.</p></div>
+<div class="stepcard"><span class="num">2</span><h3>Contribute on schedule</h3><p>Auto-debit, reminders and a locked payout order everyone can see. Slot order and holdback are shown before you commit.</p></div>
+<div class="stepcard"><span class="num">3</span><h3>Collect on your date</h3><p>Your turn is dated at circle creation and protected by holdback, voucher cover and the guarantee pool. Cover and its cap are shown before you commit.</p></div>
+</div></div></section>
+<section class="landsec" id="trust" style="padding-top:0"><div class="wrap"><div class="kicker">The trust stack</div><h2>What if someone collects early, then stops paying?</h2><p class="lead">Three layers answer, in order — so one default never breaks everyone else's turn.</p>
+<div class="trustgrid">
+<div class="trustcard"><span class="ic">${icon('lock',21)}</span><h3>1 · Holdback</h3><p>A refundable slice of each payout stays locked as security and releases as later contributions land. Proven members lock less.</p></div>
+<div class="trustcard"><span class="ic">${icon('shield',21)}</span><h3>2 · Voucher cover</h3><p>Whoever vouched for the defaulter covers next, and their score falls. Vouching means something because it can cost something.</p></div>
+<div class="trustcard"><span class="ic">${icon('circles',21)}</span><h3>3 · Guarantee pool</h3><p>A cross-circle pool absorbs the rest up to its published cap. Cover pays up to its published cap, and the cap is visible before anyone joins.</p></div>
+</div></div></section>
+<section class="ctaband" id="circles-sec"><div class="wrap">
+<div class="phone"><div class="scr"><div class="notch"></div>
+<div class="prow"><span>${logo(24,false,18)}</span><span class="tag2">Seeded demo</span></div>
+<div class="pbal" style="margin-top:12px"><div class="lbl">Next payout · protected</div><div class="big" data-count="450000" data-fmt="naira">₦450,000</div><div class="nx">Kemi Adebayo · ${c.date} · ₦50,000 holdback</div></div>
+<div class="pcirc"><div class="prow"><b>Your turn is coming</b><span class="tag2 gold">School Fees</span></div><small>You collect ${nextSat(3)} · pool ₦200,000 · 6/8 paid</small><div class="bar"><i style="width:75%"></i></div></div>
+${phoneQuick()}
+${phoneNav('Home')}
+</div></div>
+<div><h2>Your next payout is <span class="accent">a tap away.</span></h2>
+<p>Open the live demo and run the judge path yourself: see your queue place, step through the rounds, stress-test a default against the published cover cap, then preview a contribution without changing the shared demo seed.</p>
+<div class="cta-row"><button class="btn lime" style="padding:16px 30px;border-radius:14px" onclick="enter()">Try the live demo · just your name</button><button class="btn ghost" style="padding:16px 30px;border-radius:14px" onclick="startAuth('create')">Open an account</button></div>
+<div class="proofline" style="justify-content:flex-start;margin-top:26px"><span><b>No sign-up</b> for the demo</span><i></i><span><b>Just your name</b>, then you are in</span><i></i><span><b>Test mode</b> money, honestly labelled</span></div>
+</div></div></section>
+<footer class="footcols"><div class="wrap"><div class="footgrid">
+<div>${logo(32,false,24)}<p>Collective Saving. Greater Together.<br>Ajo turns backed by vouching, with published payout cover.</p></div>
+<div><h4>Product</h4><button onclick="enter('discover')">Circles</button><button onclick="enter('trust')">Trust score</button><button onclick="enter('fees')">Fees</button><button onclick="enter('protect')">Default protection</button></div>
+<div><h4>Company</h4><a href="#how" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'});return false">How it works</a><a href="#trust" onclick="document.getElementById('trust').scrollIntoView({behavior:'smooth'});return false">Trust stack</a><button onclick="enter('support')">Contact</button></div>
+<div><h4>Legal</h4><button onclick="enter('support')">Terms</button><button onclick="enter('support')">Privacy</button><p style="margin-top:10px">Orbita is the coordination and trust layer. Funds sit with a licensed partner bank or microfinance bank in segregated accounts. Orbita never custodies the pool.</p></div>
+</div>
+<div class="footfine"><span>Working prototype for Zura Hack · test mode, no real money moves. Orbita never custodies funds; a licensed partner holds segregated accounts.</span><span>© 2026 Orbita · r3v up</span></div>
+</div></footer>`}
+function onb(){hideLanding();const o=$('#onb');o.style.display='grid';o.classList.add('on');const s=slides[onbI];
+o.innerHTML=brandPane()+`<div class="authcol"><div class="top">${logo(30,false,22)}<button class="skip" onclick="enter()">Skip</button></div>
+<div class="slide"><div class="art">${[logoSVG(132,true),`<span style="color:var(--lime2)">${icon('shield',104)}</span>`,`<span style="color:var(--gold)">${icon('chart',104)}</span>`][onbI]}</div><h1>${s[0]}</h1><p>${s[1]}</p></div>
+<div class="dots">${slides.map((_,i)=>`<i class="${i===onbI?'on':''}"></i>`).join('')}</div>
+<button class="pill" onclick="nextSlide()">${onbI<2?'Continue':'Get Started'}</button>
+<div class="loginlink">Already have an account? <button class="linkbtn" onclick="startAuth('login')">Log in</button></div></div>`}
+function nextSlide(){onbI<2?onbI++:startAuth('lets');if(onbI<=2&&$('#onb').style.display!=='none')onb()}
+function enter(target){if(target)view=target;
+ if(!session){pendingView=target||pendingView;startAuth('demo');return}
+ hideLanding();const o=$('#onb');o.style.display='none';o.classList.remove('on');const a=$('#auth');if(a){a.style.display='none';a.classList.remove('on')}
+ const ap=$('#app');ap.classList.add('on');ap.style.display='';$('#nav').style.display='flex';
+ if(DB.state==='ready')render();else{renderLoading();loadData()}}
+function renderLoading(){header();nav();$('#main').innerHTML=`<div class="viewwrap"><div class="loadwrap" role="status" aria-live="polite">${orbitLoader(62,false)}<div><b>Loading your circles…</b><div>Fetching live data from the database.</div></div><div class="loadbar" aria-hidden="true"><i></i></div></div></div>`}
+function renderLoadError(msg){header();nav();$('#main').innerHTML=`<div class="viewwrap"><div class="empty" style="margin-top:40px"><b>Could not reach the database</b>${esc(msg)}<br>Your data is safe — this is a connection problem, not lost circles.<button class="pill" style="margin-top:16px" onclick="DB.state='loading';renderLoading();loadData()">Retry</button><button class="pill deep" style="margin-top:11px" onclick="logout()">Sign out</button></div></div>`}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+const P={home:'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',circles:'M12 21a9 9 0 1 1 9-9M21 3v6h-6',vouch:'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z',trust:'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z',activity:'M4 6h16M4 12h16M4 18h10',chart:'M4 20V12M9.5 20V5M15 20v-6M20.5 20V8',bell:'M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21a2 2 0 0 0 4 0',send:'M22 2L11 13M22 2l-7 20-4-9-9-4z',plus:'M12 5v14M5 12h14',shield:'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6zM9 12l2 2 4-4',wallet:'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 12h5',up:'M7 17L17 7M8 7h9v9',down:'M17 7L7 17M16 17H7V8',profile:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6',lock:'M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5zM12 15v2',eye:'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',cal:'M5 5h14v16H5zM5 10h14M8 3v4M16 3v4',doc:'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5',help:'M12 21a9 9 0 1 1 9-9M9.5 9.5A2.5 2.5 0 1 1 12 12v2M12 17h.01',id:'M3 6h18v12H3zM7 15a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM13 10h5M13 14h5',phone:'M7 2h10v20H7zM11 18h2',discover:'M12 21a9 9 0 1 1 9-9 9 9 0 0 1-9 9zM15.5 8.5l-2 5-5 2 2-5z',search:'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM20 20l-3.8-3.8'};
+const icon=(n,s=23)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${P[n]}"/></svg>`;
+function header(){const sb=`<div class="statusbar"><span>9:41</span><span class="sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="#14231C"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".35"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#14231C" opacity=".4" fill="none"/><rect x="2" y="2" width="15" height="8" rx="2" fill="#14231C"/><path d="M23.5 4v4a2.2 2.2 0 0 0 0-4z" fill="#14231C" opacity=".4"/></svg></span></div>`;
+$('#hdr').innerHTML=sb+'<div class="hrow">'+(view==='home'
+?`<div class="row" style="gap:12px"><button class="avatar" aria-label="Profile" onclick="go('profile')">${myInitials()}</button><span class="greet">${new Date().getHours()<12?'Good morning':new Date().getHours()<17?'Good afternoon':'Good evening'},<b>${myName()}</b></span></div><button class="bell" aria-label="Notifications" onclick="go('notifications')">${icon('bell',20)}</button>`
+:`<span class="hdrlogo">${logo(28,false,20)}</span><button class="bell" aria-label="Notifications" onclick="go('notifications')">${icon('bell',20)}</button>`)+'</div>'}
+function nav(){const L=[['home','Home'],['discover','Join']],R=[['activity','Activity'],['profile','Profile']];
+const active={home:['home','circles','circle','payout','protect'],discover:['discover','vouch'],activity:['activity'],profile:['profile','kyc','security','autodebit','fees','support','trust']};
+const btn=([v,l])=>{const on=active[v].includes(view);return `<button class="${on?'on':''}" ${on?'aria-current="page"':''} onclick="go('${v}')">${icon(v)}${l}</button>`};
+const creating=['create','slots','agreement'].includes(view);
+$('#nav').innerHTML=L.map(btn).join('')+`<span class="centre"><button aria-label="Create circle" ${creating?'aria-current="page" style="background:var(--gold)"':''} onclick="go('create')">${icon('plus',26)}</button></span>`+R.map(btn).join('');
+const sbtn=([v,l])=>{const on=active[v].includes(view);return `<button class="${on?'on':''}" ${on?'aria-current="page"':''} onclick="go('${v}')">${icon(v,21)}${l}</button>`};
+$('#sidebar').innerHTML=`<button style="text-align:left" onclick="showLanding()" aria-label="Orbita home">${logo(36,false,27)}</button>
+<div class="snav">${[['home','Home'],['discover','Join'],['activity','Activity'],['profile','Profile']].map(sbtn).join('')}</div>
+<button class="createbtn" onclick="go('create')">${icon('plus',19)}Create a circle</button>
+<div class="userrow"><span class="avatar">${myInitials()}</span><span><b>${myName()}</b><small>${S.tier} · ${payoutAcct()}</small></span></div>
+<button class="websitelink" onclick="showLanding()">← Back to website</button>`}
+function go(v){view=v;render();window.scrollTo(0,0);if(session&&DB.state==='ready'&&Date.now()-lastLoad>3000)loadData(true)}
+function ring(pct){const c=2*Math.PI*34;return `<svg width="92" height="92" viewBox="0 0 86 86"><circle cx="43" cy="43" r="34" stroke="#E9E1CC" stroke-width="10" fill="none"/><circle cx="43" cy="43" r="34" stroke="#177245" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${c*pct} ${c}" transform="rotate(-90 43 43)"/><text x="43" y="48" text-anchor="middle" font-weight="600" fill="#14231C">${Math.round(pct*100)}%</text></svg>`}
+const initials=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
+function circleCard(c){return `<button class="circlecard" onclick="curCircle='${c.id}';go('circle')"><div class="row"><b>${c.name}</b><span class="tag2">${c.goal}</span></div>
+<div class="sub" style="margin-top:5px">${fmt(c.amount)} ${c.freq.toLowerCase()} · cycle ${c.cycle} of ${c.total} · pool ${fmt(c.pool)}</div>
+<div class="bar"><i style="width:${c.total?c.paid/c.total*100:0}%"></i></div>
+<div class="row" style="margin-top:9px"><span class="sub">${c.paid}/${c.total} paid this cycle</span><span class="sub">Next: <b style="color:var(--ink)">${c.next}</b></span></div></button>`}
+function carouselCard(c,i){const cls=['','alt','alt2'][i%3];return `<button class="ccard ${cls}" onclick="curCircle='${c.id}';go('circle')">
+<span class="goal">${c.goal} · cycle ${c.cycle} of ${c.total}</span><b class="nm">${c.name}</b>
+<div class="pool">${fmt(c.pool)}</div><div class="meta">Pool · ${fmt(c.amount)} ${c.freq.toLowerCase()} · ${c.paid}/${c.total} paid</div>
+<div class="bar"><i style="width:${c.total?c.paid/c.total*100:0}%"></i></div>
+<div class="meta" style="margin-top:9px">Next payout · ${c.next} · ${c.date}</div></button>`}
+function txnRows(n=3){return S.wallet.txns.slice(0,n).map(t=>`<div class="hrow2"><span class="ic">${icon(t[0],20)}</span><div><b>${t[1]}</b><small>${t[2]}</small></div><span class="amt ${t[3]>0?'in':''}">${t[3]>0?'+':'−'}${fmt(Math.abs(t[3]))}</span></div>`).join('')}
+function home(){const hide=isDemoAccount()?false:S.sec.hide;const c0=S.circles.find(c=>c.myStatus==='active')||S.circles[0];
+const lockedPools=S.circles.reduce((a,c)=>a+(c.lockedPool||0),0);
+const balanceCard=`<div class="hero"><div class="row" style="position:relative;z-index:1"><span class="lbl">Available balance · test mode</span><button aria-label="${hide?'Show balance':'Hide balance'}" title="${hide?'Show balance':'Hide balance'}" style="background:rgba(184,230,46,.16);border-radius:50%;width:32px;height:32px;display:grid;place-items:center;color:var(--lime);opacity:${hide?.55:1}" onclick="S.sec.hide=!S.sec.hide;save();render()">${icon('eye',17)}</button></div>
+<div class="big" style="position:relative;z-index:1${hide?';letter-spacing:1px':''}">${hide?'₦••••••':fmt(S.wallet.available)}</div>
+<div class="subline" style="position:relative;z-index:1">${hide?'₦•••••• locked in pools · ₦•••••• holdback':fmt(lockedPools)+' locked in pools · '+fmt(lockedTotal())+' holdback'}</div>
+<div class="trustline"><span>${isDemoAccount()?"Seeded demo · preview-only":"Test account"}</span><span style="color:#B9D2BC">Test mode</span></div></div>`;
+if(!c0){return `<div class="home-top">${balanceCard}
+<div class="nextcard"><div class="lbl">Start your first circle</div><div class="who">No circles yet</div>
+<p class="sub">Create a circle and share its invite code, or join one with a code from a member who will vouch for you.</p>
+<button class="pill deep" style="margin-top:12px" onclick="go('create')">Create a circle</button>
+<button class="pill" style="margin-top:11px" onclick="go('discover')">Join with an invite code</button></div></div>
+${S.pendingJoins.length?`<div class="hsect"><h3>Waiting for a vouch</h3><div class="hlist">${S.pendingJoins.map(p=>`<div class="hrow2"><span class="ic">${icon('shield',20)}</span><span><b>${p.name}</b><small>Request sent · a member must vouch you in before you get a turn</small></span><span class="tag2 gold">Pending</span></div>`).join('')}</div></div>`:''}
+<div class="hsect"><div class="row"><h3>Recent activity</h3><button class="seeall" onclick="go('activity')">View all ›</button></div>
+<div class="hlist">${S.wallet.txns.length?txnRows(4):'<div class="hrow2"><span><b>Nothing yet</b><small>Your contributions and payouts will appear here</small></span></div>'}</div></div>
+<p class="simnote">Test mode — no real money moves. Orbita never custodies funds; a licensed partner holds segregated accounts.</p>`}
+const paid0=!!S.contributed[c0.id+'-'+c0.cycle];
+const hold0=c0.payout?c0.payout.holdback:c0.amount;
+const net0=c0.payout?c0.payout.net:Math.max(0,c0.pool-hold0);
+const vouchWaiting=S.circles.reduce((a,c)=>a+c.pendingCount,0);
+const firstPending=S.circles.find(c=>c.pendingCount>0);
+return `${guidedPath(c0)}<div class="home-top">${balanceCard}
+<div class="nextcard"><div class="lbl">Next payout · protected to published cover</div><div class="who">${c0.next} collects ${c0.payout&&c0.payout.date?c0.payout.date:'this cycle'}</div>
+<p class="sub">${c0.name} · cycle ${c0.cycle} of ${c0.total} · ${c0.paid}/${c0.total} paid</p>
+<div class="bar"><i style="width:${c0.total?c0.paid/c0.total*100:0}%"></i></div>
+<div class="row" style="margin-top:12px;align-items:flex-end"><span><span class="amt">${fmt(net0)}</span><small style="color:var(--mut);display:block">paid out now</small></span><span style="text-align:right"><b>${fmt(hold0)}</b><small style="color:var(--mut);display:block">refundable holdback</small></span></div>
+${c0.myTurn?`<p class="sub" style="margin-top:11px">${c0.myTurn===c0.cycle?'<b style="color:var(--ink)">You collect this cycle.</b> Everyone behind you moves up one place after your payout.':c0.myTurn>c0.cycle?'You are <b style="color:var(--ink)">#'+(c0.myTurn-c0.cycle+1)+' in line</b> · turn '+c0.myTurn+' of '+c0.total+'. You move up one place after every payout ahead of you.':'You collected in cycle '+c0.myTurn+' and keep contributing so everyone behind you moves up.'}</p>`:''}
+<button class="pill deep" style="margin-top:12px" onclick="curCircle='${c0.id}';go('payout')">Preview payout &amp; holdback</button></div></div>
+<div class="qact">
+<button onclick="curCircle='${c0.id}';go('circle')"><span class="qc">${icon('send',20)}</span>Contribute</button>
+<button onclick="go('vouch')"><span class="qc">${icon('shield',20)}</span>Vouch</button>
+<button onclick="go('create')"><span class="qc">${icon('plus',20)}</span>Create circle</button>
+<button onclick="curCircle='${c0.id}';go('protect')"><span class="qc">${icon('shield',20)}</span>Protection</button>
+</div>
+<div class="home-cols"><div>
+<div class="attnpanel">
+<button onclick="curCircle='${c0.id}';go('circle')"><span class="ic">${icon('cal',19)}</span><span><b>${paid0?'Contribution paid for this cycle':'Contribution due this cycle'}</b><small>${c0.name} · ${fmt(c0.amount)} · ${paid0?'trust score updated':'tap to contribute from test balance'}</small></span><span class="chev">›</span></button>
+${vouchWaiting?`<button onclick="curCircle='${firstPending.id}';go('vouch')"><span class="ic lime">${icon('shield',19)}</span><span><b>${vouchWaiting} vouch request${vouchWaiting>1?'s':''} waiting</b><small>${firstPending.pendingMembers[0]?firstPending.pendingMembers[0].name+' · ':''}your reputation, your call</small></span><span class="chev">›</span></button>`
+:S.pendingJoins.length?`<button onclick="go('discover')"><span class="ic lime">${icon('shield',19)}</span><span><b>Waiting for a vouch</b><small>${S.pendingJoins[0].name} · a member must vouch you in</small></span><span class="chev">›</span></button>`
+:`<button onclick="go('discover')"><span class="ic lime">${icon('shield',19)}</span><span><b>Join another circle</b><small>Use an invite code · a member vouches you in</small></span><span class="chev">›</span></button>`}
+</div>
+<div class="hsect"><div class="row"><h3>My circles</h3>${S.circles.length>4?'<button class="seeall" onclick="go(\'circles\')">View all ›</button>':''}</div>
+<div class="hlist">${S.circles.slice(0,4).map(c=>`<button class="hrow2" onclick="curCircle='${c.id}';go('circle')"><span class="ic">${icon('circles',20)}</span><span><b>${c.name}</b><small>Cycle ${c.cycle} of ${c.total} · ${c.paid}/${c.total} paid · next ${c.next.split(' ')[0]}</small></span><span class="amt">${fmt(c.pool)}<small>pool</small></span></button>`).join('')}</div></div>
+</div><div>
+<div class="hsect"><div class="row"><h3>Recent activity</h3><button class="seeall" onclick="go('activity')">View all ›</button></div>
+<div class="hlist">${S.wallet.txns.length?txnRows(4):'<div class="hrow2"><span><b>Nothing yet</b><small>Contributions and payouts will appear here</small></span></div>'}</div>
+<button class="protectlink" onclick="curCircle='${c0.id}';go('protect')"><span class="ic">${icon('shield',19)}</span><span>What if someone defaults?<small>Guarantee pool ${fmt(c0.guarantee)} · covers ${Math.floor(c0.guarantee/Math.max(1,c0.amount))} missed contribution${Math.floor(c0.guarantee/Math.max(1,c0.amount))===1?'':'s'} in ${c0.name}</small></span><span class="chev">›</span></button></div>
+</div></div>
+<p class="simnote">Test mode — no real money moves. Orbita never custodies funds; a licensed partner holds segregated accounts.</p>`}
+function circles(){return `<button class="back" onclick="go('home')">← Home</button><h2>My circles</h2><p class="sub">Every member vouched. Every turn dated and locked.</p>
+${S.circles.length?S.circles.map(circleCard).join(''):'<div class="empty"><b>No circles yet</b>Create one, or join with an invite code.</div>'}
+${S.pendingJoins.map(p=>`<div class="circlecard" style="cursor:default"><div class="row"><b>${p.name}</b><span class="tag2 gold">Pending vouch</span></div><div class="sub" style="margin-top:5px">Request sent. A member must vouch you in before you get a turn.</div></div>`).join('')}
+<button class="pill" style="margin-top:18px" onclick="go('create')">Create a circle</button>
+<button class="pill deep" style="margin-top:11px" onclick="go('discover')">Join with an invite code</button>`}
+function setQueueCycle(id,n){queueCycle[id]=n;render()}
+function turnQueue(c){
+ const total=Math.max(1,c.total);
+ const sel=Math.min(total,Math.max(1,queueCycle[c.id]||c.cycle));
+ const collector=c.members.find(m=>m[6]===sel);
+ const rows=c.members.map((m,i)=>{
+  const turn=m[6]||i+1;
+  const state=turn<sel?'done':turn===sel?'now':'wait';
+  const pos=state==='done'?'✓':state==='now'?'▶':'#'+(turn-sel+1);
+  const detail=state==='done'?'Collected cycle '+turn+' · still contributes every cycle'
+   :state==='now'?'Collects the '+fmt(c.pool)+' pool this cycle · '+fmt(Math.max(0,c.pool-c.amount))+' now, '+fmt(c.amount)+' holdback'
+   :'Turn '+turn+' of '+total+' · '+(turn-sel===1?'collects next cycle':'collects in '+(turn-sel)+' cycles');
+  const move=state==='wait'?(turn-sel===1?'<span class="moveup">↑ next to collect</span>'
+   :'<span class="moveup">↑ moves to #'+(turn-sel)+'</span>'):'';
+  const paidTag=sel===c.cycle?`<span class="tag2 ${m[5]==='defaulted'?'gold':m[2]?'':'grey'}">${m[5]==='defaulted'?'Defaulted':m[2]?'Paid':m[7]?'Missed':'Pending'}</span>`:'';
+  return `<div class="qrow ${state}" style="animation-delay:${i*0.05}s"><span class="qpos">${pos}</span>
+   <div class="qmain"><b>${m[0]}${m[4]===S.profile.id?' · you':''}</b><small>${detail}</small></div>${move||paidTag?`<span class="qchips">${move}${paidTag}</span>`:''}</div>`}).join('');
+ return `<div class="card"><b>Turn queue · how everyone moves up</b>
+ <p class="sub" style="margin-top:6px">The order is locked at the start and never reshuffles. Step through the rounds and watch the line shorten.</p>
+ <div class="queuectl">
+  <button ${sel<=1?'disabled':''} onclick="setQueueCycle('${c.id}',${sel-1})" aria-label="Previous round">← Round</button>
+  <span class="qround">Round ${sel} of ${total}<small>${sel===c.cycle?'live round':'preview · live round is '+c.cycle}</small></span>
+  <button ${sel>=total?'disabled':''} onclick="setQueueCycle('${c.id}',${sel+1})" aria-label="Next round">Round →</button>
+ </div>
+ ${rows}
+ <div class="queueflow"><b>After round ${sel} pays out</b>
+ <p>${collector?collector[0]:'The collector'} steps out of the queue but keeps contributing. Everyone behind moves up one place — nobody jumps the line, and nobody's date changes. ${sel<total?'Round '+(sel+1)+' collector is already known today.':'That completes the circle and every holdback is released.'}</p></div>
+ ${sel!==c.cycle?`<button class="pill" style="margin-top:13px;background:var(--sand);color:var(--ink)" onclick="setQueueCycle('${c.id}',${c.cycle})">Back to live round ${c.cycle}</button>`:''}
+ </div>`}
+function riskCover(c){
+ const maxMissed=Math.max(1,Math.min(3,c.total-1));
+ const missed=Math.min(maxMissed,Math.max(1,riskMissed[c.id]||1));
+ const shortfall=missed*c.amount;
+ const fromPool=Math.min(c.guarantee,shortfall);
+ const gap=shortfall-fromPool;
+ const lockedCover=Math.min(c.lockedPool||0,c.pool);
+ const pct=n=>c.pool?Math.max(0,Math.min(100,n/c.pool*100)):0;
+ return {missed,maxMissed,shortfall,fromPool,gap,lockedCover,
+  poolAfter:c.guarantee-fromPool,
+  coversFull:Math.floor(c.guarantee/Math.max(1,c.amount)),
+  html:`<div class="coverbar" role="img" aria-label="Pool cover: ${fmt(lockedCover)} already locked, guarantee pool covers ${fmt(fromPool)} of a ${fmt(shortfall)} shortfall${gap?', '+fmt(gap)+' beyond the current pool cap':''}">
+   <i class="paid" style="width:${pct(lockedCover)}%"></i><i class="pool" style="width:${pct(fromPool)}%"></i></div>
+  <div class="coverlegend"><span>${fmt(lockedCover)} already locked in pool</span><span class="pool">guarantee covers ${fmt(fromPool)}</span>${gap?`<span class="gap">${fmt(gap)} beyond today's pool cap</span>`:''}</div>`}}
+function setRiskMissed(id,n){riskMissed[id]=n;render()}
+function circle(){const c=S.circles.find(x=>x.id===curCircle)||S.circles[0];
+if(!c)return `<button class="back" onclick="go('home')">← Home</button><div class="empty"><b>No circle selected</b>Create or join a circle first.<button class="pill" style="margin-top:16px" onclick="go('create')">Create a circle</button></div>`;
+curCircle=c.id;const pool=c.pool;const paidMine=!!S.contributed[c.id+'-'+c.cycle];
+const canContribute=c.myStatus==='active'&&c.status!=='completed';
+return `<button class="back" onclick="go('circles')">← Circles</button><h2>${c.name}</h2><p class="sub">${fmt(c.amount)} ${c.freq.toLowerCase()} · cycle ${c.cycle} of ${c.total} · ${c.total}/${c.cap} seats filled${c.owner?' · you own this circle':''}</p>
+<div class="cols2 wide-left" style="margin-top:6px"><div>
+<div class="card ringwrap">${ring(c.total?c.paid/c.total:0)}<div><b>${c.paid} of ${c.total} paid</b><p class="sub">${fmt(c.lockedPool)} locked in the pool · ${fmt(pool)} when everyone pays<br>Next payout <b style="color:var(--ink)">${c.next}</b><br>${c.date} · protected to published cover</p></div></div>
+<button class="pill" style="margin-top:16px" ${paidMine||!canContribute?'disabled':''} onclick="contribute()">${paidMine?'Contribution paid ✓ · trust updated':c.myStatus==='pending'?'Waiting for a vouch':c.status==='completed'?'Circle completed':'Contribute '+fmt(c.amount)}</button>
+${S.wallet.locked.filter(l=>l.circle===c.name).map(l=>`<div class="card"><b>Your locked holdback</b><p class="sub" style="margin-top:5px">Refundable security for this circle, fully refunded when the circle completes.</p><div class="wrow"><span class="ic">${icon('shield',20)}</span><div style="flex:1"><b>${fmt(l.amount)}</b><small>${l.circle}</small></div><span class="tag2 gold">Releases ${l.release}</span></div></div>`).join('')}
+<div class="card"><b>Invite code</b><p class="sub" style="margin-top:5px">Share this code. Whoever uses it lands pending — an active member must vouch them in.</p>
+<div class="row" style="margin-top:12px;background:var(--sand);border-radius:14px;padding:14px"><b>${c.invite}</b><button class="back" style="margin:0" onclick="navigator.clipboard&&navigator.clipboard.writeText('${c.invite}');toast('Invite code copied')">Copy</button></div></div>
+<button class="pill deep" style="margin-top:16px" onclick="go('payout')">Preview payout &amp; holdback</button>
+<button class="pill" style="margin-top:11px;background:var(--sand);color:var(--ink)" onclick="exportStatement()">Download circle statement (CSV)</button>
+<button class="pill gold" style="margin-top:11px" onclick="go('protect')">What if someone defaults? · see the cover</button>
+<div class="card"><b>How your contribution moves</b><p class="sub" style="margin-top:5px">${paidMine?'Your '+fmt(c.amount)+' for cycle '+c.cycle+' has been deducted from your available test balance and is locked in this pool until the payout is released.':'Contributing deducts '+fmt(c.amount)+' from your available test balance ('+fmt(S.wallet.available)+') and locks it in this pool. It cannot be withdrawn mid-cycle; it leaves only as the cycle payout and refundable holdback.'}</p></div>
+</div><div>
+${c.pendingMembers.length?`<div class="card"><b>Waiting for a vouch</b><p class="sub" style="margin:6px 0 4px">Your reputation is collateral. Vouch only for people you truly know will pay.</p>
+${c.pendingMembers.map(m=>`<div class="member"><span class="avatar">${initials(m.name)}</span><div style="flex:1"><b>${m.name}</b><small>Trust score ${m.score} · no turn yet</small></div><button class="seeall" onclick="vouchIn('${c.id}','${m.id}','${m.name.replace(/'/g,'')}')">Vouch in</button></div>`).join('')}</div>`:''}
+${turnQueue(c)}
+</div></div>
+<div class="card"><b>Live transfer history</b><p class="sub" style="margin:6px 0 4px">Every contribution, payout and holdback movement in this circle, straight from the database. Test-mode amounts; no real money moves.</p>
+${c.history.length?c.history.map(h=>`<div class="wrow"><span class="ic">${icon(h.icon,20)}</span><div style="flex:1"><b>${h.title}</b><small>${h.sub}</small></div><span class="amt ${h.amount>0?'in':''}">${h.amount?((h.amount>0?'+':'−')+fmt(Math.abs(h.amount))):'—'}</span></div>`).join('')
+:'<p class="sub" style="margin-top:8px">No movements yet. The first contribution will appear here the moment it is deducted and locked.</p>'}</div>`}
+async function vouchIn(circleId,profileId,name){
+ if(demoGuard('vouching'))return;await act(()=>rpc('vouch_member',{p_circle_id:circleId,p_profile_id:profileId}),
+  name+' vouched in · your name is on it')}
+async function contribute(){const c=S.circles.find(x=>x.id===curCircle);if(!c)return;
+ if(demoGuard('contributing'))return;
+ if(S.sec.frozen){toast('Account frozen on this device · unfreeze in Security');return}
+ if(S.wallet.available<c.amount){toast('Insufficient test balance · you have '+fmt(S.wallet.available)+', this contribution is '+fmt(c.amount));return}
+ if(demoGuard('contributing'))return;
+ confirmAction('Contribute '+fmt(c.amount)+'?', 'It will be deducted from your available test balance ('+fmt(S.wallet.available)+' → '+fmt(S.wallet.available-c.amount)+') and locked in the cycle '+c.cycle+' pool until payout release. Test mode — no real money moves.','Contribute',async()=>{
+ await act(()=>rpc('contribute',{p_circle_id:c.id}),
+  r=>'Paid '+fmt(r.amount)+' · locked in pool · trust '+r.trust_score+' · balance '+fmt(r.test_balance))})}
+function create(){return `<button class="back" onclick="go('home')">← Home</button><h2>Create a circle</h2><p class="sub">You become owner and take turn 1. Members join by invite code, then a member vouches them in.</p>
+<div class="field"><label>Circle name</label><input id="cn" placeholder="e.g. Market Women Circle" maxlength="60"></div>
+<div class="field"><label>Contribution per member (₦)</label><input id="ca" type="number" value="20000" min="100" step="100"></div>
+<div class="field"><label>Member cap</label><input id="cm" type="number" value="10" min="2" max="50"></div>
+<div class="field"><label>Frequency</label><select id="cf"><option value="monthly">Monthly</option><option value="weekly">Weekly</option><option value="biweekly">Every two weeks</option></select></div>
+<div class="card" id="poolprev"></div>
+<div class="card"><b>How joining works</b><p class="sub" style="margin-top:6px">You get an invite code to share. Nobody enters cold: every joiner waits pending until an active member vouches for them and they receive the next turn.</p></div>
+<button class="pill" id="createbtn" style="margin-top:18px" onclick="doCreate(this)">Create circle</button>
+<p class="simnote">Test mode — contributions come from your test balance. No real money moves.</p>`}
+function updPool(){const a=+($('#ca')?.value||0),m=+($('#cm')?.value||0);const el=$('#poolprev');if(el)el.innerHTML=`<b>Pool per cycle: ${fmt(a*m)}</b><p class="sub">${m} members max · one payout turn each · payout cover published before members commit</p>`}
+async function doCreate(btn){
+ const name=($('#cn')?.value||'').trim(),amount=+($('#ca')?.value||0),
+  cap=Math.min(50,Math.max(2,+($('#cm')?.value||10))),freq=$('#cf')?.value||'monthly';
+ if(!name){toast('Give your circle a name');return}
+ if(!(amount>0)){toast('Contribution amount must be positive');return}
+ if(btn){btn.disabled=true;btn.textContent='Creating…'}
+ if(demoGuard('creating a circle'))return;const r=await act(()=>rpc('create_circle',{p_name:name,p_amount:amount,p_frequency:freq,p_cap:cap}),
+  null);
+ if(r){curCircle=r.id;go('circle');toast('Circle created · invite code '+r.invite_code)}
+ else if(btn){btn.disabled=false;btn.textContent='Create circle'}}
+function discover(){return `<h2>Join a circle</h2><p class="sub">Join a circle with an invite code. Nobody enters cold: every seat needs a vouch.</p>
+<div class="card"><b>Join with an invite code</b>
+<p class="sub" style="margin-top:6px">Ask a member for their circle's code. Your request lands pending until an active member vouches for you — then you get the next turn.</p>
+<div class="field"><label>Invite code</label><input id="join-code" placeholder="e.g. LEKKI2026" style="text-transform:uppercase" autocomplete="off"></div>
+<button class="pill" id="joinbtn" style="margin-top:14px" onclick="joinByCode(this)">Request to join · needs a vouch</button></div>
+${S.pendingJoins.length?`<div class="sect"><h3>Your pending requests</h3></div>${S.pendingJoins.map(p=>`<div class="dcard"><div class="row"><b>${p.name}</b><span class="tag2 gold">Pending vouch</span></div><p class="sub" style="margin-top:6px">A member must vouch you in before you get a turn. You will get a notification when you are in.</p></div>`).join('')}`:''}
+${S.circles.length?`<div class="sect"><h3>Circles you are in</h3></div>${S.circles.map(circleCard).join('')}`:''}
+<div class="card"><b>No code yet?</b><p class="sub" style="margin-top:6px">Start your own circle and invite people you trust. You take turn 1 as owner.</p>
+<button class="pill deep" style="margin-top:14px" onclick="go('create')">Create a circle</button></div>
+<p class="simnote">Test mode — no real money moves. Invite codes are never listed publicly; they only work when a member shares one with you.</p>`}
+async function joinByCode(btn){
+ const code=($('#join-code')?.value||'').trim().toUpperCase();
+ if(!code){toast('Enter an invite code');return}
+ if(btn){btn.disabled=true;btn.textContent='Sending request…'}
+ if(demoGuard('joining a circle'))return;const r=await act(()=>rpc('request_join',{p_invite_code:code}),null);
+ if(r){const cache=JSON.parse(localStorage.getItem('orbita-pending')||'{}');
+  cache[r.circle_id]=r.circle_name;localStorage.setItem('orbita-pending',JSON.stringify(cache));
+  await loadData(true);render();toast(r.message||'Request sent · a member must vouch you in')}
+ else if(btn){btn.disabled=false;btn.textContent='Request to join · needs a vouch'}}
+function vouch(){const waiting=S.circles.flatMap(c=>c.pendingMembers.map(m=>({c,m})));
+return `<h2>Vouch</h2><p class="sub">Two referrals, kept apart on purpose.</p>
+<div class="card"><span class="tag2 gold">Circle vouch · reputation</span><b style="display:block;margin-top:10px">Waiting for your vouch</b>
+${waiting.length?waiting.map(({c,m})=>`<div class="member"><span class="avatar">${initials(m.name)}</span><div style="flex:1"><b>${m.name}</b><small>${c.name} · trust score ${m.score}</small></div><button class="seeall" onclick="vouchIn('${c.id}','${m.id}','${m.name.replace(/'/g,'')}')">Vouch in</button></div>`).join('')
+:'<p class="sub" style="margin-top:6px">Nobody is waiting right now. When someone uses one of your invite codes, they appear here for your call.</p>'}
+<p class="sub" style="margin-top:10px">Your reputation is collateral. If they default, your score takes the hit. Vouch only for people you truly know will pay.</p></div>
+<div class="card"><span class="tag2">Invite codes · share to grow</span><b style="display:block;margin-top:10px">Your circles' invite codes</b>
+${S.circles.length?S.circles.map(c=>`<div class="row" style="margin-top:12px;background:var(--sand);border-radius:14px;padding:14px"><span><b>${c.invite}</b><small style="color:var(--mut);display:block">${c.name}</small></span><button class="back" style="margin:0" onclick="navigator.clipboard&&navigator.clipboard.writeText('${c.invite}');toast('Invite code copied')">Copy</button></div>`).join('')
+:'<p class="sub" style="margin-top:6px">Create a circle to get an invite code.</p>'}</div>
+<p class="simnote">Money never buys reputation. Invite codes bring people to the door; vouches let them in.</p>`}
+function payout(){const c=S.circles.find(x=>x.id===curCircle)||S.circles[0];
+if(!c)return `<button class="back" onclick="go('home')">← Home</button><div class="empty"><b>No payout yet</b>Join or create a circle first.</div>`;
+curCircle=c.id;const pool=c.pool;
+const hold=c.payout?c.payout.holdback:c.amount;
+const gross=c.payout?c.payout.gross:pool;
+const net=c.payout?c.payout.net:Math.max(0,gross-hold);
+const ready=c.payout&&c.payout.status==='scheduled';
+const released=c.payout&&c.payout.status==='released';
+const mine=c.nextId===S.profile.id;
+return `<button class="back" onclick="go('circle')">← ${c.name}</button><h2>Payout</h2><p class="sub">${c.next} collects cycle ${c.cycle}${c.payout&&c.payout.date?' · '+c.payout.date:''}. Protected up to the published guarantee cover.</p>
+<div class="hero" style="margin-top:16px"><div class="lbl">Pool</div><div class="big">${fmt(gross)}</div><span class="chip">${c.total} members × ${fmt(c.amount)}</span></div>
+<div class="split"><div style="background:#EAF3DC"><b style="font-size:20px;color:var(--green)">${fmt(net)}</b><p class="sub">Paid out now</p></div>
+<div style="background:#FBEFC4"><b style="font-size:20px;color:var(--goldink)">${fmt(hold)}</b><p class="sub">Holdback · refundable security</p></div></div>
+<div class="card"><div class="kv"><span>Contributions this cycle</span><b>${c.paid}/${c.total} paid</b></div>
+<div class="kv"><span>Guarantee pool</span><b>${fmt(c.guarantee)}</b></div>
+<div class="kv"><span>Net to ${mine?'your':c.next.split(' ')[0]+"'s"} test balance</span><b>${fmt(net)}</b></div>
+<div class="kv"><span>Status</span><b>${released?'Released':ready?'Ready to release':'Waiting for contributions'}</b></div></div>
+<div class="card"><b>Holdback release</b><p class="sub" style="margin-top:6px">One contribution is held as refundable security and released in full when the circle completes. It is never a fee.</p></div>
+<div class="card"><b>If someone misses this cycle</b><p class="sub" style="margin-top:6px">The guarantee pool holds ${fmt(c.guarantee)} — enough to cover ${Math.floor(c.guarantee/Math.max(1,c.amount))} missed ${fmt(c.amount)} contribution${Math.floor(c.guarantee/Math.max(1,c.amount))===1?'':'s'} so ${c.next.split(' ')[0]}'s date holds. The defaulter loses 40 trust points; their voucher loses 15.</p>
+<button class="pill" style="margin-top:13px;background:var(--sand);color:var(--ink)" onclick="go('protect')">See exactly how the cover works</button></div>
+<button class="pill" style="margin-top:16px" ${ready&&(c.owner||mine)?'':'disabled'} onclick="releasePayout()">${released?'Payout released':ready?(c.owner||mine)?'Release payout':'Owner or turn holder releases':`Waiting · ${c.paid}/${c.total} contributed`}</button>
+<p class="simnote">Test mode — payout lands in the turn holder's test balance. ${fmt(hold)} stays locked as holdback until the circle completes.</p>`}
+async function releasePayout(){const c=S.circles.find(x=>x.id===curCircle);if(!c)return;
+ if(demoGuard('releasing a payout'))return;
+ if(c.payout){confirmAction('Release cycle '+c.cycle+' payout?', fmt(c.payout.net)+' lands in '+c.next+'\'s test balance now and '+fmt(c.payout.holdback)+' stays locked as refundable holdback until the circle completes.','Release payout',async()=>{
+ const r=await act(()=>rpc('release_payout',{p_circle_id:c.id}),
+  x=>'Payout released · '+fmt(x.net_amount)+' now, '+fmt(x.holdback_amount)+' holdback locked');
+ if(r)go('home')})}else{const r=await act(()=>rpc('release_payout',{p_circle_id:c.id}),x=>'Payout released');if(r)go('home')}}
+function protect(){const c=S.circles.find(x=>x.id===curCircle)||S.circles[0];
+if(!c)return `<button class="back" onclick="go('home')">← Home</button><div class="empty"><b>No circle yet</b>Default protection applies inside a circle.</div>`;
+curCircle=c.id;
+const eligible=c.members.filter(m=>m[4]!==S.profile.id&&!m[2]&&!m[7]&&m[5]==='active');
+const r=riskCover(c);
+const qa=[
+ ['What if two people miss the same cycle?',
+  'Use the buttons above. In '+c.name+' the guarantee pool holds '+fmt(c.guarantee)+', which fully covers '+r.coversFull+' missed '+fmt(c.amount)+' contribution'+(r.coversFull===1?'':'s')+'. Beyond that cap we say so plainly instead of pretending cover is infinite: the cross-circle pool top-up and voucher make-good are the next layers, and a circle is paused from taking new members until its cover is restored.'],
+ ['What if someone collects early, then stops paying?',
+  'That is exactly why part of every payout stays locked. The early collector\'s '+fmt(c.amount)+' holdback is already held as security, their voucher\'s reputation and trust score are on the line, and the guarantee pool covers the cycle so the next person still collects on date. They do not get the holdback back until the circle completes — and not at all against money they still owe.'],
+ ['What if the voucher also defaults?',
+  'Then the guarantee pool is the layer that pays, the voucher loses 15 trust points on top of their own default penalty, and neither of them can join or vouch in a new circle until the shortfall is made good. Vouching is capped by trust score so one person cannot stake their name everywhere at once.'],
+ ['Who is holding the money? Can the organiser run with it?',
+  'Not the organiser, and not Orbita. In production the pool sits in segregated accounts with a licensed partner bank or microfinance bank; Orbita is the coordination and trust layer that records who paid, who is next and what is locked. Every member sees the same locked order and transfer history you see here, so there is no notebook to argue with. This demo runs the same ledger in test mode.'],
+ ['What if I need to leave before my turn?',
+  'You bring a vouched replacement who takes your slot and your contribution history, or you wait for the circle to complete. After you have collected, your holdback stays locked against your remaining contributions. Nobody can quietly exit with the pool\'s money.'],
+ ['Is the guarantee unlimited?',
+  'No — and any ajo that tells you otherwise is hiding the risk. Cover is capped at the published guarantee pool balance, which you can see for this circle above. The honest stack is: contributions locked as they land, holdback from early collectors, voucher accountability, then the guarantee pool up to its cap.']];
+return `<button class="back" onclick="go('circle')">← ${c.name}</button><h2>What if someone defaults?</h2>
+<p class="sub">The question every ajo member should ask before joining. Here is the answer for ${c.name}, with this circle's real numbers — not a promise with no maths behind it.</p>
+<div class="card"><b>Try the worst case</b>
+<p class="sub" style="margin-top:6px">How many members miss this cycle's ${fmt(c.amount)} contribution?</p>
+<div class="missedctl">${Array.from({length:r.maxMissed},(_,i)=>i+1).map(n=>`<button class="${r.missed===n?'on':''}" onclick="setRiskMissed('${c.id}',${n})">${n} miss${n>1?'es':''}</button>`).join('')}</div>
+<div class="kv" style="margin-top:8px"><span>Shortfall to cover</span><b>${fmt(r.shortfall)}</b></div>
+<div class="kv"><span>Already locked in the pool</span><b>${fmt(r.lockedCover)} of ${fmt(c.pool)}</b></div>
+<div class="kv"><span>Guarantee pool pays</span><b>${fmt(r.fromPool)}</b></div>
+<div class="kv"><span>Guarantee pool afterwards</span><b>${fmt(r.poolAfter)}</b></div>
+<div class="kv"><span>${c.next.split(' ')[0]} still collects</span><b>${r.gap?'Covered to the pool cap · '+fmt(r.gap)+' needs voucher / top-up':fmt(Math.max(0,c.pool-c.amount))+' on date'}</b></div>
+${r.html}
+<p class="sub" style="margin-top:11px">${r.gap
+ ?'Honest limit: '+fmt(r.gap)+' is beyond this circle\'s current guarantee cap. That remainder falls to voucher make-good and the cross-circle top-up — we show the gap instead of hiding it.'
+ :'The payout date holds. The missed money is replaced by the guarantee pool, and the defaulter — not the collector — carries the consequence.'}</p></div>
+<div class="riskgrid">
+<div class="riskcard"><span class="tag2">Case 1 · misses before collecting</span>
+<h3 style="margin-top:10px">The pool covers, the defaulter pays in trust</h3>
+<p>The guarantee pool replaces the missed ${fmt(c.amount)} so the cycle completes. The defaulter is marked defaulted, loses <b>40 trust points</b>, and cannot collect until they make the contribution good. Their voucher loses <b>15 points</b> — vouching has teeth.</p></div>
+<div class="riskcard"><span class="tag2 gold">Case 2 · collects early, then stops</span>
+<h3 style="margin-top:10px">Their own holdback is already locked</h3>
+<p>Every payout leaves ${fmt(c.amount)} locked as refundable security until the circle completes. If an early collector stops paying, that locked money is the first security, then their voucher, then the guarantee pool. They never held the full pool with nothing at stake.</p></div>
+</div>
+<div class="cols2 wide-left" style="margin-top:6px"><div><div class="stack">
+<div><b>1 · Locked as it lands</b><p class="sub">Contributions are deducted and locked in the pool the moment they are paid — ${fmt(r.lockedCover)} is already locked this cycle. Nobody can withdraw mid-cycle.</p></div>
+<div><b>2 · Holdback</b><p class="sub">One contribution from every payout stays locked as refundable security until the circle completes.</p></div>
+<div><b>3 · Voucher</b><p class="sub">Whoever vouched for the defaulter takes a trust hit and must make good. Nobody entered this circle cold.</p></div>
+<div><b>4 · Guarantee pool</b><p class="sub">This circle's pool holds ${fmt(c.guarantee)} and covers the shortfall up to that published cap, so the payout is protected up to that cap.</p></div></div></div>
+<div><div class="card"><b>Simulate a default (demo)</b>
+${solvencyCard(c)}<p class="sub" style="margin-top:6px">${c.owner?'Owner-only live-account tool. Shared demo is preview-only. Pick a member who has not contributed this cycle and watch the guarantee pool cover them while their score — and their voucher\'s — falls.':'Only the circle owner on a live test account can run the default simulation. The cover maths above is the same either way.'}</p>
+${c.owner?(eligible.length?eligible.map(m=>`<div class="member"><span class="avatar">${initials(m[0])}</span><div style="flex:1"><b>${m[0]}</b><small>Score ${m[3]} · not yet paid cycle ${c.cycle}</small></div><button class="seeall" onclick="simulateDefault('${m[4]}','${m[0].replace(/'/g,'')}')">Simulate</button></div>`).join('')
+:'<p class="sub" style="margin-top:8px">Everyone has a contribution record this cycle, so there is nobody left to simulate.</p>'):''}
+</div>
+<button class="pill deep" style="margin-top:16px" onclick="go('payout')">See the payout, still on date</button>
+</div></div>
+<div class="card"><b>Risk questions, answered before you ask</b>
+${qa.map(q=>`<details class="riskqa"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>
+<p class="simnote">Test mode — the ledger, guarantee cover and trust penalties above run on live demo data. In production, funds sit with a licensed partner bank in segregated accounts; Orbita never custodies the pool.</p>`}
+async function simulateDefault(profileId,name){const c=S.circles.find(x=>x.id===curCircle);if(!c)return;
+ if(demoGuard('simulating a default'))return;await act(()=>rpc('simulate_default',{p_circle_id:c.id,p_profile_id:profileId}),
+  r=>'Default covered · guarantee pool paid '+fmt(r.guarantee_covered)+' · '+name+' −40 trust')}
+function trust(){const stages=[['New','Below 550 · just starting out',550],['Building','550+ · first vouches and contributions',700],['Behaviour','700+ · you show up and contribute consistently',800],['Trusted','800+ · earlier turns as circles allow',900],['Elite','900+ · reputation banks can respect',1001]];
+const next=stages.find(s=>S.score<s[2]);
+return `<button class="back" onclick="go('profile')">← Profile</button><h2>Trust score</h2><p class="sub">Your discipline, portable.</p>
+<div class="hero" style="margin-top:16px;text-align:center"><div class="lbl">Trust score</div><div class="big" style="font-size:34px">${S.score}</div><span class="chip">${S.tier} stage${next?' · next: '+next[0]+' at '+next[2]:''}</span></div>
+<div class="grid2"><div class="stat"><b>${S.trustStats.paid}</b><span>Contributions paid</span></div><div class="stat"><b>${S.trustStats.missed}</b><span>Contributions missed</span></div>
+<div class="stat"><b>${S.trustStats.vouches}</b><span>Vouches given</span></div><div class="stat"><b>${S.circles.length}</b><span>Circles you are in</span></div></div>
+<div class="card"><b>Trust progression</b>${stages.map((s,i)=>{const done=S.score>=s[2];const nowStage=S.tier===s[0];
+ return `<div class="stage ${done?'done':nowStage?'now':''}"><span class="dot">${done?'✓':i+1}</span><div><b>${s[0]}</b><p class="sub">${s[1]}</p></div></div>`}).join('')}</div>
+${S.trustEvents.length?`<div class="card"><b>Recent score changes</b>${S.trustEvents.slice(0,8).map(t=>`<div class="kv"><span>${esc(t.reason)}</span><b style="color:${t.delta>=0?'var(--green)':'var(--goldink)'}">${t.delta>=0?'+':''}${t.delta}</b></div>`).join('')}</div>`:''}
+<button class="pill deep" style="margin-top:16px" onclick="go('activity')">See my activity</button>
+<p class="simnote">On-time contribution +6 · completed payout turn +10 · default −40 · your vouchee defaults −15. You own your score.</p>`}
+function activity(){
+return `<h2>Activity</h2><p class="sub">Every contribution, payout and score change, from your live ledger.</p>
+<div class="card"><b>Money movement · test mode</b>${S.wallet.txns.length?S.wallet.txns.map((t,i)=>`<button class="wrow" style="width:100%;text-align:left;background:none;color:var(--txt)" onclick="curReceipt=${i};go('receipt')"><span class="ic">${icon(t[0],20)}</span><div style="flex:1"><b>${t[1]}</b><small>${t[2]} · ${new Date(t[5]).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · balance after ${fmt(t[6])} · tap for receipt</small></div><span class="amt ${t[3]>0?'in':''}">${t[3]>0?'+':'−'}${fmt(Math.abs(t[3]))}</span></button>`).join('')
+:'<p class="sub" style="margin-top:8px">Nothing yet. Contribute to a circle and it will appear here.</p>'}</div>
+${S.activity.length?`<div class="card"><b>Trust history</b>${S.activity.map(a=>`<div class="act"><span class="ic">${icon('chart',19)}</span><div><b>${a[0]}</b><p class="sub">${a[1]}</p></div></div>`).join('')}</div>`:''}
+<p class="simnote">Test mode — no real money moves. This ledger is the proof-of-concept record.</p>`}
+
+const menuRow=(ic,t,d,v)=>`<button class="menu" onclick="go('${v}')"><span class="ic">${icon(ic,20)}</span><span><b>${t}</b><small>${d}</small></span><span class="chev">›</span></button>`;
+const toggle=(on,fn)=>`<button class="toggle ${on?'on':''}" aria-pressed="${on}" onclick="${fn}"><i></i></button>`;
+function profile(){return `<h2>Profile</h2><p class="sub">Your account, identity and trust in one place.</p>
+<div class="card"><div class="row"><div class="row" style="gap:13px"><span class="avatar" style="width:56px;height:56px;font-size:17px">${myInitials()}</span><span><b style="font-size:18px">${myName()}</b><small style="color:var(--mut);display:block">${isDemoAccount()?'Demo guest · seeded data':esc(S.profile?S.profile.email:'')}<br>${payoutAcct()}</small></span></div><span class="tag2">${S.tier}</span></div>
+${isDemoAccount()?`<div class="kv" style="margin-top:10px"><span>Demo guest · no sign-up</span><b><span class="demobadge">${esc(demoName||'Guest')}</span> <button class="seeall" onclick="changeDemoName()">Change name</button></b></div>`:''}
+<div class="kv"><span>Circles</span><b>${S.circles.length}${S.pendingJoins.length?' · '+S.pendingJoins.length+' pending vouch':''}</b></div></div>
+<div class="card">${menuRow('shield','Trust score','Progression, on-time rate, holdback tier','trust')}
+${menuRow('id','Identity roadmap','KYC tiers planned with licensed partner','kyc')}
+${menuRow('lock','Security','Balance visibility and account controls','security')}
+${menuRow('cal','Contribution schedule','Your circles and due cycles','autodebit')}
+${menuRow('doc','Fees','Illustrative pricing · ₦0 charged here','fees')}
+${menuRow('help','Help & risk answers','Default, holdback and payout cover','support')}</div>
+<button class="pill deep" style="margin-top:16px" onclick="logout()">Sign out</button>
+<p class="simnote">Test mode — no real money moves, and no real identity documents are collected in this prototype. Funds in production would sit with a licensed partner bank; Orbita never custodies the pool.</p>`}
+function kyc(){return `<button class="back" onclick="go('profile')">← Profile</button><h2>Identity roadmap</h2><p class="sub">Honest status: this prototype does not collect BVN, NIN, ID or selfies, and does not claim KYC is live.</p>
+<div class="card"><b>With the licensed partner</b><p class="sub" style="margin-top:8px">Tier 1 phone · Tier 2 BVN/NIN · Tier 3 ID, selfie and address. Limits, early-slot access and holdback sizing will publish only when verification is actually wired.</p></div>
+<div class="card"><b>What is live today</b><p class="sub" style="margin-top:8px">Real email/password accounts, vouch-to-join, contributions, deduct-and-lock ledger, payout release, holdback and trust events in test mode.</p></div>`}
+function security(){const r=(t,d,key)=>`<div class="menu"><span class="ic">${icon('lock',20)}</span><span><b>${t}</b><small>${d}</small></span>${toggle(S.sec[key],`S.sec.${key}=!S.sec.${key};save();render();toast('${t} '+(S.sec.${key}?'on':'off'))`)}</div>`;
+return `<button class="back" onclick="go('profile')">← Profile</button><h2>Security</h2><p class="sub">Only controls that actually work in this prototype.</p>
+<div class="card">${r('Hide balance','Mask amounts on Home','hide')}</div>
+<div class="card" style="border-color:#E4C766"><b>${S.sec.frozen?'Account frozen':'Emergency freeze'}</b>
+<p class="sub" style="margin-top:6px">${S.sec.frozen?'Contributions are blocked on this device until you unfreeze.':'Block contributions on this device instantly if your phone is lost.'}</p>
+<button class="pill gold" style="margin-top:14px" onclick="S.sec.frozen=!S.sec.frozen;save();render();toast(S.sec.frozen?'Account frozen':'Account unfrozen')">${S.sec.frozen?'Unfreeze account':'Freeze account'}</button></div>
+<p class="simnote">PIN, biometrics and two-factor launch with the licensed partner — not simulated here.</p>`}
+function notifications(){const pref=(t,d,k)=>`<div class="menu"><span class="ic">${icon('bell',20)}</span><span><b>${t}</b><small>${d}</small></span>${toggle(S.notifPrefs[k],`S.notifPrefs.${k}=!S.notifPrefs.${k};save();render()`)}</div>`;
+return `<button class="back" onclick="go('home')">← Home</button><h2>Notifications</h2><p class="sub">Vouch requests, payout alerts and score changes.</p>
+<div class="card">${S.notifs.length?S.notifs.map((n,i)=>`<button class="notif" onclick="openNotif(${i})"><span class="ic">${icon(n[0],20)}</span><span><b>${n[1]}</b><small>${n[2]}</small></span>${n[3]?'<span class="unread"></span>':''}</button>`).join('')
+:'<p class="sub">Nothing yet. Vouch requests and payout alerts will land here.</p>'}</div>
+<div class="sect"><h3>Preferences</h3></div><div class="card">
+${pref('Contribution reminders','Due dates and failed-debit retries','due')}
+${pref('Payout alerts','When a turn is paid or protected','payout')}
+${pref('Vouch requests','When someone asks for your name','vouch')}
+${pref('Trust score changes','Score rises and stage changes','score')}</div>`}
+async function openNotif(i){const n=S.notifs[i];if(!n)return;
+ if(n[3]&&n[5]){n[3]=0;render();
+  try{await sbFetch('/rest/v1/notifications?id=eq.'+n[5],
+   {method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify({is_read:true})})}catch(e){}}
+ go(/vouch/i.test(n[1])?'vouch':'notifications')}
+function autodebit(){return `<button class="back" onclick="go('profile')">← Profile</button><h2>Contribution schedule</h2><p class="sub">What you owe each cycle, per circle. In this prototype you contribute manually from your test balance.</p>
+${S.circles.length?S.circles.map(c=>{const paid=!!S.contributed[c.id+'-'+c.cycle];
+ return `<div class="card"><div class="row"><b>${c.name}</b><span class="tag2 ${paid?'':'gold'}">${paid?'Paid this cycle':'Due this cycle'}</span></div>
+<div class="kv"><span>Amount</span><b>${fmt(c.amount)}</b></div><div class="kv"><span>Frequency</span><b>${c.freq} · cycle ${c.cycle} of ${c.total}</b></div><div class="kv"><span>Your turn</span><b>${c.myTurn?'Number '+c.myTurn:'Pending vouch'}</b></div>
+${paid?'':`<button class="pill" style="margin-top:14px" onclick="curCircle='${c.id}';go('circle')">Contribute now</button>`}</div>`}).join('')
+:'<div class="empty"><b>No schedule yet</b>Join or create a circle and your contributions will be listed here.</div>'}
+<p class="simnote">Test mode. Real auto-debit would run through a licensed partner with your signed consent.</p>`}
+function slotTerms(pc,i){const pool=pc.amount*pc.total,frac=pc.total>1?i/(pc.total-1):0;
+const fee=0,bonus=0,hold=Math.round(pool*0.10);
+return {pool,fee,bonus,hold,net:pool-fee+bonus-hold,locked:false}}
+function slots(){const pc=pendingCreate||{name:'New Circle',amount:20000,total:10,freq:'Monthly',goal:'Trading stock'};
+return `<button class="back" onclick="go('create')">← Create</button><h2>Choose your slot</h2><p class="sub">${pc.name} · ${fmt(pc.amount)} ${pc.freq.toLowerCase()} · pool ${fmt(pc.amount*pc.total)}. Every slot shows the same refundable holdback in this prototype. No slot fee or bonus is charged.</p>
+<div class="slotgrid">${Array.from({length:pc.total},(_,i)=>{const t=slotTerms(pc,i);return `<button class="slot ${selSlot===i?'on':''} ${t.locked?'locked':''}" ${t.locked?'disabled':''} onclick="selSlot=${i};render()">
+<div class="row"><b>Slot ${i+1} · cycle ${i+1}</b><span class="tag2 ${t.locked?'gold':selSlot===i?'':'grey'}">${t.locked?'Trust 800+':selSlot===i?'Selected':i<pc.total/3?'Early':i>pc.total*2/3?'Patient':'Middle'}</span></div>
+<div class="kv"><span>Slot fee / bonus</span><b>₦0 in prototype</b></div>
+<div class="kv"><span>Holdback (refundable)</span><b>${fmt(t.hold)}</b></div>
+<div class="kv"><span>Net payout on your turn</span><b>${fmt(t.net)}</b></div>
+${t.locked?'<p class="sub" style="margin-top:8px">Locked until Trust stage. Your score is '+S.score+'.</p>':''}</button>`}).join('')}</div>
+<button class="pill" style="margin-top:18px" onclick="consent=false;go('agreement')">Review &amp; commit</button>`}
+function agreement(){const pc=pendingCreate||{name:'New Circle',amount:20000,total:10,freq:'Monthly'};const t=slotTerms(pc,selSlot);
+return `<button class="back" onclick="go('slots')">← Slots</button><h2>Review &amp; commit</h2><p class="sub">Read this before your name goes on the circle.</p>
+<div class="card"><div class="kv"><span>Circle</span><b>${pc.name}</b></div>
+<div class="kv"><span>You contribute</span><b>${fmt(pc.amount)} × ${pc.total} = ${fmt(pc.amount*pc.total)}</b></div>
+<div class="kv"><span>Your slot</span><b>${selSlot+1} of ${pc.total}</b></div>
+<div class="kv"><span>Net payout</span><b>${fmt(t.net)}</b></div>
+<div class="kv"><span>Holdback</span><b>${fmt(t.hold)} refundable</b></div>
+<div class="kv"><span>Late penalty</span><b>Trust score fall + voucher cover</b></div></div>
+<div class="card"><b>How your date is protected</b><p class="sub" style="margin-top:6px">If a member defaults, cover pays in order: their holdback, their voucher, then the cross-circle guarantee pool up to its published cap. Exit before your turn needs a vouched replacement; after collecting, holdback covers remaining contributions.</p></div>
+<label class="check"><input type="checkbox" ${consent?'checked':''} onchange="consent=this.checked;render()"><span><b>I understand and commit</b><p class="sub">I agree to contribute on schedule, the holdback terms, and the exit rules above.</p></span></label>
+<button class="pill" style="margin-top:16px" ${consent?'':'disabled'} onclick="doCreate()">Commit &amp; create circle</button>`}
+function fees(){const rows=[['Platform fee','Illustrative 1.5% of pool — not charged in this prototype','Keeps Orbita running'],['Guarantee pool','Illustrative 1% of pool — not charged in this prototype','Funds default cover'],['Payout to your bank','₦0 in this demo','Shown before you confirm'],['Late contribution','No cash fine · trust score falls','Discipline over punishment']];
+return `<button class="back" onclick="go('profile')">← Profile</button><h2>Fees</h2><p class="sub">Illustrative pricing only. No fee is deducted in this prototype, so payout maths and receipts show ₦0 fee honestly.</p>
+<div class="card">${rows.map(r=>`<div class="kv"><span><b style="color:var(--ink)">${r[0]}</b><br>${r[2]}</span><b>${r[1]}</b></div>`).join('')}</div>
+<p class="simnote">Final fees publish with the licensed partner before launch and will appear in payout maths before confirmation.</p>`}
+function receipt(){const t=S.wallet.txns[curReceipt||0];
+if(!t)return `<button class="back" onclick="go('activity')">← Activity</button><div class="empty"><b>No receipt</b>Pick an entry from Activity.</div>`;
+const ref='ORB-'+String(t[4]||'').replace(/-/g,'').slice(0,8).toUpperCase();
+const when=t[5]?new Date(t[5]).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+return `<button class="back" onclick="go('activity')">← Activity</button><h2>Receipt</h2><p class="sub">Proof of movement, from your live ledger.</p>
+<div class="sheet"><div class="row"><h3>${t[1]}</h3><span class="tag2">Completed</span></div>
+<div style="font-size:30px;font-weight:600;letter-spacing:-.5px;margin:12px 0">${t[3]>0?'+':'−'}${fmt(Math.abs(t[3]))}</div>
+<div class="kv" style="border-color:#E7E4DA"><span>Detail</span><b>${t[2]}</b></div>
+<div class="kv" style="border-color:#E7E4DA"><span>When</span><b>${when}</b></div>
+<div class="kv" style="border-color:#E7E4DA"><span>Balance after</span><b>${fmt(t[6])}</b></div>
+<div class="kv" style="border-color:#E7E4DA"><span>Reference</span><b>${ref}</b></div>
+<div class="kv" style="border-color:#E7E4DA"><span>Fee</span><b>₦0</b></div>
+<div class="kv" style="border-color:#E7E4DA"><span>Status</span><b>Completed · test mode</b></div></div>
+<button class="pill" style="margin-top:16px" onclick="navigator.clipboard&&navigator.clipboard.writeText('Orbita receipt ${ref} · ${t[1]} · ${fmt(Math.abs(t[3]))}');toast('Receipt copied to clipboard')">Copy receipt</button>
+<button class="pill deep" style="margin-top:11px" onclick="go('support')">Report a problem with this</button>`}
+function exportStatement(){const c=S.circles.find(x=>x.id===curCircle);if(!c)return;
+const csv='member,turn,status,paid_this_cycle,trust_score\n'+c.members.map(m=>`"${m[0]}",${m[6]||''},${m[5]},${m[2]?'yes':'no'},${m[3]}`).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=c.rawName.replace(/\s+/g,'-')+'-statement.csv';a.click();
+toast('Statement downloaded')}
+function support(){return `<button class="back" onclick="go('profile')">← Profile</button><h2>Help & risk answers</h2><p class="sub">No fake ticket queue in this prototype. The answers judges and members ask first:</p>
+<div class="card"><b>Common questions</b>
+${[['How is my payout protected?','Date locks at creation; holdback, voucher and guarantee pool protect it up to the published cap.'],['Why is part of my payout locked?','Holdback is refundable security, released when the circle completes.'],['What if two members default?','Cover pays to its published cap, then voucher make-good and cross-circle top-up. The gap is shown, not hidden.'],['Who holds the money?','A licensed partner bank/MFB in segregated accounts. Orbita never custodies the pool.']].map(q=>`<div class="kv"><span><b style="color:var(--ink)">${q[0]}</b><br>${q[1]}</span></div>`).join('')}</div>
+<p class="simnote">Production support and disputes launch with the licensed partner. Nothing here pretends a ticket was filed.</p>`}
+
+/* ===== auth: live Supabase accounts; identity/KYC steps are not collected in test mode ===== */
+let A={step:'lets',timer:null};
+const authSteps=['lets','demo','create','login','forgot'];
+function authShell(title,lead,body,foot='',back=''){
+ const idx=Math.max(0,authSteps.indexOf(A.step));
+ return brandPane()+`<div class="authcol"><div class="top">${back?`<button class="back" style="margin:0" onclick="authGo('${back}')">← Back</button>`:logo(30,false,22)}<button class="skip" onclick="showLanding()">← Website</button></div>
+ <div class="steps">${authSteps.slice(0,10).map((_,i)=>`<i class="${i<=idx?'on':''}"></i>`).join('')}</div>
+ <div class="authbody"><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}<p id="autherr" style="display:none;color:#B42318;background:#FEF3F2;border:1px solid #FECDCA;border-radius:12px;padding:11px 14px;font-size:13.5px;margin:14px 0 0"></p>${body}</div>
+ <div class="authfoot">${foot}<p class="simnote">Working prototype · test mode, no real money moves. Never enter a real BVN or NIN here.</p></div></div>`}
+function startAuth(step){A.step=step||'lets';hideLanding();$('#onb').style.display='none';$('#app').classList.remove('on');$('#app').style.display='none';$('#nav').style.display='none';const a=$('#auth');a.style.display='grid';a.classList.add('on');authRender()}
+function authGo(step){A.step=step;authRender();$('#auth').scrollTop=0}
+function authRender(){clearInterval(A.timer);const a=$('#auth');let h='';
+ const fld=(id,label,type,ph,val='')=>`<div class="field"><label>${label}</label><input id="${id}" type="${type}" placeholder="${ph}" value="${val}" autocomplete="${type==='password'?'current-password':type==='email'?'email':'off'}"></div>`;
+ if(A.step==='lets'){h=authShell(`Let's get <em>you in</em>`,'Your circle, your turn, your trust score. Live account and ledger, test-mode money.',
+  `<div class="authart" style="margin-top:24px">${logoSVG(96,false)}</div>
+   <button class="pill lime" style="background:var(--lime);color:var(--deep)" onclick="authGo('demo')">Try the demo · just your name</button>
+   <p class="lead" style="text-align:center;margin-top:10px">No sign-up, no password. Tell us your name and the dashboard is yours.</p>
+   <button class="pill deep" style="margin-top:14px" onclick="authGo('create')">Create your account</button>`,
+  `<div class="loginlink">Already have an account? <button class="linkbtn" onclick="authGo('login')">Log in</button></div>`)}
+ else if(A.step==='demo'){h=authShell('What should we <em>call you?</em>','That is the whole sign-up. Your name goes on the demo dashboard, your circle seat and your turn in the queue. No email, no password.',
+  `<div class="authart" style="margin-top:24px">${logoSVG(96,false)}</div>`+
+  fld('dn','Your name','text','e.g. Adaeze Obi',esc(demoName))+
+  `<div class="card" style="margin-top:16px"><b>What you are walking into</b><p class="sub" style="margin-top:6px">The seeded Lekki Traders Circle, mid-round: 8 of 10 paid, Kemi collects next, and you can step through every round to watch the queue move up — then stress-test what happens if someone defaults.</p></div>`,
+  `<button class="pill" style="background:var(--lime);color:var(--deep)" onclick="demoLogin(this,true)">Enter the demo as <span id="dnpreview">${esc(demoName.split(' ')[0]||'you')}</span></button>
+   <div class="loginlink">Want a real account instead? <button class="linkbtn" onclick="authGo('create')">Create account</button> · <button class="linkbtn" onclick="authGo('login')">Log in</button></div>`,'lets');
+  setTimeout(()=>{const i=$('#dn');if(i){i.focus();i.oninput=()=>{const p=$('#dnpreview');if(p)p.textContent=(i.value.trim().split(' ')[0]||'you')};
+   i.onkeydown=e=>{if(e.key==='Enter')demoLogin(null,true)}}},50)}
+ else if(A.step==='create'){h=authShell('Create your <em>account</em>','You start with a ₦200,000 test balance and a trust score of 500.',
+  fld('an','Full name','text','e.g. Adaeze Obi')+fld('ae','Email','email','you@example.com')+fld('aw','Password','password','6+ characters')+
+  `<label class="check"><input type="checkbox" id="aterms"><span>I agree to Orbita's terms and understand this is a test-mode prototype — no real money moves.</span></label>`,
+  `<button class="pill" onclick="doSignUp(this)">Create account</button>
+   <button class="pill" style="margin-top:11px;background:var(--lime);color:var(--deep)" onclick="authGo('demo')">Try the demo instead · just your name</button>
+   <div class="loginlink">Already have an account? <button class="linkbtn" onclick="authGo('login')">Log in</button></div>`,'lets')}
+ else if(A.step==='login'){h=authShell('Log in to <em>Orbita</em>','Welcome back. Your circles and trust score are where you left them.',
+  fld('li','Email','email','you@example.com')+fld('lw','Password','password','Your password')+
+  `<div style="text-align:right;margin-top:10px"><button class="linkbtn" onclick="authGo('forgot')">Forgot password?</button></div>`,
+  `<button class="pill" onclick="doLogin(this)">Log in</button>
+   <button class="pill" style="margin-top:11px;background:var(--lime);color:var(--deep)" onclick="authGo('demo')">Try the demo · just your name</button>
+   <div class="loginlink">New to Orbita? <button class="linkbtn" onclick="authGo('create')">Create account</button></div>`,'lets')}
+ else if(A.step==='forgot'){h=authShell('Forgot <em>password?</em>','Enter your email and we will send a reset link.',
+  fld('fi','Email','email','you@example.com'),
+  `<button class="pill" onclick="doRecover(this)">Send reset link</button>`,'login')}
+ a.innerHTML=h}
+function render(){header();nav();const v={home,discover,circles,circle,create,vouch,payout,protect,trust,activity,profile,kyc,security,notifications,autodebit,slots,agreement,fees,receipt,support}[view]||home;$('#main').innerHTML='<div class="viewwrap v-'+view+'">'+v()+'</div>';if(view==='create'){updPool();document.querySelectorAll('#ca,#cm').forEach(e=>e.oninput=updPool)}appMotion()}
+/* ===== MOTION engine: vanilla, transform/opacity only ===== */
+const reducedMotion=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let landingObserver=null,parallaxBound=false;
+function tagRv(el,rx,ry,delay,rs){if(!el)return;el.classList.add('rv');el.style.setProperty('--rx',(rx||0)+'px');el.style.setProperty('--ry',(ry===undefined?26:ry)+'px');el.style.setProperty('--d',(delay||0)+'s');if(rs)el.style.setProperty('--rs',rs)}
+function revealEl(el){if(!el||el.classList.contains('in'))return;el.classList.add('in');
+ if(el.classList.contains('flank')||el.classList.contains('disc')||el.classList.contains('arc')||el.classList.contains('arc2'))return;
+ if(el.closest&&el.closest('.stage')&&el.classList.contains('phone')){setTimeout(()=>el.classList.add('parallax-ready'),1400);return}
+ const d=parseFloat(el.style.getPropertyValue('--d'))||0;
+ setTimeout(()=>{el.classList.remove('rv','in');el.style.removeProperty('--rx');el.style.removeProperty('--ry');el.style.removeProperty('--rs');el.style.removeProperty('--d')},(d+0.95)*1000)}
+function countUp(el){const target=parseFloat(el.getAttribute('data-count'));if(isNaN(target)||el.dataset.counted)return;el.dataset.counted='1';
+ const finalText=el.textContent,isNaira=el.getAttribute('data-fmt')==='naira';
+ if(reducedMotion()){el.textContent=finalText;return}
+ const dur=1150,t0=performance.now();
+ const tick=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3),v=Math.round(target*e);
+  el.textContent=isNaira?fmt(v):v.toLocaleString('en-NG');
+  if(p<1)requestAnimationFrame(tick);else el.textContent=finalText};
+ requestAnimationFrame(tick)}
+function animateBars(scope,baseDelay){if(!scope||reducedMotion())return;
+ scope.querySelectorAll('.bar i').forEach((bar,i)=>{const target=bar.style.width;if(!target||bar.dataset.animated)return;bar.dataset.animated='1';
+  bar.style.setProperty('--bd',((baseDelay||0)+i*0.09)+'s');bar.style.transition='none';bar.style.width='0%';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.transition='';bar.style.width=target}))})}
+function runSectionFx(sec){sec.querySelectorAll('[data-count]').forEach((el,i)=>setTimeout(()=>countUp(el),180+i*120));animateBars(sec,0.25)}
+function initLandingMotion(){const L=$('#landing');if(!L)return;
+ try{
+ const q=s=>L.querySelector(s),qa=s=>Array.from(L.querySelectorAll(s));
+ /* hero: staggered entrance on load */
+ tagRv(q('.landnav'),0,-16,0.02);
+ const h1=q('.hero-land h1');
+ if(h1&&!reducedMotion()){const words=h1.textContent.trim().split(/\s+/);h1.innerHTML=words.map((w,i)=>'<span class="rv-word" style="--d:'+(0.1+i*0.055)+'s">'+w+'</span>').join(' ')}
+ tagRv(q('.hero-land .sub'),0,24,0.34);
+ tagRv(q('.hero-land .cta-row'),0,24,0.46);
+ tagRv(q('.hero-land .proofline'),0,18,0.58);
+ tagRv(q('.stage .arc'),0,0,0.4);tagRv(q('.stage .arc2'),0,0,0.5);
+ tagRv(q('.stage .phone'),0,46,0.52);
+ qa('.flank').forEach((f,i)=>tagRv(f,0,0,0.72+i*0.13));
+ /* split feature: visual from left, copy stagger from right */
+ const split=q('.splitsec');
+ if(split){tagRv(split.querySelector('.splitvisual'),-42,10,0.05);tagRv(split.querySelector('.disc'),0,0,0);
+  const copy=split.querySelector('.wrap > div');
+  if(copy)Array.from(copy.children).forEach((el,i)=>{if(el.classList.contains('ticklist')){Array.from(el.children).forEach((t,j)=>tagRv(t,34,8,0.22+j*0.11))}else tagRv(el,34,10,0.08+i*0.1)})}
+ /* how it works + trust stack: heads up, cards stagger up */
+ [['#how','.stepcard'],['#trust','.trustcard']].forEach(([sel,card])=>{const sec=q(sel);if(!sec)return;
+  ['.kicker','h2','.lead'].forEach((h,i)=>tagRv(sec.querySelector(h),0,26,i*0.1));
+  sec.querySelectorAll(card).forEach((c,i)=>tagRv(c,0,38,0.24+i*0.13,0.97))});
+ /* CTA band: wrap rises/scales, phone left, copy right */
+ const cta=q('.ctaband');
+ if(cta){tagRv(cta.querySelector('.wrap'),0,34,0,0.985);tagRv(cta.querySelector('.phone'),-38,14,0.1);
+  const copy=cta.querySelector('.wrap > div:last-child');
+  if(copy)Array.from(copy.children).forEach((el,i)=>tagRv(el,34,12,0.14+i*0.11))}
+ /* footer columns stagger */
+ qa('.footgrid > div').forEach((c,i)=>tagRv(c,0,30,i*0.1));
+ tagRv(q('.footfine'),0,16,0.42);
+ const sections=qa('.splitsec,.landsec,.ctaband,.footcols');
+ const heroEls=qa('.landnav,.hero-land .rv,.stage .rv,.flank.rv');
+ if(reducedMotion()||!('IntersectionObserver' in window)){
+  qa('.rv,.rv-word').forEach(el=>el.classList.add('in'));sections.forEach(sec=>sec.classList.add('in'));
+  qa('[data-count]').forEach(el=>{el.dataset.counted='1'});return}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  heroEls.forEach(revealEl);qa('.rv-word').forEach(w=>w.classList.add('in'));
+  setTimeout(()=>{qa('.hero-land [data-count]').forEach((el,i)=>setTimeout(()=>countUp(el),i*130));animateBars(q('.hero-land'),0.15)},620)}));
+ if(landingObserver)landingObserver.disconnect();
+ landingObserver=new IntersectionObserver(entries=>{entries.forEach(en=>{if(!en.isIntersecting)return;
+   const sec=en.target;sec.classList.add('in');
+   sec.querySelectorAll('.rv').forEach(revealEl);runSectionFx(sec);landingObserver.unobserve(sec)})},
+  {threshold:0.15,rootMargin:'0px 0px -6% 0px'});
+ sections.forEach(sec=>landingObserver.observe(sec));
+ /* safety: anything already in view after 3.5s reveals even if IO missed it */
+ setTimeout(()=>{qa('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();
+   if(r.top<innerHeight&&r.bottom>0)revealEl(el)})},3500);
+ /* parallax-lite: desktop fine-pointer only, rAF-throttled, transform vars only */
+ if(!parallaxBound){parallaxBound=true;let ticking=false;
+  addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;
+   const stage=document.querySelector('#landing .stage');
+   if(!stage||$('#landing').style.display==='none'||reducedMotion())return;
+   if(!matchMedia('(min-width:1024px) and (pointer:fine)').matches)return;
+   const p=Math.min(Math.max(scrollY,0),700)/700;
+   stage.style.setProperty('--phone-y',(-16*p).toFixed(1)+'px');
+   stage.style.setProperty('--flank-x',(10*p).toFixed(1)+'px');
+   stage.style.setProperty('--flank-y',(8*p).toFixed(1)+'px')})},{passive:true})}
+ }catch(err){L.querySelectorAll('.rv,.rv-word').forEach(el=>el.classList.add('in'))}}
+function appMotion(){const main=$('#main');if(!main)return;
+ try{
+ if(!reducedMotion()){
+  const seen=new Set(),items=[];
+  main.querySelectorAll('.viewwrap > *, .home-top > *, .home-cols > div > *, .cols2 > *, .cols2 > div > *, .qact > *')
+   .forEach(el=>{if(seen.has(el))return;seen.add(el);
+    if(el.classList.contains('home-top')||el.classList.contains('home-cols')||el.classList.contains('cols2')||el.classList.contains('qact'))return;
+    items.push(el)});
+  items.slice(0,18).forEach((el,i)=>{el.classList.add('app-rv');el.style.setProperty('--d',Math.min(i*0.045,0.36)+'s')});
+  animateBars(main,0.12);
+  const ringC=main.querySelector('.ringwrap svg circle:nth-of-type(2)');
+  if(ringC){const parts=(ringC.getAttribute('stroke-dasharray')||'').split(/\s+/).map(Number);
+   if(parts.length>1&&parts[0]>0){ringC.setAttribute('stroke-dasharray','0 '+parts[1]);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>ringC.setAttribute('stroke-dasharray',parts[0]+' '+parts[1])))}}
+ }
+ }catch(err){}}
+
+splash();
+</script>
+</body></html>
