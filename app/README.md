@@ -58,7 +58,8 @@ Vercel, root directory `app`, framework Other.
   Activity navigation, in-app confirm modal instead of native dialogs.
 - Brand mark (2026-12-19, Shem's pick): green O-orbit logo — thick O ring
   with a top-right gap and signal-green dot, tapered green swoosh, the O
-  doubling as the first letter of "Orbita" with a green i-dot. Vector set in
+  doubling as the first letter of "Orbita" with a green i-dot, kerned tight
+  to the "rbita" so it reads as one word (no gap after the O). Vector set in
   `assets/`: `orbita-logo-on-dark.svg`, `orbita-logo-on-light.svg`
   (wordmark outlined, no font needed), `orbita-mark.svg`,
   `orbita-mark-on-dark.svg`, `orbita-app-icon.svg`, `favicon.svg`, PNG icons
