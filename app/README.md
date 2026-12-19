@@ -36,15 +36,17 @@ Vercel, root directory `app`, framework Other.
   locked payout order — collected members step out of the queue but keep
   contributing, everyone behind moves up one place (↑ chips), live round
   marked, preview rounds labelled. Home shows your place in line.
-- Default cover (2026-12-19): "What if someone defaults?" page stress-tests
-  1–3 missed contributions against this circle's real guarantee pool
-  (Lekki: ₦75,000 covers one ₦50,000 miss, ₦25,000 left; two misses show
-  the honest ₦25,000 gap beyond cap), case 1 miss-before-collecting vs
-  case 2 collect-early-then-stop (holdback locked), 4-layer stack, and a
-  risk Q&A (voucher defaults, who holds funds, exit, guarantee cap).
+- Default cover (2026-12-19): explanatory "What if someone defaults?" page
+  (case 1 miss-before-collecting vs case 2 collect-early-then-stop, 4-layer
+  stack, solvency card, risk Q&A). The interactive simulation lives in
+  Profile → Help & FAQ as a settings-only FAQ demo — off the dashboard and
+  out of onboarding — stress-testing 1–3 missed contributions against the
+  circle's real guarantee pool (Lekki: ₦75,000 covers one ₦50,000 miss,
+  ₦25,000 left; two misses show the honest ₦25,000 gap beyond cap), with the
+  owner-only member-level simulate tool for live test accounts.
 - Readiness pass (2026-12-19): natural onboarding card at the bottom of
   demo Home ("New here? See how Orbita protects your turn" — queue place,
-  rounds, default cover, contribution preview; balance and next payout
+  rounds, contribution preview; balance and next payout
   stay at the top), solvency card (published cover, target 2 contributions, funding,
   cap behaviour), payout claims qualified to published cover everywhere,
   dynamic landing dates, consistent Lekki numbers, Analytics tab and fake

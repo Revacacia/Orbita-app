@@ -267,10 +267,6 @@ nav#nav .centre button{width:54px;height:54px;border-radius:50%;background:var(-
 .hrow2 b{font-size:14px;font-weight:600}.hrow2 small{color:var(--mut);display:block;font-size:12.5px;margin-top:1px}
 .hrow2 .amt{margin-left:auto;font-weight:600;font-size:14px;text-align:right;flex:none;padding-left:8px}
 .hrow2 .amt small{font-weight:500}.hrow2 .amt.in{color:var(--green)}
-.protectlink{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;color:var(--ink);padding:16px 2px 4px;font-size:14px;font-weight:600}
-.protectlink .ic{width:38px;height:38px;border-radius:12px;background:#EAF3DC;color:var(--green);display:grid;place-items:center;flex:none}
-.protectlink small{color:var(--mut);display:block;font-weight:500;font-size:12.5px;margin-top:1px}
-.protectlink .chev{margin-left:auto;color:var(--mut)}
 .kv{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
 .kv:last-child{border:0}.kv span{color:var(--mut)}.kv b{text-align:right;font-weight:600}
 .slot{width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:11px;color:var(--ink)}
@@ -515,8 +511,8 @@ html.js .app-rv{animation:appRise .52s var(--ease) var(--d,0s) backwards}
 .qact .qc{transition:transform .18s var(--ease),background .15s}
 .qact button:hover .qc{transform:translateY(-3px)}
 .qact button:active .qc{transform:scale(.9)}
-.hrow2,.menu,.notif,.protectlink,.attnpanel button{transition:transform .2s var(--ease),color .15s}
-.hrow2:hover,.menu:hover,.notif:hover,.protectlink:hover{transform:translateX(3px)}
+.hrow2,.menu,.notif,.attnpanel button{transition:transform .2s var(--ease),color .15s}
+.hrow2:hover,.menu:hover,.notif:hover{transform:translateX(3px)}
 .attnpanel button:hover{transform:translateX(2px)}
 nav#nav button{position:relative;transition:color .2s}
 nav#nav button.on:after{content:"";position:absolute;left:50%;bottom:1px;width:18px;height:3px;border-radius:3px;background:var(--green);transform:translateX(-50%);animation:indIn .3s var(--ease) backwards}
@@ -537,7 +533,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .landnav :focus-visible,.hero-land :focus-visible,.ctaband :focus-visible,.brandpane :focus-visible{outline-color:var(--lime);box-shadow:0 0 0 5px rgba(184,230,46,.35)}
 .btn:focus-visible,.pill:focus-visible{transform:translateY(-2px) scale(1.02)}
 .stepcard:focus-visible,.trustcard:focus-visible,.dcard:focus-visible,.circlecard:focus-visible,.ccard:focus-visible,.choice:focus-visible,.slot:focus-visible,.srcsel button:focus-visible,.presets button:focus-visible,.filters button:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,35,28,.11),0 0 0 5px rgba(184,230,46,.5)}
-.hrow2:focus-visible,.menu:focus-visible,.notif:focus-visible,.protectlink:focus-visible{transform:translateX(3px)}
+.hrow2:focus-visible,.menu:focus-visible,.notif:focus-visible{transform:translateX(3px)}
 .qact button:focus-visible .qc{transform:translateY(-3px)}
 .field:focus-within label{color:var(--green)}
 .field input,.field select,textarea{transition:border-color .18s,box-shadow .18s}
@@ -664,17 +660,16 @@ function showModal(title,body,okLabel,onOk){
  $('#modalok').onclick=()=>{closeModal();if(onOk)onOk()}}
 function closeModal(){$('#modalwrap')?.remove()}
 function confirmAction(title,body,okLabel,onOk){showModal(title,body,okLabel,onOk)}
-let guideDone=JSON.parse(localStorage.getItem('orbita-guide')||'[]');
+let guideDone=JSON.parse(localStorage.getItem('orbita-guide-v2')||'[]');
 function guideStep(n,target,circleId){
- if(!guideDone.includes(n)){guideDone.push(n);localStorage.setItem('orbita-guide',JSON.stringify(guideDone))}
+ if(!guideDone.includes(n)){guideDone.push(n);localStorage.setItem('orbita-guide-v2',JSON.stringify(guideDone))}
  if(circleId)curCircle=circleId;go(target)}
 function onboardingCard(c0){
  if(!demoPreview()||!c0)return '';
  const steps=[
   [1,'Find your place in line','You are in the queue in '+c0.name,'circle'],
   [2,'Watch the rounds move','After each payout, everyone behind moves up one place','circle'],
-  [3,'What if someone defaults?','See exactly what the guarantee pool covers — and where its cap is','protect'],
-  [4,'Try a contribution','Preview only in this demo · your own test account runs it for real','circle']];
+  [3,'Try a contribution','Preview only in this demo · your own test account runs it for real','circle']];
  return '<div class="guidecard"><b>New here? See how Orbita protects your turn</b><p class="sub" style="margin-top:5px">A quick look around this demo circle. Tap any step.</p><div class="guidesteps">'
   +steps.map(x=>'<button class="'+(guideDone.includes(x[0])?'done':'')+'" onclick="guideStep('+x[0]+',\''+x[3]+'\',\''+c0.id+'\')"><span class="n">'+(guideDone.includes(x[0])?'✓':x[0])+'</span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></button>').join('')
   +'</div></div>'}
@@ -937,7 +932,7 @@ ${phoneQuick()}
 ${phoneNav('Home')}
 </div></div>
 <div><h2>Your next payout is <span class="accent">a tap away.</span></h2>
-<p>Open the live demo and see it yourself: find your place in the queue, step through the rounds, check what happens if someone defaults, then preview a contribution.</p>
+<p>Open the live demo and see it yourself: find your place in the queue, step through the rounds, then preview a contribution.</p>
 <div class="cta-row"><button class="btn lime" style="padding:16px 30px;border-radius:14px" onclick="enter()">Try the live demo · just your name</button><button class="btn ghost" style="padding:16px 30px;border-radius:14px" onclick="startAuth('create')">Open an account</button></div>
 <div class="proofline" style="justify-content:flex-start;margin-top:26px"><span><b>No sign-up</b> for the demo</span><i></i><span><b>Just your name</b>, then you are in</span><i></i><span><b>Test mode</b> money, honestly labelled</span></div>
 </div></div></section>
@@ -1025,7 +1020,7 @@ ${c0.myTurn?`<p class="sub" style="margin-top:11px">${c0.myTurn===c0.cycle?'<b s
 <button onclick="curCircle='${c0.id}';go('circle')"><span class="qc">${icon('send',20)}</span>Contribute</button>
 <button onclick="go('vouch')"><span class="qc">${icon('shield',20)}</span>Vouch</button>
 <button onclick="go('create')"><span class="qc">${icon('plus',20)}</span>Create circle</button>
-<button onclick="curCircle='${c0.id}';go('protect')"><span class="qc">${icon('shield',20)}</span>Protection</button>
+<button onclick="go('discover')"><span class="qc">${icon('discover',20)}</span>Join circle</button>
 </div>
 <div class="home-cols"><div>
 <div class="attnpanel">
@@ -1039,7 +1034,7 @@ ${vouchWaiting?`<button onclick="curCircle='${firstPending.id}';go('vouch')"><sp
 </div><div>
 <div class="hsect"><div class="row"><h3>Recent activity</h3><button class="seeall" onclick="go('activity')">View all ›</button></div>
 <div class="hlist">${S.wallet.txns.length?txnRows(4):'<div class="hrow2"><span><b>Nothing yet</b><small>Contributions and payouts will appear here</small></span></div>'}</div>
-<button class="protectlink" onclick="curCircle='${c0.id}';go('protect')"><span class="ic">${icon('shield',19)}</span><span>What if someone defaults?<small>Guarantee pool ${fmt(c0.guarantee)} · covers ${Math.floor(c0.guarantee/Math.max(1,c0.amount))} missed contribution${Math.floor(c0.guarantee/Math.max(1,c0.amount))===1?'':'s'} in ${c0.name}</small></span><span class="chev">›</span></button></div>
+</div>
 </div></div>
 ${onboardingCard(c0)}
 <p class="simnote">Test mode — no real money moves. Orbita never custodies funds; a licensed partner holds segregated accounts.</p>`}
@@ -1206,11 +1201,10 @@ async function releasePayout(){const c=S.circles.find(x=>x.id===curCircle);if(!c
 function protect(){const c=S.circles.find(x=>x.id===curCircle)||S.circles[0];
 if(!c)return `<button class="back" onclick="go('home')">← Home</button><div class="empty"><b>No circle yet</b>Default protection applies inside a circle.</div>`;
 curCircle=c.id;
-const eligible=c.members.filter(m=>m[4]!==S.profile.id&&!m[2]&&!m[7]&&m[5]==='active');
 const r=riskCover(c);
 const qa=[
  ['What if two people miss the same cycle?',
-  'Use the buttons above. In '+c.name+' the guarantee pool holds '+fmt(c.guarantee)+', which fully covers '+r.coversFull+' missed '+fmt(c.amount)+' contribution'+(r.coversFull===1?'':'s')+'. Beyond that cap we say so plainly instead of pretending cover is infinite: the cross-circle pool top-up and voucher make-good are the next layers, and a circle is paused from taking new members until its cover is restored.'],
+  'Try the simulation in Profile → Help & FAQ. In '+c.name+' the guarantee pool holds '+fmt(c.guarantee)+', which fully covers '+r.coversFull+' missed '+fmt(c.amount)+' contribution'+(r.coversFull===1?'':'s')+'. Beyond that cap we say so plainly instead of pretending cover is infinite: the cross-circle pool top-up and voucher make-good are the next layers, and a circle is paused from taking new members until its cover is restored.'],
  ['What if someone collects early, then stops paying?',
   'That is exactly why part of every payout stays locked. The early collector\'s '+fmt(c.amount)+' holdback is already held as security, their voucher\'s reputation and trust score are on the line, and the guarantee pool covers the cycle so the next person still collects on date. They do not get the holdback back until the circle completes — and not at all against money they still owe.'],
  ['What if the voucher also defaults?',
@@ -1223,18 +1217,6 @@ const qa=[
   'No — and any ajo that tells you otherwise is hiding the risk. Cover is capped at the published guarantee pool balance, which you can see for this circle above. The honest stack is: contributions locked as they land, holdback from early collectors, voucher accountability, then the guarantee pool up to its cap.']];
 return `<button class="back" onclick="go('circle')">← ${c.name}</button><h2>What if someone defaults?</h2>
 <p class="sub">The question every ajo member should ask before joining. Here is the answer for ${c.name}, with this circle's real numbers — not a promise with no maths behind it.</p>
-<div class="card"><b>Try the worst case</b>
-<p class="sub" style="margin-top:6px">How many members miss this cycle's ${fmt(c.amount)} contribution?</p>
-<div class="missedctl">${Array.from({length:r.maxMissed},(_,i)=>i+1).map(n=>`<button class="${r.missed===n?'on':''}" onclick="setRiskMissed('${c.id}',${n})">${n} miss${n>1?'es':''}</button>`).join('')}</div>
-<div class="kv" style="margin-top:8px"><span>Shortfall to cover</span><b>${fmt(r.shortfall)}</b></div>
-<div class="kv"><span>Already locked in the pool</span><b>${fmt(r.lockedCover)} of ${fmt(c.pool)}</b></div>
-<div class="kv"><span>Guarantee pool pays</span><b>${fmt(r.fromPool)}</b></div>
-<div class="kv"><span>Guarantee pool afterwards</span><b>${fmt(r.poolAfter)}</b></div>
-<div class="kv"><span>${c.next.split(' ')[0]} still collects</span><b>${r.gap?'Covered to the pool cap · '+fmt(r.gap)+' needs voucher / top-up':fmt(Math.max(0,c.pool-c.amount))+' on date'}</b></div>
-${r.html}
-<p class="sub" style="margin-top:11px">${r.gap
- ?'Honest limit: '+fmt(r.gap)+' is beyond this circle\'s current guarantee cap. That remainder falls to voucher make-good and the cross-circle top-up — we show the gap instead of hiding it.'
- :'The payout date holds. The missed money is replaced by the guarantee pool, and the defaulter — not the collector — carries the consequence.'}</p></div>
 <div class="riskgrid">
 <div class="riskcard"><span class="tag2">Case 1 · misses before collecting</span>
 <h3 style="margin-top:10px">The pool covers, the defaulter pays in trust</h3>
@@ -1248,11 +1230,7 @@ ${r.html}
 <div><b>2 · Holdback</b><p class="sub">One contribution from every payout stays locked as refundable security until the circle completes.</p></div>
 <div><b>3 · Voucher</b><p class="sub">Whoever vouched for the defaulter takes a trust hit and must make good. Nobody entered this circle cold.</p></div>
 <div><b>4 · Guarantee pool</b><p class="sub">This circle's pool holds ${fmt(c.guarantee)} and covers the shortfall up to that published cap, so the payout is protected up to that cap.</p></div></div></div>
-<div><div class="card"><b>Simulate a default (demo)</b>
-${solvencyCard(c)}<p class="sub" style="margin-top:6px">${c.owner?'Owner-only live-account tool. Shared demo is preview-only. Pick a member who has not contributed this cycle and watch the guarantee pool cover them while their score — and their voucher\'s — falls.':'Only the circle owner on a live test account can run the default simulation. The cover maths above is the same either way.'}</p>
-${c.owner?(eligible.length?eligible.map(m=>`<div class="member"><span class="avatar">${initials(m[0])}</span><div style="flex:1"><b>${m[0]}</b><small>Score ${m[3]} · not yet paid cycle ${c.cycle}</small></div><button class="seeall" onclick="simulateDefault('${m[4]}','${m[0].replace(/'/g,'')}')">Simulate</button></div>`).join('')
-:'<p class="sub" style="margin-top:8px">Everyone has a contribution record this cycle, so there is nobody left to simulate.</p>'):''}
-</div>
+<div>${solvencyCard(c)}
 <button class="pill deep" style="margin-top:16px" onclick="go('payout')">See the payout, still on date</button>
 </div></div>
 <div class="card"><b>Risk questions, answered before you ask</b>
@@ -1290,7 +1268,7 @@ ${menuRow('id','Identity roadmap','KYC tiers planned with licensed partner','kyc
 ${menuRow('lock','Security','Balance visibility and account controls','security')}
 ${menuRow('cal','Contribution schedule','Your circles and due cycles','autodebit')}
 ${menuRow('doc','Fees','Illustrative pricing · ₦0 charged here','fees')}
-${menuRow('help','Help & risk answers','Default, holdback and payout cover','support')}</div>
+${menuRow('help','Help & FAQ','Answers and default-cover simulation','support')}</div>
 <button class="pill deep" style="margin-top:16px" onclick="logout()">Sign out</button>
 <p class="simnote">Test mode — no real money moves, and no real identity documents are collected in this prototype. Funds in production would sit with a licensed partner bank; Orbita never custodies the pool.</p>`}
 function kyc(){return `<button class="back" onclick="go('profile')">← Profile</button><h2>Identity roadmap</h2><p class="sub">Honest status: this prototype does not collect BVN, NIN, ID or selfies, and does not claim KYC is live.</p>
@@ -1370,9 +1348,30 @@ function exportStatement(){const c=S.circles.find(x=>x.id===curCircle);if(!c)ret
 const csv='member,turn,status,paid_this_cycle,trust_score\n'+c.members.map(m=>`"${m[0]}",${m[6]||''},${m[5]},${m[2]?'yes':'no'},${m[3]}`).join('\n');
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=c.rawName.replace(/\s+/g,'-')+'-statement.csv';a.click();
 toast('Statement downloaded')}
-function support(){return `<button class="back" onclick="go('profile')">← Profile</button><h2>Help & risk answers</h2><p class="sub">No fake ticket queue in this prototype. The answers members ask first:</p>
+
+function defaultSimulation(){
+ const c=S.circles.find(x=>x.id===curCircle)||S.circles[0];
+ if(!c)return '<div class="card"><b>FAQ demo · Simulate a default</b><p class="sub" style="margin-top:6px">Join or create a circle first, then come back here to run the cover maths.</p></div>';
+ curCircle=c.id;const r=riskCover(c);
+ const eligible=c.members.filter(m=>m[4]!==S.profile.id&&!m[2]&&!m[7]&&m[5]==='active');
+ return `<div class="card"><b>FAQ demo · Simulate a default</b>
+ <p class="sub" style="margin-top:6px">A settings-only simulation, kept off your dashboard. Pick a circle and how many members miss this cycle's ${fmt(c.amount)} contribution, and see exactly what the guarantee pool covers — and where its cap is.</p>
+ ${S.circles.length>1?`<div class="missedctl" style="margin-top:10px">${S.circles.map(x=>`<button class="${x.id===c.id?'on':''}" onclick="curCircle='${x.id}';render()">${x.name}</button>`).join('')}</div>`:''}
+ <div class="missedctl">${Array.from({length:r.maxMissed},(_,i)=>i+1).map(n=>`<button class="${r.missed===n?'on':''}" onclick="setRiskMissed('${c.id}',${n})">${n} miss${n>1?'es':''}</button>`).join('')}</div>
+ <div class="kv" style="margin-top:8px"><span>Shortfall to cover</span><b>${fmt(r.shortfall)}</b></div>
+ <div class="kv"><span>Already locked in the pool</span><b>${fmt(r.lockedCover)} of ${fmt(c.pool)}</b></div>
+ <div class="kv"><span>Guarantee pool pays</span><b>${fmt(r.fromPool)}</b></div>
+ <div class="kv"><span>Guarantee pool afterwards</span><b>${fmt(r.poolAfter)}</b></div>
+ <div class="kv"><span>${c.next.split(' ')[0]} still collects</span><b>${r.gap?'Covered to the pool cap · '+fmt(r.gap)+' needs voucher / top-up':fmt(Math.max(0,c.pool-c.amount))+' on date'}</b></div>
+ ${r.html}
+ <p class="sub" style="margin-top:11px">${r.gap?'Honest limit: '+fmt(r.gap)+' is beyond this circle\'s current guarantee cap. That remainder falls to voucher make-good and the cross-circle top-up — we show the gap instead of hiding it.':'The payout date holds. The missed money is replaced by the guarantee pool, and the defaulter — not the collector — carries the consequence.'}</p>
+ <p class="sub" style="margin-top:10px">${c.owner?'Owner-only live-account tool. Shared demo is preview-only. Pick a member who has not contributed this cycle and watch the guarantee pool cover them while their score — and their voucher\'s — falls.':'Only the circle owner on a live test account can run a member-level default. The cover maths above is the same either way.'}</p>
+ ${c.owner?(eligible.length?eligible.map(m=>`<div class="member"><span class="avatar">${initials(m[0])}</span><div style="flex:1"><b>${m[0]}</b><small>Score ${m[3]} · not yet paid cycle ${c.cycle}</small></div><button class="seeall" onclick="simulateDefault('${m[4]}','${m[0].replace(/'/g,'')}')">Simulate</button></div>`).join(''):'<p class="sub" style="margin-top:8px">Everyone has a contribution record this cycle, so there is nobody left to simulate.</p>'):''}
+ </div>`}
+function support(){return `<button class="back" onclick="go('profile')">← Profile</button><h2>Help & FAQ</h2><p class="sub">Settings answers, plus the default-cover simulation — kept here, not on your dashboard.</p>
 <div class="card"><b>Common questions</b>
 ${[['How is my payout protected?','Date locks at creation; holdback, voucher and guarantee pool protect it up to the published cap.'],['Why is part of my payout locked?','Holdback is refundable security, released when the circle completes.'],['What if two members default?','Cover pays to its published cap, then voucher make-good and cross-circle top-up. The gap is shown, not hidden.'],['Who holds the money?','A licensed partner bank/MFB in segregated accounts. Orbita never custodies the pool.']].map(q=>`<div class="kv"><span><b style="color:var(--ink)">${q[0]}</b><br>${q[1]}</span></div>`).join('')}</div>
+${defaultSimulation()}
 <p class="simnote">Production support and disputes launch with the licensed partner. Nothing here pretends a ticket was filed.</p>`}
 
 /* ===== auth: live Supabase accounts; identity/KYC steps are not collected in test mode ===== */
@@ -1397,7 +1396,7 @@ function authRender(){clearInterval(A.timer);const a=$('#auth');let h='';
  else if(A.step==='demo'){h=authShell('What should we <em>call you?</em>','That is the whole sign-up. Your name goes on the demo dashboard, your circle seat and your turn in the queue. No email, no password.',
   `<div class="authart" style="margin-top:24px">${logoSVG(96,false)}</div>`+
   fld('dn','Your name','text','e.g. Adaeze Obi',esc(demoName))+
-  `<div class="card" style="margin-top:16px"><b>What you are walking into</b><p class="sub" style="margin-top:6px">The seeded Lekki Traders Circle, mid-round: 8 of 10 paid, Kemi collects next, and you can step through every round to watch the queue move up — then stress-test what happens if someone defaults.</p></div>`,
+  `<div class="card" style="margin-top:16px"><b>What you are walking into</b><p class="sub" style="margin-top:6px">The seeded Lekki Traders Circle, mid-round: 8 of 10 paid, Kemi collects next, and you can step through every round to watch the queue move up — then preview a contribution.</p></div>`,
   `<button class="pill" style="background:var(--lime);color:var(--deep)" onclick="demoLogin(this,true)">Enter the demo as <span id="dnpreview">${esc(demoName.split(' ')[0]||'you')}</span></button>
    <div class="loginlink">Want a real account instead? <button class="linkbtn" onclick="authGo('create')">Create account</button> · <button class="linkbtn" onclick="authGo('login')">Log in</button></div>`,'lets');
   setTimeout(()=>{const i=$('#dn');if(i){i.focus();i.oninput=()=>{const p=$('#dnpreview');if(p)p.textContent=(i.value.trim().split(' ')[0]||'you')};
